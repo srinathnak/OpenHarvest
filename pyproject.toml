@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openharvest-prototype"
-version = "0.0.2"
+version = "0.0.3"
 description = "Experimental offline agricultural data quality checks"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -14,6 +14,7 @@ license = {text = "MIT"}
 [project.scripts]
 openharvest = "openharvest:main"
 openharvest-hapi = "openharvest_hapi:main"
+openharvest-wfp = "openharvest_wfp:main"
 
 [tool.setuptools]
-py-modules = ["openharvest", "openharvest_hapi"]
+py-modules = ["openharvest", "openharvest_hapi", "openharvest_wfp"]

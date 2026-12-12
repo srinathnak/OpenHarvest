@@ -58,7 +58,7 @@ def compare(before, after, key, delimiter=','):
 REQUIRED = ('country', 'market_id', 'commodity_id', 'date', 'currency', 'price', 'unit', 'price_type', 'price_flag', 'source')
 WEIGHTS = {'g': Decimal('0.001'), 'kg': Decimal('1'), 't': Decimal('1000'), 'lb': Decimal('0.45359237')}
 PRICE_TYPES = {'retail', 'wholesale', 'farmgate'}
-FLAGS = {'observed', 'imputed', 'forecast', 'aggregate', 'mixed_actual_aggregate'}
+FLAGS = {'observed', 'imputed', 'forecast', 'aggregate', 'mixed_actual_aggregate', 'estimated'}
 
 
 def kilograms(unit):
