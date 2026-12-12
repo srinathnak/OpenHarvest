@@ -1,0 +1,7 @@
+country,market_id,commodity_id,date,currency,price,unit,price_type,price_flag,source
+IND,IN001,rice,2026-12-10,INR,2400,100 kg,wholesale,observed,synthetic-demo
+KEN,KE001,maize,2026-12-09,KES,4500,90 kg,wholesale,observed,synthetic-demo
+BRA,BR001,maize,2026-12-08,BRL,72,60 kg,wholesale,observed,synthetic-demo
+USA,US001,wheat,2026-12-11,USD,6,bushel,wholesale,observed,synthetic-demo
+FRA,FR001,wheat,2026-10-01,EUR,210,t,wholesale,observed,synthetic-demo
+MEX,MX001,maize,2026-12-10,MXN,0,kg,retail,observed,synthetic-demo

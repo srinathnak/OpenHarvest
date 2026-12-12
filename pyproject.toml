@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openharvest-prototype"
+version = "0.0.1"
+description = "Experimental offline agricultural data quality checks"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+license = {text = "MIT"}
+
+[project.scripts]
+openharvest = "openharvest:main"
+
+[tool.setuptools]
+py-modules = ["openharvest"]
