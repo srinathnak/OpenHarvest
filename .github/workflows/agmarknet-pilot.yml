@@ -1,0 +1,31 @@
+name: AGMARKNET authorized pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agmarknet-pilot
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_agmarknet_pilot.py -v
+      - name: Retrieve authorized bounded snapshot
+        env:
+          AGMARKNET_API_KEY: ${{ secrets.AGMARKNET_API_KEY }}
+        run: python -m scripts.fetch_agmarknet
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agmarknet-review-only
+          path: pilot-output/agmarknet-review/review.json
+          if-no-files-found: error
+          retention-days: 7

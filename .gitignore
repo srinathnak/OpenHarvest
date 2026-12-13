@@ -8,3 +8,8 @@ dist/
 # Local research outputs; may contain original source records
 pilot-output/
 local-review*.json
+
+# Credentials and local environment files
+.env
+.env.*
+!.env.example
