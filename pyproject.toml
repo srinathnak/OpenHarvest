@@ -1,15 +1,31 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "openharvest-prototype"
-version = "0.0.7"
-description = "Experimental offline agricultural data quality checks"
+version = "0.1.0rc1"
+description = "Offline agricultural data validation and exact CSV comparison for reproducible research"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["agriculture", "data-quality", "csv", "validation", "reproducible-research"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Homepage = "https://srinathnak.github.io/OpenHarvest/"
+Repository = "https://github.com/srinathnak/OpenHarvest"
+Documentation = "https://github.com/srinathnak/OpenHarvest/blob/main/docs/python-api.md"
+Issues = "https://github.com/srinathnak/OpenHarvest/issues"
 
 [project.scripts]
 openharvest = "openharvest:main"

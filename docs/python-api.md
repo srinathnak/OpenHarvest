@@ -1,0 +1,43 @@
+# Python integration guide
+
+OpenHarvest's experimental Python API provides deterministic offline data-quality checks. It requires Python 3.10 or later and has no third-party runtime dependencies. Install from a trusted local checkout:
+
+```sh
+python -m pip install .
+```
+
+The distribution is currently named `openharvest-prototype`; the module is `openharvest`. This is an API preview, not a stable compatibility guarantee. PyPI publication is not complete.
+
+## Audit agricultural price observations
+
+```python
+from datetime import date
+from openharvest import audit
+
+report = audit("examples/prices.csv", as_of=date(2026, 12, 13), stale_days=30)
+assert isinstance(report, dict)
+for finding in report["findings"]:
+    print(finding["record"], finding["severity"], finding["code"], finding["field"])
+```
+
+Signature: `audit(path, as_of, stale_days=30, delimiter=',')`. Provide a filesystem path and an explicit Python date. The canonical CSV fields are documented in the README. Returns `ok`, `as_of`, `stale_days`, `records`, `counts`, `findings` and `normalized`. A warning is not proof of economic inaccuracy. Only explicitly supported mass units are converted, in original currency and price stage; no exchange-rate conversion or interpolation occurs. Normalized rows contain original fields. Choose freshness thresholds appropriate for the reporting schedule. The API loads data into memory; use bounded, trusted inputs.
+
+## Exact comparison
+
+```python
+from openharvest import compare
+
+report = compare("examples/before.csv", "examples/after.csv", key="row_id")
+for change in report["changed_cells"]:
+    print(change["key"], change["field"], change["before"], change["after"])
+```
+
+Signature: `compare(before, after, key, delimiter=',')`. Requires unique, nonblank stable keys. Reports added/removed keys and columns and exact lexical changes, ignoring row and column order. Does not infer a changed identity, restore missing values or repair the originals. All values remain strings.
+
+## Errors and adapters
+
+Malformed inputs may raise `openharvest.DataError`, `ValueError`, `csv.Error`, `OSError` or decoding/arithmetic errors. Treat these as an unsuccessful validation, not as clean results. The CLI converts those failures to exit status 2; findings or changes use 1; no errors or changes use 0. Review any report before sharing because it can contain original values.
+
+Use existing [FAOSTAT](faostat.md), [HDX HAPI](hapi.md) and [WFP](wfp.md) adapter guides for source-specific semantics. FAOSTAT has a verified real-data pilot; HAPI has synthetic tests and WFP live validation remains blocked. No AGMARKNET API is enabled.
+
+See the [package release guide](package-release.md) and [contribution guide](../CONTRIBUTING.md). Feedback on integration needs, schemas and reproducible findings is welcome.

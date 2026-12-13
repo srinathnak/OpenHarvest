@@ -1,0 +1,14 @@
+include LICENSE
+include README.md
+include pyproject.toml
+include docs/python-api.md
+include docs/package-release.md
+include examples/prices.csv examples/before.csv examples/after.csv
+prune tests
+prune reports
+prune locales
+prune scripts
+prune .github
+prune browser-output
+global-exclude *.pyc
+global-exclude __pycache__

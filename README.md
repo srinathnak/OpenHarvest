@@ -8,6 +8,27 @@ An independent, experimental open-source agricultural data observatory and CSV-i
 
 ![Website browser checks](https://github.com/srinathnak/OpenHarvest/actions/workflows/dashboard-browser.yml/badge.svg) ![Python CI](https://github.com/srinathnak/OpenHarvest/actions/workflows/ci.yml/badge.svg) ![Website core tests](https://github.com/srinathnak/OpenHarvest/actions/workflows/data-lab.yml/badge.svg)
 
+## The problem we solve
+
+Agricultural data is distributed across government portals, international datasets and spreadsheet exports. Price measures, currencies, units, source flags and missing observations are easily confused. OpenHarvest helps researchers, agricultural economists and data teams discover available records, preserve their original values and investigate inconsistencies with reproducible checks. We are building a reusable reliability layer, not a live market feed or a crop recommendation service. User demand and independent domain validation are still being evaluated.
+
+## Use OpenHarvest in your own Python project
+
+Install from a local checkout with `python -m pip install .` (Python 3.10+). The importable `openharvest.audit` and `openharvest.compare` functions return ordinary Python dictionaries and do not modify inputs.
+
+```python
+from datetime import date
+from openharvest import audit, compare
+
+report = audit("examples/prices.csv", as_of=date(2026, 12, 13))
+print(report["counts"])
+
+diff = compare("examples/before.csv", "examples/after.csv", key="row_id")
+print(diff["changed_cells"])
+```
+
+See the [Python integration guide](docs/python-api.md) and [release preparation guide](docs/package-release.md). The proposed distribution name is `openharvest-prototype`, retained from the existing metadata; availability on PyPI and ownership are not yet verified. No package has been published to PyPI by this project. The interface is experimental and may change.
+
 ## Choose a tool
 
 | Tool | Use it to |
