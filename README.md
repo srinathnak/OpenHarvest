@@ -16,11 +16,11 @@ Explore our historical findings on the [public OpenHarvest observatory](https://
 
 ## Global Crop Explorer
 
-[Explore historical producer prices](https://srinathnak.github.io/OpenHarvest/crop-explorer.html) by area, commodity and year. Annual FAOSTAT USD observations only, with source flags and missing years preserved. The first pinned-source extraction verified and selected 193 observations across eight areas and three commodities (2015–2024); [see coverage and attribution](reports/crop-explorer-2026-12-13.md). Additional filtered CSVs can be imported locally. See the [source, reproduction and limitations guide](docs/crop-explorer.md).
+[Explore historical producer prices](https://srinathnak.github.io/OpenHarvest/crop-explorer.html) by area, commodity and year. Annual FAOSTAT USD observations only, with source flags and missing years preserved. The expanded pinned-source extraction verified 8,937 cereal price observations across 165 areas, with separate currency series. [See global coverage and attribution](reports/global-coverage-2026-12-13.md). The original eight-area pilot remains archived. Additional filtered CSVs can be imported locally. See the [source, reproduction and limitations guide](docs/crop-explorer.md).
 
 ## Harvest Atlas
 
-[Explore worldwide source coverage](https://srinathnak.github.io/OpenHarvest/harvest-atlas.html). The Atlas visualizes area-level record counts, annual/monthly reporting and selected cereal price availability. The underlying source extraction is verified separately; see the [Atlas guide](docs/harvest-atlas.md).
+[Explore worldwide source coverage](https://srinathnak.github.io/OpenHarvest/harvest-atlas.html). The Atlas visualizes area-level record counts, annual/monthly reporting and selected cereal price availability. The verified source extraction covers all 182 area codes and reconciles 1,319,583 records; see the [Atlas guide](docs/harvest-atlas.md).
 
 ## Why
 

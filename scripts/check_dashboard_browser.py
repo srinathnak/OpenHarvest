@@ -90,10 +90,31 @@ def main():
                 assert not errors, errors
                 page.evaluate('window.scrollTo(0,0)')
                 page.screenshot(path=str(OUT / f'data-lab-{name}.png'), full_page=True)
+                page.goto(url + 'harvest-atlas.html', wait_until='load')
+                expect(page.locator('#atlas-content')).to_be_visible()
+                expect(page.locator('#atlas-status')).to_contain_text('182 area codes')
+                expect(page.locator('#atlas-detail-title')).to_have_text('India')
+                expect(page.locator('#atlas-detail')).to_contain_text('5,665')
+                page.locator('#atlas-search').fill('England')
+                expect(page.locator('#atlas-rows')).to_contain_text('United Kingdom')
+                page.locator('#atlas-rows button').first.click()
+                expect(page.locator('#atlas-detail-title')).to_contain_text('United Kingdom')
+                expect(page.locator('#atlas-detail')).to_contain_text('10,627')
+                assert page.locator('#atlas-map path[data-area]').count() > 100
+                page.locator('#atlas-mode').select_option('cereal')
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), 'Atlas horizontal overflow'
+                assert not errors, errors
+                page.evaluate('window.scrollTo(0,0)')
+                page.screenshot(path=str(OUT / f'harvest-atlas-{name}.png'), full_page=True)
+                page.locator('#atlas-explore').click()
+                expect(page.locator('#series-title')).to_contain_text('United Kingdom')
+                expect(page.locator('#currency option')).to_have_count(3)
+                page.locator('#currency').select_option('5530')
+                expect(page.locator('#chart-unit')).to_contain_text('Local currency units/t')
                 page.goto(url + 'crop-explorer.html', wait_until='load')
                 expect(page.locator('#crop-results')).to_be_visible()
-                expect(page.locator('#source-summary')).to_contain_text('193 annual price observations')
-                expect(page.locator('#area option')).to_have_count(8)
+                expect(page.locator('#source-summary')).to_contain_text('annual price observations')
+                expect(page.locator('#area option')).to_have_count(182)
                 expect(page.locator('#crop-chart circle').first).to_be_visible()
                 csv_fixture = (
                     'Area Code,Area,Item Code,Item,Element Code,Year,Months,Unit,Value,Flag,Note\n'

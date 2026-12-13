@@ -26,11 +26,11 @@ function select(a){
   selected=a;const c=data.coverage[a],area=data.areas[a];
   $("atlas-detail-title").textContent=area.name;
   const list=el("dl");
-  const rows=[["Archive records",n(c.count)],["First / last year",c.first+"–"+c.last],["Distinct item codes",n(c.items)],["Annual records",n(c.annual)],["Monthly records",n(c.monthly)],["Local currency cereal prices",n(c.annual_cereal["5530"]||0)],["Standard local currency cereal prices",n(c.annual_cereal["5531"]||0)],["USD cereal prices",n(c.annual_cereal["5532"]||0)]];
+  const rows=[["Archive records",n(c.count)],["First / last year",c.first+"–"+c.last],["Distinct item codes",n(c.items)],["Annual records",n(c.annual)],["Monthly records",n(c.monthly)],["Price index records",n(c.elements["5539"]||0)],...(c.price_years?[["Actual price years (LCU)",c.price_years["5530"]?c.price_years["5530"].join("–"):"None"]]:[]),["Local currency cereal prices",n(c.annual_cereal["5530"]||0)],["Standard local currency cereal prices",n(c.annual_cereal["5531"]||0)],["USD cereal prices",n(c.annual_cereal["5532"]||0)],...(c.historical_cereal?[["Historical fallback price records",n(Object.values(c.historical_cereal).reduce((x,y)=>x+y,0))]]:[])];
   for(const [k,v] of rows){const d=el("div");d.append(el("dt",k),el("dd",v));list.append(d);}
   const years=el("div",undefined,"atlas-years");
   for(let y=c.first;y<=c.last;y++){const span=el("span",String(y),c.years[String(y)]?"":"gap");span.title=c.years[String(y)]?n(c.years[String(y)])+" records":"No records in this snapshot";years.append(span);}
-  $("atlas-detail").replaceChildren(list,el("p","Years represented (pale grey = gap)", "muted"),years);
+  $("atlas-detail").replaceChildren(list,el("p","Years represented (pale grey = gap)", "muted"),years);if(area.m49==="356"||area.m49==="826"){const note=el("p",undefined,"muted");note.append(document.createTextNode("Additional official source (not integrated): "));const link=el("a",area.m49==="356"?"AGMARKNET mandi wholesale prices ↗":"UK Defra agricultural price indices ↗");link.href=area.m49==="356"?"https://data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi":"https://www.gov.uk/government/statistics/agricultural-price-indices";note.append(link);$("atlas-detail").append(note);}
   const link=$("atlas-explore");link.href="crop-explorer.html?area="+encodeURIComponent(a);link.hidden=false;link.textContent=count(a,"cereal")?"Explore cereal prices ↗":"View selected-price availability ↗";
   updateMap();
 }

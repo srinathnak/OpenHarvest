@@ -12,20 +12,20 @@ test("empty series is explicit",()=>{const d=c.fromCsv(lab.parseCsv(input));cons
 test("conflicting labels fail",()=>assert.throws(()=>c.fromCsv(lab.parseCsv(input.replace("001,Test area,15,Wheat,5532,2022","001,Different,15,Wheat,5532,2022")))));
 test("invalid numbers fail rather than coerce",()=>assert.throws(()=>c.fromCsv(lab.parseCsv(input.replace("123.40","NaN")))));
 
-test("published subset matches pinned source and preserves exact values",()=>{
+test("published worldwide selection matches original archive and retains every area",()=>{
  const fs=require("node:fs"),path=require("node:path");
- const p=path.join(__dirname,"../docs/crop-explorer-data.js");
- const raw=fs.readFileSync(p,"utf8");
- const m=raw.match(/globalThis\.OpenHarvestCropData = ([\s\S]*);\s*$/);
- assert.ok(m);
- const d=c.validate(JSON.parse(m[1]));
- const baseline=require("../reports/faostat-2026-12-13.json");
+ const read=name=>JSON.parse(fs.readFileSync(path.join(__dirname,"../docs",name),"utf8").match(/globalThis\.\w+ = ([\s\S]*);\s*$/)[1]);
+ const d=c.validate(read("crop-explorer-data.js")), atlas=read("atlas-data.js"), baseline=require("../reports/faostat-2026-12-13.json");
  assert.equal(d.source.archive_sha256,baseline.archive_sha256);
  assert.equal(d.source_records_examined,baseline.records);
- assert.equal(d.observations.length,193);
- assert.equal(Object.keys(d.areas).length,8);
- assert.equal(Object.keys(d.items).length,3);
- assert.equal(d.observations.every(r=>r[2]>=2015&&r[2]<=2024),true);
+ assert.equal(Object.keys(d.areas).length,baseline.distinct_area_codes);
+ assert.ok(d.observations.length>=7038);
+ assert.equal(d.areas["100"],"India");
+ assert.match(d.areas["229"],/United Kingdom/);
+ assert.equal(Object.values(atlas.coverage).reduce((s,x)=>s+x.count,0),baseline.records);
+ assert.equal(Object.values(atlas.coverage).reduce((s,x)=>s+Object.values(x.annual_cereal).reduce((a,b)=>a+b,0),0),d.observations.length);
+ assert.equal(d.observations.filter(r=>r[2]>=2015).length,7038);
+ assert.ok(d.observations.some(r=>r[0]==="229"));
 });
 
 test("LCU and USD are independent series",()=>{const d=c.fromCsv(lab.parseCsv(input));assert.equal(c.series(d,"001","15",2020,2022,"5530").rows[0][3],"1000");assert.equal(c.series(d,"001","15",2020,2022,"5532").rows.length,2);});

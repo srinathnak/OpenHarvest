@@ -11,7 +11,7 @@ function options(id,entries,value){const target=$(id);target.replaceChildren(...
 function metric(value,label){const e=el("div");e.append(el("strong",value),el("span",label));$("crop-metrics").append(e);}
 function selectedOptions(){
   const areas=Object.entries(data.areas).sort((a,b)=>a[1].localeCompare(b[1]));
-  options("area",areas,initialArea||$("area").value);
+  const prior=initialArea||$("area").value||data.observations[0][0];options("area",areas,prior);
   initialArea=null;items();
 }
 function noSeries(message){
@@ -37,7 +37,7 @@ function years(){
   const a=$("area").value,i=$("item").value,c=$("currency").value;
   const ys=data.observations.filter(r=>r[0]===a&&r[1]===i&&core.element(r)===c).map(r=>r[2]);
   const published=data.source&&data.source.kind!=="local"&&data.schema===2;
-  const first=published?2015:Math.min(...ys),last=published?2024:Math.max(...ys);
+  const historical=published&&Math.max(...ys)<2015;const first=published&&!historical?2015:Math.min(...ys),last=published&&!historical?2024:Math.max(...ys);
   const choices=Array.from({length:last-first+1},(_,i)=>[first+i,String(first+i)]);
   options("first-year",choices,first);options("last-year",choices,last);render();
 }
@@ -45,7 +45,7 @@ function provenance(){
   const source=data.source||{};
   const published=source.kind!=="local";
   const root=$("source-summary");
-  root.replaceChildren(el("strong",published?"Published historical subset":"Local CSV loaded"));
+  root.replaceChildren(el("strong",published?"Published worldwide cereal selection":"Local CSV loaded"));
   root.append(el("p",number.format(data.observations.length)+" annual price observations · "+new Set(data.observations.map(r=>r[0])).size+" areas with selected prices · "+Object.keys(data.items).length+" commodity codes"+(published?". Selected coverage only.":". "+(data.excluded_records||0)+" other-element or nonannual rows excluded.")));
   $("crop-attribution").textContent=published?"FAO. "+String(source.catalogue_revision||"").slice(0,4)+". FAOSTAT: Agricultural Producer Prices (PP). Accessed on "+String(source.retrieved_utc||"").slice(0,10)+". https://www.fao.org/faostat/en/#data/PP. Licence: CC-BY-4.0 (subject to FAO database terms and third-party exceptions).":"User-supplied FAOSTAT-format CSV. Source provenance and archive identity have not been verified. Check the provider's original terms and metadata.";
   $("crop-selection").textContent=published?source.selection||"Selected annual USD observations.":source.note||"Local data; not independently verified.";
@@ -88,7 +88,7 @@ function render(){
   const currency=$("currency").value;const result=core.series(data,a,i,first,last,currency);current={a,i,first,last,currency,result};$("series-unavailable").hidden=true;$("chart-unit").textContent="Nominal "+core.label(currency)+", as published. No exchange-rate or inflation adjustment. Local currency units may change over time; do not compare local-currency values across countries.";
   $("series-title").textContent=data.items[i]+" · "+data.areas[a];
   $("crop-metrics").replaceChildren();metric(result.rows.length?result.rows[result.rows.length-1][3]:"—",result.rows.length?"Latest in range ("+result.rows[result.rows.length-1][2]+") · "+core.label(currency):"No observed price");metric(number.format(result.rows.length),"Reported years");metric(number.format(result.missing),"Missing years");
-  chart(result,first,last,currency);$("series-note").textContent=result.missing+" missing year(s) in the selected range. Source status flags are retained without interpreting or rewriting them.";
+  chart(result,first,last,currency);$("series-note").textContent=result.missing+" missing year(s) in the selected range. "+(data.source.kind!=="local"&&result.rows.length&&result.rows.every(r=>r[2]<2015)?"Historical-only series: no matching 2015–2024 observations. ":"")+"Source status flags are retained without interpreting or rewriting them.";
   $("crop-rows").replaceChildren(...result.points.map(p=>{const tr=el("tr",undefined,p.row?"":"missing");const th=el("th",String(p.year));th.scope="row";tr.append(th,...(p.row?[p.row[3],p.row[5],p.row[4]||"(blank)",p.row[6]||"—"]:["—","—","—","No reported observation"]).map(v=>el("td",v)));return tr;}));
   $("crop-results").hidden=false;
 }
