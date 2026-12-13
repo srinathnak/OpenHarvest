@@ -138,6 +138,39 @@ def main():
                 assert not errors, errors
                 page.evaluate('window.scrollTo(0,0)')
                 page.screenshot(path=str(OUT / f'crop-explorer-{name}.png'), full_page=True)
+                page.goto(url + 'market-watch.html', wait_until='load')
+                expect(page.locator('#msp-rows tr')).to_have_count(17)
+                page.locator('#msp-search').fill('paddy')
+                expect(page.locator('#msp-rows tr')).to_have_count(2)
+                expect(page.locator('#msp-rows')).to_contain_text('2,441')
+                page.locator('#msp-search').fill('')
+                page.locator('#msp-season').select_option('rabi')
+                expect(page.locator('#msp-rows tr')).to_have_count(6)
+                expect(page.locator('#msp-rows')).to_contain_text('2,610')
+                page.locator('input[name="watch"][value="mandi"]').check()
+                fixture = ('State,District,Market,Commodity,Variety,Grade,Arrival_Date,Min Price,Max Price,Modal Price\n'
+                           'Test State,Test District,Test Mandi,Maize,Local,A,2026-12-01,10,30,20\n'
+                           'Test State,Test District,Test Mandi,Rice,Local,A,2026-12-02,30,10,0\n').encode()
+                page.locator('#mandi-file').set_input_files({'name':'synthetic.csv','mimeType':'text/csv','buffer':fixture})
+                page.locator('#mandi-unit').check()
+                page.locator('#mandi-load').click()
+                expect(page.locator('#mandi-results')).to_be_visible()
+                expect(page.locator('#mandi-rows tr')).to_have_count(2)
+                page.locator('#mandi-review').check()
+                expect(page.locator('#mandi-rows tr')).to_have_count(1)
+                expect(page.locator('#mandi-rows')).to_contain_text('Zero price')
+                with page.expect_download() as national_download:
+                    page.locator('#mandi-download').click()
+                assert national_download.value.suggested_filename == 'openharvest-mandi-selection.json'
+                page.locator('#mandi-clear').click()
+                expect(page.locator('#mandi-results')).to_be_hidden()
+                page.locator('input[name="watch"][value="uk"]').check()
+                expect(page.locator('#uk-status')).to_be_visible()
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), 'Market Watch horizontal overflow'
+                assert not errors, errors
+                page.locator('input[name="watch"][value="msp"]').check()
+                page.evaluate('window.scrollTo(0,0)')
+                page.screenshot(path=str(OUT / f'market-watch-{name}.png'), full_page=True)
                 page.close()
             browser.close()
     finally:

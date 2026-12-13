@@ -22,6 +22,10 @@ Explore our historical findings on the [public OpenHarvest observatory](https://
 
 [Explore worldwide source coverage](https://srinathnak.github.io/OpenHarvest/harvest-atlas.html). The Atlas visualizes area-level record counts, annual/monthly reporting and selected cereal price availability. The verified source extraction covers all 182 area codes and reconciles 1,319,583 records; see the [Atlas guide](docs/harvest-atlas.md).
 
+## Market Watch
+
+[Explore national agricultural data](https://srinathnak.github.io/OpenHarvest/market-watch.html): India's official MSP schedules, private AGMARKNET wholesale CSV import and a separate UK Defra index view. No live API is configured; UK snapshot publication requires verified extraction. See [national data sources and limitations](docs/market-watch.md).
+
 ## Why
 
 Existing systems already collect and analyze agricultural prices. This project focuses on preserving original values, identifying data-quality problems, and explicitly distinguishing units, currencies, market stages and observation flags. It is not a live price service, an official data standard, or a recommendation engine.

@@ -11,3 +11,5 @@ Approved design direction: use the current visual identity for new pages and com
 Data Lab extends the shared CSS, rather than replacing the approved homepage theme.
 
 Crop Explorer and Harvest Atlas also reuse the shared approved visual system. Geographic maps include source attribution, an accessible searchable table and explicit unmatched/coverage states. Never imply complete country coverage or combine local currency, USD and price indices.
+
+Market Watch also uses the same shared styling. National sources must label price measures, reporting dates and units; do not combine support prices, actual wholesale prices and indices.

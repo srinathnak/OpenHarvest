@@ -1,0 +1,17 @@
+# Market Watch (national-data pilot)
+
+The [Market Watch](https://srinathnak.github.io/OpenHarvest/market-watch.html) provides three clearly separate views. It is not a live price service or a unified national price comparison.
+
+## India: MSP policy schedules
+
+The small table is a factual transcription of Cabinet approvals and their corresponding published tables, checked against the official Press Information Bureau releases on 13 December 2026. It contains 17 Kharif crop/grade entries for 2026–27 and six Rabi crops for both 2026–27 and the announced future 2027–28 marketing season (29 price values). Sources: [Kharif approval, 13 May 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260618&lang=1&reg=48), [official corroborating table](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269182&lang=2&reg=48), [Rabi approval, 30 September 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2316941&lang=2&reg=3), [official Rabi table](https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160617&lang=1&reg=3). These are announced rupees per quintal, not transaction prices or guaranteed procurement. No data collection from individual farmers.
+
+## India: AGMARKNET wholesale price import
+
+The official resource is https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi . Data.gov.in explains API key generation and access for registered users at https://data.gov.in/help . No credentials are embedded in OpenHarvest. Automatic retrieval has not been configured. Users download official CSVs through the source portal, confirm rupees per quintal, and import locally. No raw user files are sent over a network. The browser enforces the Data Lab input limits, preserves original strings, flags invalid dates, blank identities, missing/zero/misordered prices and duplicate keys, and allows filters and JSON downloads. Source identity and accuracy of local files are unverified. Input requires the listed headers (case/spaces/underscores/hyphens normalized) and supports ISO or DD/MM/YYYY dates. Attribution: Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare, India, AGMARKNET, OGD India. [Government Open Data License–India](https://data.gov.in/Godl). This importer is tested with synthetic records only until an official CSV is obtained.
+
+## UK: Defra monthly indices
+
+Use the dated agricultural price index (2020=100) CSV release, not exchange-rate conversions or price quotations. The extraction workflow downloads and fingerprints the official CSV, selects six monthly series from January 2024 to September 2026, preserves exact index values, rejects duplicate keys and excludes blank values. Publication is separate from extraction. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). [Defra publication](https://www.gov.uk/government/statistics/agricultural-price-indices). Defra uses proxy measures in some cases; UK-wide indices are not England-only figures. No cross-source numeric merging.
+
+Run `python -m scripts.build_defra_indices` to extract; `node --test tests/national.test.cjs` to verify browser logic. No new runtime libraries. The page reuses the approved OpenHarvest design system. Google Fonts remain optional; the page CSP blocks network connections from scripts. User-provided files are held only in memory.
