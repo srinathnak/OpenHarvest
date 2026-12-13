@@ -14,7 +14,7 @@ MODULES = {
     "openharvest.py", "openharvest_hapi.py", "openharvest_wfp.py",
     "openharvest_faostat.py", "openharvest_faostat_review.py",
 }
-VERSION = "0.1.0rc4"
+VERSION = "0.1.0rc5"
 NAME = "openharvest-prototype"
 
 
@@ -55,11 +55,11 @@ def main():
         run(python, "-I", "-c", """
 from datetime import date
 from pathlib import Path
-from openharvest import audit, compare, CsvLimits, LimitError
+from openharvest import audit, compare, compare_disk, CsvLimits, LimitError
 from importlib.metadata import version
 import hashlib
 import sys
-assert version("openharvest-prototype") == "0.1.0rc4"
+assert version("openharvest-prototype") == "0.1.0rc5"
 base = Path(sys.argv[1])
 r = audit(base / "prices.csv", date(2026, 12, 13))
 assert r["records"] == 6 and r["counts"] == {"error": 2, "warning": 1}
@@ -80,6 +80,10 @@ d = compare(base / "before.csv", base / "after.csv", "row_id")
 assert d["changed_cells"] and not d["ok"]
 assert d["report_schema"] == "openharvest.compare.v2"
 assert d["inputs"]["before"]["sha256"] == hashlib.sha256((base / "before.csv").read_bytes()).hexdigest()
+s = compare_disk(base / "before.csv", base / "after.csv", "row_id", limits=CsvLimits())
+assert s.pop("engine") == "sqlite-disk-v1"
+assert s.pop("max_db_bytes") == 1024 * 1024 * 1024
+assert s == d
 """, ROOT / "examples", cwd=target)
     print("Package metadata, archive contents and isolated installed API/CLI checks passed.")
 

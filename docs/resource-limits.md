@@ -39,4 +39,4 @@ Audit v2 now includes additive fields `input` and `limits`. Compare v2 includes 
 
 ## Remaining work
 
-True disk-backed/streaming processing with exact duplicate detection, separate source version/retrieval metadata, official registry distributions, historical validity checks, and real workload benchmarks remain future work. Splitting a dataset may hide duplicates across partitions, so do not treat independent chunk checks as a global duplicate audit.
+[Disk-backed comparison](disk-comparison.md) is now available separately, with higher default input limits, bounded SQLite indexes and global unique-key checks. Disk-backed agricultural auditing, separate source version/retrieval metadata, official registry distributions, historical validity checks, and real workload benchmarks remain future work. Splitting a dataset may hide duplicates across partitions, so do not treat independent chunk checks as a global duplicate audit.

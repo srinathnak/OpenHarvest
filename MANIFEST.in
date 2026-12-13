@@ -5,6 +5,7 @@ include docs/python-api.md
 include docs/audit-contract.md
 include docs/resource-limits.md
 include docs/code-registries.md
+include docs/disk-comparison.md
 include docs/package-release.md
 include examples/prices.csv examples/before.csv examples/after.csv
 prune tests

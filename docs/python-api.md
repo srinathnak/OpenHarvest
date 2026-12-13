@@ -34,6 +34,10 @@ for change in report["changed_cells"]:
 
 Signature: `compare(before, after, key, delimiter=',', *, limits=DEFAULT_LIMITS)`. Compare v2 returns both exact-byte input fingerprints and effective limits. Requires unique, nonblank stable keys. Reports added/removed keys and columns and exact lexical changes, ignoring row and column order. Does not infer a changed identity, restore missing values or repair the originals. All values remain strings.
 
+## Larger CSV comparisons
+
+Use `compare_disk(before, after, key, delimiter=',', *, limits=DISK_LIMITS, max_db_bytes=DEFAULT_DB_BYTES, scratch_dir=None)` for larger keyed exports. It returns the same exact difference fields plus engine metadata. See [disk comparison documentation](disk-comparison.md) for storage, privacy, limits and failure semantics. This engine is opt-in and does not perform agricultural price normalization.
+
 ## Errors and adapters
 
 Budget failures raise `openharvest.LimitError` (a subclass of `DataError`), never a partial report. Malformed inputs may raise `openharvest.DataError`, `ValueError`, `csv.Error`, `OSError` or decoding/arithmetic errors. Treat these as an unsuccessful validation, not as clean results. The CLI converts those failures to exit status 2; findings or changes use 1; no errors or changes use 0. Review any report before sharing because it can contain original values.

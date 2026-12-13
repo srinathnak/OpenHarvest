@@ -1,6 +1,6 @@
 # Package release preparation
 
-OpenHarvest is preparing its first public Python package. Version 0.1.0rc4 is a pre-release candidate with bounded generic and HAPI/WFP CSV processing, exact-byte provenance, stricter audit semantics and optional reviewed registry membership checks. The package helper accepts `--artifact-dir /path/to/build` for artifacts built outside the default `dist/` directory. No PyPI upload is performed by the repository's package-check workflow. The existing provisional distribution name `openharvest-prototype` is retained to avoid unapproved renaming; check name availability and ownership before registering or publishing.
+OpenHarvest is preparing its first public Python package. Version 0.1.0rc5 is a pre-release candidate with bounded generic and HAPI/WFP CSV processing, exact-byte provenance, stricter audit semantics, optional reviewed registry membership checks and an opt-in SQLite-backed CSV comparison engine. The package helper accepts `--artifact-dir /path/to/build` for artifacts built outside the default `dist/` directory. No PyPI upload is performed by the repository's package-check workflow. The existing provisional distribution name `openharvest-prototype` is retained to avoid unapproved renaming; check name availability and ownership before registering or publishing.
 
 ## Verify the release candidate
 

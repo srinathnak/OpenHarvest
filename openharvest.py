@@ -7,7 +7,10 @@ import io
 import json
 import os
 import re
+import sqlite3
 import stat
+import tempfile
+from contextlib import closing
 from dataclasses import asdict, dataclass
 from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
@@ -40,6 +43,8 @@ class CsvLimits:
 
 
 DEFAULT_LIMITS = CsvLimits()
+DISK_LIMITS = CsvLimits(max_bytes=256 * 1024 * 1024, max_rows=1_000_000)
+DEFAULT_DB_BYTES = 1024 * 1024 * 1024
 
 
 def _read_bounded_bytes(path, max_bytes):
@@ -65,29 +70,37 @@ def _read_csv_snapshot(path, delimiter, limits):
     provenance = {'sha256': hashlib.sha256(raw).hexdigest(),
                   'bytes': len(raw), 'encoding': 'utf-8-sig', 'delimiter': delimiter}
     with io.TextIOWrapper(io.BytesIO(raw), encoding='utf-8-sig', newline='') as handle:
-        reader = csv.reader(handle, delimiter=delimiter, strict=True)
+        header, rows = _csv_rows(handle, delimiter, limits)
+        return header, list(rows), provenance
 
-        def check_fields(values, number):
-            if len(values) > limits.max_columns:
-                raise LimitError(f'CSV record {number}: exceeds max_columns ({limits.max_columns})')
-            if any(len(value) > limits.max_cell_chars for value in values):
-                raise LimitError(f'CSV record {number}: exceeds max_cell_chars ({limits.max_cell_chars})')
 
-        header = next(reader, None)
-        if not header:
-            raise DataError('CSV requires unique, nonempty column names')
-        check_fields(header, 1)
-        if any(not h.strip() for h in header) or len(set(header)) != len(header):
-            raise DataError('CSV requires unique, nonempty column names')
-        rows = []
+def _csv_rows(handle, delimiter, limits):
+    """Shared exact lexical parser; caller controls input storage and lifetime."""
+    reader = csv.reader(handle, delimiter=delimiter, strict=True)
+
+    def check_fields(values, number):
+        if len(values) > limits.max_columns:
+            raise LimitError(f'CSV record {number}: exceeds max_columns ({limits.max_columns})')
+        if any(len(value) > limits.max_cell_chars for value in values):
+            raise LimitError(f'CSV record {number}: exceeds max_cell_chars ({limits.max_cell_chars})')
+
+    header = next(reader, None)
+    if not header:
+        raise DataError('CSV requires unique, nonempty column names')
+    check_fields(header, 1)
+    if any(not h.strip() for h in header) or len(set(header)) != len(header):
+        raise DataError('CSV requires unique, nonempty column names')
+
+    def records():
         for number, values in enumerate(reader, 2):
-            if len(rows) >= limits.max_rows:
+            if number - 2 >= limits.max_rows:
                 raise LimitError(f'Input exceeds max_rows ({limits.max_rows})')
             check_fields(values, number)
             if len(values) != len(header):
                 raise DataError(f'CSV record {number}: unexpected number of columns')
-            rows.append((number, dict(zip(header, values))))
-    return header, rows, provenance
+            yield number, dict(zip(header, values))
+
+    return header, records()
 
 
 def read_csv(path, delimiter=',', *, limits=DEFAULT_LIMITS):
@@ -138,8 +151,8 @@ def _canonical_values(mapped):
         yield [row[field] for field in REQUIRED]
 
 
-def _add_limit_arguments(parser):
-    for field, default in asdict(DEFAULT_LIMITS).items():
+def _add_limit_arguments(parser, defaults=DEFAULT_LIMITS):
+    for field, default in asdict(defaults).items():
         parser.add_argument('--' + field.replace('_', '-'), type=int, default=default)
 
 
@@ -192,6 +205,138 @@ def compare(before, after, key, delimiter=',', *, limits=DEFAULT_LIMITS):
         'removed_keys': removed, 'added_keys': added, 'changed_cells': changes,
         'inputs': {'before': old_input, 'after': new_input},
         'limits': asdict(limits)}, limits)
+
+
+
+def _disk_snapshot(source, target, delimiter, limits):
+    """Copy and hash identical bytes in chunks into a private scratch file."""
+    source = Path(source)
+    if not stat.S_ISREG(source.stat().st_mode):
+        raise DataError('Input must be a regular file')
+    digest = hashlib.sha256()
+    size = 0
+    with source.open('rb') as original, target.open('xb') as snapshot:
+        if not stat.S_ISREG(os.fstat(original.fileno()).st_mode):
+            raise DataError('Input must be a regular file')
+        while True:
+            chunk = original.read(min(1024 * 1024, limits.max_bytes - size + 1))
+            if not chunk:
+                break
+            size += len(chunk)
+            if size > limits.max_bytes:
+                raise LimitError(f'Input exceeds max_bytes ({limits.max_bytes})')
+            digest.update(chunk)
+            snapshot.write(chunk)
+    return {'sha256': digest.hexdigest(), 'bytes': size,
+            'encoding': 'utf-8-sig', 'delimiter': delimiter}
+
+
+def compare_disk(before, after, key, delimiter=',', *, limits=DISK_LIMITS,
+                 max_db_bytes=DEFAULT_DB_BYTES, scratch_dir=None):
+    """Compare large CSVs using private disposable SQLite indexes and bounded output.
+
+    Keys are UTF-8 BLOBs, whose byte order preserves Unicode code-point order.
+    Rows are JSON-encoded arrays of exact decoded strings, not SQL numeric values.
+    Both complete inputs are indexed before reporting any changes.
+    """
+    if delimiter not in (',', ';', '\t'):
+        raise DataError('Delimiter must be comma, semicolon or tab')
+    if type(max_db_bytes) is not int or max_db_bytes < 4096:
+        raise DataError('max_db_bytes must be an integer of at least 4096')
+    if not isinstance(limits, CsvLimits):
+        raise DataError('limits must be CsvLimits')
+    report = {'report_schema': 'openharvest.compare.v2', 'ok': True,
+              'key_field': key, 'removed_columns': [], 'added_columns': [],
+              'removed_keys': [], 'added_keys': [], 'changed_cells': [],
+              'inputs': {}, 'limits': asdict(limits),
+              'engine': 'sqlite-disk-v1', 'max_db_bytes': max_db_bytes}
+    entries = entry_bytes = 0
+
+    def append(field, value):
+        nonlocal entries, entry_bytes
+        _check_entries(entries + 1, limits)
+        # A compact entry's size is a lower bound on its final indented JSON size.
+        # Check before retaining it, then verify the complete report at return.
+        size = len(json.dumps(value, ensure_ascii=False, separators=(',', ':')).encode('utf-8'))
+        if entry_bytes + size > limits.max_report_bytes:
+            raise LimitError(f'Report exceeds max_report_bytes ({limits.max_report_bytes})')
+        entries += 1
+        entry_bytes += size
+        report[field].append(value)
+
+    try:
+        with tempfile.TemporaryDirectory(prefix='openharvest-', dir=scratch_dir) as folder:
+            root = Path(folder)
+            with closing(sqlite3.connect(str(root / 'index.sqlite3'))) as db:
+                # The database is disposable. No durability promises, no journal
+                # sidecar, and no user-supplied SQL identifiers.
+                db.execute('PRAGMA page_size=4096')
+                db.execute('PRAGMA journal_mode=OFF')
+                db.execute('PRAGMA synchronous=OFF')
+                db.execute('PRAGMA cache_size=-4096')
+                db.execute('PRAGMA temp_store=FILE')
+                pages = min(max_db_bytes // 4096, 1_073_741_823)
+                actual = db.execute(f'PRAGMA max_page_count={pages}').fetchone()[0]
+                if actual > pages:
+                    raise LimitError('SQLite database exceeds max_db_bytes')
+                db.execute('CREATE TABLE old_rows (k BLOB PRIMARY KEY, payload TEXT NOT NULL) WITHOUT ROWID')
+                db.execute('CREATE TABLE new_rows (k BLOB PRIMARY KEY, payload TEXT NOT NULL) WITHOUT ROWID')
+
+                def index(source, label, table):
+                    snapshot = root / (label + '.csv')
+                    provenance = _disk_snapshot(source, snapshot, delimiter, limits)
+                    with snapshot.open(encoding='utf-8-sig', newline='') as handle:
+                        header, rows = _csv_rows(handle, delimiter, limits)
+                        if key not in header:
+                            raise DataError(f'Missing key column: {key}')
+                        for number, row in rows:
+                            value = row[key]
+                            if not value.strip():
+                                raise DataError(f'{label}: empty key in CSV record {number}')
+                            payload = json.dumps([row[h] for h in header], ensure_ascii=False,
+                                                 separators=(',', ':'))
+                            try:
+                                db.execute(f'INSERT INTO {table} (k, payload) VALUES (?, ?)',
+                                           (value.encode('utf-8'), payload))
+                            except sqlite3.IntegrityError as exc:
+                                raise DataError(f'{label}: duplicate key in CSV record {number}') from exc
+                    db.commit()
+                    snapshot.unlink()
+                    return header, provenance
+
+                old_columns, report['inputs']['before'] = index(before, 'before', 'old_rows')
+                new_columns, report['inputs']['after'] = index(after, 'after', 'new_rows')
+                for col in sorted(set(old_columns) - set(new_columns)):
+                    append('removed_columns', col)
+                for col in sorted(set(new_columns) - set(old_columns)):
+                    append('added_columns', col)
+                new_positions = {col: i for i, col in enumerate(new_columns)}
+                fields = [(i, new_positions[col], col) for i, col in enumerate(old_columns)
+                          if col in new_positions]
+                old = iter(db.execute('SELECT k, payload FROM old_rows ORDER BY k'))
+                new = iter(db.execute('SELECT k, payload FROM new_rows ORDER BY k'))
+                left, right = next(old, None), next(new, None)
+                while left is not None or right is not None:
+                    if right is None or (left is not None and left[0] < right[0]):
+                        append('removed_keys', left[0].decode('utf-8'))
+                        left = next(old, None)
+                    elif left is None or right[0] < left[0]:
+                        append('added_keys', right[0].decode('utf-8'))
+                        right = next(new, None)
+                    else:
+                        a, b = json.loads(left[1]), json.loads(right[1])
+                        value = left[0].decode('utf-8')
+                        for i, j, col in fields:
+                            if a[i] != b[j]:
+                                append('changed_cells', {'key': value, 'field': col,
+                                                         'before': a[i], 'after': b[j]})
+                        left, right = next(old, None), next(new, None)
+                report['ok'] = entries == 0
+                return _checked_report(report, limits)
+    except sqlite3.Error as exc:
+        if getattr(exc, 'sqlite_errorcode', None) == sqlite3.SQLITE_FULL or 'database or disk is full' in str(exc).lower():
+            raise LimitError('SQLite database exceeds max_db_bytes or available disk space') from exc
+        raise DataError(f'Disk-backed comparison failed: {exc}') from exc
 
 
 REQUIRED = ('country', 'market_id', 'commodity_id', 'date', 'currency', 'price', 'unit', 'price_type', 'price_flag', 'source')
@@ -399,21 +544,32 @@ def main(argv=None):
     diff.add_argument('before')
     diff.add_argument('after')
     diff.add_argument('--key', required=True)
+    disk = subs.add_parser('compare-disk', help='Exact keyed CSV comparison with disposable disk-backed indexes')
+    disk.add_argument('before')
+    disk.add_argument('after')
+    disk.add_argument('--key', required=True)
+    disk.add_argument('--max-db-bytes', type=int, default=DEFAULT_DB_BYTES)
+    disk.add_argument('--scratch-dir', type=Path)
     check = subs.add_parser('audit', help='Audit a canonical agricultural price CSV')
     check.add_argument('file')
     check.add_argument('--as-of', required=True, type=iso_date)
     check.add_argument('--stale-days', type=int, default=30)
-    for sub in (diff, check):
+    for sub in (diff, check, disk):
         sub.add_argument('--delimiter', choices=[',', ';', '\t'], default=',')
-        _add_limit_arguments(sub)
+        _add_limit_arguments(sub, DISK_LIMITS if sub is disk else DEFAULT_LIMITS)
     _add_registry_arguments(check)
     args = parser.parse_args(argv)
     try:
         limits = _limits_from_args(args)
-        report = (compare(args.before, args.after, args.key, args.delimiter, limits=limits)
-                  if args.command == 'compare'
-                  else audit(args.file, args.as_of, args.stale_days, args.delimiter,
-                             limits=limits, registry=_registry_from_args(args)))
+        if args.command == 'compare':
+            report = compare(args.before, args.after, args.key, args.delimiter, limits=limits)
+        elif args.command == 'compare-disk':
+            report = compare_disk(args.before, args.after, args.key, args.delimiter,
+                                  limits=limits, max_db_bytes=args.max_db_bytes,
+                                  scratch_dir=args.scratch_dir)
+        else:
+            report = audit(args.file, args.as_of, args.stale_days, args.delimiter,
+                           limits=limits, registry=_registry_from_args(args))
     except (OSError, UnicodeError, ValueError, csv.Error, ArithmeticError) as exc:
         parser.exit(2, f'openharvest: {exc}\n')
     print(json.dumps(report, ensure_ascii=False, indent=2))
