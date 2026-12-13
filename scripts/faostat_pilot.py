@@ -1,6 +1,7 @@
 """Download an official public FAOSTAT producer-price archive once and audit it."""
 import datetime as dt
 import json
+import hashlib
 import tempfile
 import urllib.request
 from pathlib import Path
@@ -14,7 +15,7 @@ TERMS = 'https://www.fao.org/contact-us/terms/db-terms-of-use/'
 
 
 def get(url, limit):
-    request = urllib.request.Request(url, headers={'User-Agent': 'OpenHarvest data-quality research pilot/0.0.4'})
+    request = urllib.request.Request(url, headers={'User-Agent': 'OpenHarvest data-quality research pilot/0.0.5'})
     with urllib.request.urlopen(request, timeout=60) as response:
         data = response.read(limit + 1)
         modified = response.headers.get('Last-Modified')
@@ -23,16 +24,34 @@ def get(url, limit):
     return data, modified
 
 
-def main():
-    catalog_bytes, _ = get(CATALOG, 5_000_000)
-    catalog = json.loads(catalog_bytes)
-    entries = catalog if isinstance(catalog, list) else catalog.get('Datasets', [])
+def producer_entry(catalog):
+    """Accept the official Datasets.Dataset wrapper or a flat list."""
+    entries = catalog
+    if isinstance(entries, dict):
+        entries = entries.get('Datasets')
+    if isinstance(entries, dict):
+        entries = entries.get('Dataset')
     if not isinstance(entries, list):
         raise ValueError('Unexpected FAOSTAT catalogue format')
-    matches = [entry for entry in entries if isinstance(entry, dict) and entry.get('DatasetCode') == 'PP']
-    if len(matches) != 1 or not matches[0].get('DateUpdate'):
-        raise ValueError('Producer Prices catalogue entry or revision not found')
-    revision = str(matches[0]['DateUpdate'])
+    matches = [entry for entry in entries if isinstance(entry, dict)
+               and entry.get('DatasetCode') == 'PP']
+    if len(matches) != 1:
+        raise ValueError('Expected exactly one Producer Prices catalogue entry')
+    entry = matches[0]
+    if not entry.get('DateUpdate'):
+        raise ValueError('Producer Prices catalogue revision not found')
+    if entry.get('FileLocation') != URL:
+        raise ValueError('Unexpected Producer Prices download URL; manual review needed')
+    rows = entry.get('FileRows')
+    if type(rows) is not int or rows < 1:
+        raise ValueError('Invalid Producer Prices catalogue row count')
+    return entry
+
+
+def main():
+    catalog_bytes, catalog_modified = get(CATALOG, 5_000_000)
+    entry = producer_entry(json.loads(catalog_bytes))
+    revision = str(entry['DateUpdate'])
     raw, modified = get(URL, MAX_DOWNLOAD)
     now = dt.datetime.now(dt.timezone.utc)
     with tempfile.TemporaryDirectory() as directory:
@@ -47,6 +66,10 @@ def main():
         'provider': 'Food and Agriculture Organization of the United Nations (FAO)',
         'database': 'FAOSTAT: Agricultural Producer Prices',
         'dataset_code': 'PP', 'catalogue_revision': revision,
+        'catalogue_sha256': hashlib.sha256(catalog_bytes).hexdigest(),
+        'catalogue_last_modified': catalog_modified,
+        'catalogue_reported_rows': entry['FileRows'],
+        'catalogue_row_count_matches_archive': report['records'] == entry['FileRows'],
         'archive_last_modified': modified, 'retrieved_utc': now.isoformat(),
         'source_url': URL, 'catalogue_url': CATALOG, 'metadata_url': METADATA,
         'license': 'CC BY 4.0, subject to FAO database terms and third-party exceptions',

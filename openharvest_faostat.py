@@ -15,8 +15,8 @@ MEMBER = 'Prices_E_All_Data_(Normalized).csv'
 REQUIRED = {'Area Code', 'Item Code', 'Element Code', 'Year', 'Months Code',
             'Months', 'Unit', 'Value', 'Flag'}
 EXPECTED_UNITS = {
-    '5530': {'LCU', 'LCU/TONNE', 'LCU/T'},
-    '5531': {'SLC', 'SLC/TONNE', 'SLC/T'},
+    '5530': {'LCU', 'LCU/TONNE', 'LCU/T', '(LCU)/T'},
+    '5531': {'SLC', 'SLC/TONNE', 'SLC/T', '(SLC)/T'},
     '5532': {'USD', 'USD/TONNE', 'USD/T'},
 }
 MAX_ROWS = 3_000_000

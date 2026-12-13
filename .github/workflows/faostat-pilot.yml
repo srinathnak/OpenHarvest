@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/faostat-pilot.yml'
+      - 'scripts/faostat_pilot.py'
+      - 'openharvest_faostat.py'
 permissions:
   contents: read
 jobs:

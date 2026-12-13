@@ -26,3 +26,5 @@ The workflow downloads a bounded public archive and emits an aggregate JSON summ
 ## Current pilot status
 
 The previous WFP Kenya pilot failed at HDX metadata retrieval with HTTP 403. The provider's restrictions were not bypassed. The FAOSTAT workflow is a separate experiment using a different public source. No real-data finding is established until the workflow runs successfully and a domain expert reviews the report.
+
+The official JSON catalogue nests entries under `Datasets.Dataset`. The pilot checks the PP entry and official archive URL, records the catalogue hash and advertised row count, and reports whether it matches the downloaded archive. A mismatch requires review (for example, a source revision between requests); it is not proof of corruption.

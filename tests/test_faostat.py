@@ -78,3 +78,9 @@ class FaostatTests(unittest.TestCase):
     def test_invalid_header(self):
         with self.assertRaises(ValueError):
             audit_csv(io.StringIO('wrong,header\n1,2\n'))
+
+    def test_documented_unit_notation(self):
+        local, standard = BASE.copy(), BASE.copy()
+        local[2], local[6] = '5530', '(LCU)/t'
+        standard[2], standard[6] = '5531', '(SLC)/t'
+        self.assertEqual(self.report(local, standard)['review_findings'], {})
