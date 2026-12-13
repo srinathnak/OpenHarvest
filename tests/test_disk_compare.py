@@ -123,10 +123,17 @@ class DiskCompareTests(unittest.TestCase):
         result = subprocess.run(cmd, capture_output=True, text=True)
         self.assertEqual(result.returncode, 1)
         self.assertEqual(json.loads(result.stdout)['engine'], 'sqlite-disk-v1')
-        result = subprocess.run(cmd + ['--max-db-bytes', '4096'], capture_output=True, text=True)
-        self.assertEqual(result.returncode, 2)
-        self.assertEqual(result.stdout, '')
-        self.assertEqual(list(self.scratch.iterdir()), [])
+        for flag, limit, expected in [
+            ('--max-db-bytes', '4096', 'max_db_bytes'),
+            ('--max-report-bytes', '20', 'max_report_bytes'),
+        ]:
+            with self.subTest(flag=flag):
+                result = subprocess.run(cmd + [flag, limit], capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, '')
+                self.assertIn(expected, result.stderr)
+                self.assertNotIn('PermissionError', result.stderr)
+                self.assertEqual(list(self.scratch.iterdir()), [])
 
 
     def test_nul_parser_behavior_matches_running_python(self):

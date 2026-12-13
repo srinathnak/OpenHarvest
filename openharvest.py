@@ -267,20 +267,20 @@ def compare_disk(before, after, key, delimiter=',', *, limits=DISK_LIMITS,
     try:
         with tempfile.TemporaryDirectory(prefix='openharvest-', dir=scratch_dir) as folder:
             root = Path(folder)
-            with closing(sqlite3.connect(str(root / 'index.sqlite3'))) as db:
+            with closing(sqlite3.connect(str(root / 'index.sqlite3'))) as db, closing(db.cursor()) as cursor:
                 # The database is disposable. No durability promises, no journal
                 # sidecar, and no user-supplied SQL identifiers.
-                db.execute('PRAGMA page_size=4096')
-                db.execute('PRAGMA journal_mode=OFF')
-                db.execute('PRAGMA synchronous=OFF')
-                db.execute('PRAGMA cache_size=-4096')
-                db.execute('PRAGMA temp_store=FILE')
+                cursor.execute('PRAGMA page_size=4096')
+                cursor.execute('PRAGMA journal_mode=OFF')
+                cursor.execute('PRAGMA synchronous=OFF')
+                cursor.execute('PRAGMA cache_size=-4096')
+                cursor.execute('PRAGMA temp_store=FILE')
                 pages = min(max_db_bytes // 4096, 1_073_741_823)
-                actual = db.execute(f'PRAGMA max_page_count={pages}').fetchone()[0]
+                actual = cursor.execute(f'PRAGMA max_page_count={pages}').fetchone()[0]
                 if actual > pages:
                     raise LimitError('SQLite database exceeds max_db_bytes')
-                db.execute('CREATE TABLE old_rows (k BLOB PRIMARY KEY, payload TEXT NOT NULL) WITHOUT ROWID')
-                db.execute('CREATE TABLE new_rows (k BLOB PRIMARY KEY, payload TEXT NOT NULL) WITHOUT ROWID')
+                cursor.execute('CREATE TABLE old_rows (k BLOB PRIMARY KEY, payload TEXT NOT NULL) WITHOUT ROWID')
+                cursor.execute('CREATE TABLE new_rows (k BLOB PRIMARY KEY, payload TEXT NOT NULL) WITHOUT ROWID')
 
                 def index(source, label, table):
                     snapshot = root / (label + '.csv')
@@ -296,7 +296,7 @@ def compare_disk(before, after, key, delimiter=',', *, limits=DISK_LIMITS,
                             payload = json.dumps([row[h] for h in header], ensure_ascii=False,
                                                  separators=(',', ':'))
                             try:
-                                db.execute(f'INSERT INTO {table} (k, payload) VALUES (?, ?)',
+                                cursor.execute(f'INSERT INTO {table} (k, payload) VALUES (?, ?)',
                                            (value.encode('utf-8'), payload))
                             except sqlite3.IntegrityError as exc:
                                 raise DataError(f'{label}: duplicate key in CSV record {number}') from exc
@@ -313,24 +313,26 @@ def compare_disk(before, after, key, delimiter=',', *, limits=DISK_LIMITS,
                 new_positions = {col: i for i, col in enumerate(new_columns)}
                 fields = [(i, new_positions[col], col) for i, col in enumerate(old_columns)
                           if col in new_positions]
-                old = iter(db.execute('SELECT k, payload FROM old_rows ORDER BY k'))
-                new = iter(db.execute('SELECT k, payload FROM new_rows ORDER BY k'))
-                left, right = next(old, None), next(new, None)
-                while left is not None or right is not None:
-                    if right is None or (left is not None and left[0] < right[0]):
-                        append('removed_keys', left[0].decode('utf-8'))
-                        left = next(old, None)
-                    elif left is None or right[0] < left[0]:
-                        append('added_keys', right[0].decode('utf-8'))
-                        right = next(new, None)
-                    else:
-                        a, b = json.loads(left[1]), json.loads(right[1])
-                        value = left[0].decode('utf-8')
-                        for i, j, col in fields:
-                            if a[i] != b[j]:
-                                append('changed_cells', {'key': value, 'field': col,
-                                                         'before': a[i], 'after': b[j]})
-                        left, right = next(old, None), next(new, None)
+                # Explicitly finalize both active statements before closing the database.
+                # On Windows an unfinished cursor can retain the file lock on error.
+                with closing(db.execute('SELECT k, payload FROM old_rows ORDER BY k')) as old, \
+                     closing(db.execute('SELECT k, payload FROM new_rows ORDER BY k')) as new:
+                    left, right = next(old, None), next(new, None)
+                    while left is not None or right is not None:
+                        if right is None or (left is not None and left[0] < right[0]):
+                            append('removed_keys', left[0].decode('utf-8'))
+                            left = next(old, None)
+                        elif left is None or right[0] < left[0]:
+                            append('added_keys', right[0].decode('utf-8'))
+                            right = next(new, None)
+                        else:
+                            a, b = json.loads(left[1]), json.loads(right[1])
+                            value = left[0].decode('utf-8')
+                            for i, j, col in fields:
+                                if a[i] != b[j]:
+                                    append('changed_cells', {'key': value, 'field': col,
+                                                             'before': a[i], 'after': b[j]})
+                            left, right = next(old, None), next(new, None)
                 report['ok'] = entries == 0
                 return _checked_report(report, limits)
     except sqlite3.Error as exc:

@@ -14,7 +14,7 @@ MODULES = {
     "openharvest.py", "openharvest_hapi.py", "openharvest_wfp.py",
     "openharvest_faostat.py", "openharvest_faostat_review.py",
 }
-VERSION = "0.1.0rc5"
+VERSION = "0.1.0rc6"
 NAME = "openharvest-prototype"
 
 
@@ -59,7 +59,7 @@ from openharvest import audit, compare, compare_disk, CsvLimits, LimitError
 from importlib.metadata import version
 import hashlib
 import sys
-assert version("openharvest-prototype") == "0.1.0rc5"
+assert version("openharvest-prototype") == "0.1.0rc6"
 base = Path(sys.argv[1])
 r = audit(base / "prices.csv", date(2026, 12, 13))
 assert r["records"] == 6 and r["counts"] == {"error": 2, "warning": 1}

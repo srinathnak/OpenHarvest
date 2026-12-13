@@ -1,6 +1,6 @@
 # Package release preparation
 
-OpenHarvest is preparing its first public Python package. Version 0.1.0rc5 is a pre-release candidate with bounded generic and HAPI/WFP CSV processing, exact-byte provenance, stricter audit semantics, optional reviewed registry membership checks and an opt-in SQLite-backed CSV comparison engine. The package helper accepts `--artifact-dir /path/to/build` for artifacts built outside the default `dist/` directory. No PyPI upload is performed by the repository's package-check workflow. The existing provisional distribution name `openharvest-prototype` is retained to avoid unapproved renaming; check name availability and ownership before registering or publishing.
+OpenHarvest is preparing its first public Python package. Version 0.1.0rc6 is a pre-release candidate with bounded generic and HAPI/WFP CSV processing, exact-byte provenance, stricter audit semantics, optional reviewed registry membership checks and an opt-in SQLite-backed CSV comparison engine. The package helper accepts `--artifact-dir /path/to/build` for artifacts built outside the default `dist/` directory. No PyPI upload is performed by the repository's package-check workflow. The existing provisional distribution name `openharvest-prototype` is retained to avoid unapproved renaming; check name availability and ownership before registering or publishing.
 
 ## Verify the release candidate
 
@@ -27,3 +27,7 @@ Only core code, license, documentation and small synthetic examples belong in di
 5. Announce the package only after the public install is verified. Do not claim downstream users, dependencies or downloads that are not documented.
 
 For now use `python -m pip install .` from a local checkout. Do not install an unrelated package with a similar name.
+
+## Release review gate
+
+A separate AI-assisted assessment of the rc5 revision `11bf47461ce20e10c8dc94bb0943891c7dbef03e` recommended a conditional experimental release. GitHub's cross-platform CI independently identified a Windows SQLite cursor cleanup failure, so rc6 explicitly closes cursor resources before removing scratch files. The rc5 assessment does not certify rc6. Confirm all current checks and review the narrow change before authorizing publication. [Review summary](../reports/technical-review-2-2026-12-13.md).
