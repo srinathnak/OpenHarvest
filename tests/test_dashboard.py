@@ -40,3 +40,12 @@ class DashboardTests(unittest.TestCase):
         for asset in ('dashboard-data.js', 'dashboard.js', 'dashboard.css'):
             self.assertIn(asset, html)
             self.assertTrue((docs / asset).is_file())
+
+    def test_agricultural_artwork_is_local(self):
+        docs = TARGET.parent
+        html = (docs / 'index.html').read_text(encoding='utf-8')
+        for asset in ('assets/fieldscape.svg', 'assets/harvest-mark.svg'):
+            self.assertIn(asset, html)
+            self.assertTrue((docs / asset).is_file())
+        self.assertIn('Historical data', html)
+        self.assertIn('Review candidates, not confirmed errors.', html)

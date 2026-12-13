@@ -8,7 +8,7 @@ The FAOSTAT pilot processed 1,319,583 actual producer-price and related observat
 
 ## Research dashboard
 
-Explore our historical findings with the [static dashboard](docs/index.html) and [local preview / GitHub Pages setup instructions](docs/dashboard.md). The latest [matched currency-series investigation](reports/faostat-counterparts-2026-12-13.md) reproduced the pinned snapshot and found positive LCU and USD counterparts for all 56 SLC zero-price keys. All 56 tests passed in that pilot. This is an automated research result, not a proven conversion defect; independent expert review remains outstanding.
+Explore our historical findings on the [public OpenHarvest observatory](https://srinathnak.github.io/OpenHarvest/) ([website source](docs/index.html)) and [local preview / GitHub Pages setup instructions](docs/dashboard.md). The latest [matched currency-series investigation](reports/faostat-counterparts-2026-12-13.md) reproduced the pinned snapshot and found positive LCU and USD counterparts for all 56 SLC zero-price keys. All 56 tests passed in that pilot. This is an automated research result, not a proven conversion defect; independent expert review remains outstanding.
 
 ## Why
 
