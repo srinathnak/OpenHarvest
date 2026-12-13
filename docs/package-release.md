@@ -1,6 +1,6 @@
 # Package release preparation
 
-OpenHarvest is preparing its first public Python package. Version 0.1.0rc2 is a pre-release candidate with stricter duplicate and unit validation. The package helper accepts `--artifact-dir /path/to/build` for artifacts built outside the default `dist/` directory. No PyPI upload is performed by the repository's package-check workflow. The existing provisional distribution name `openharvest-prototype` is retained to avoid unapproved renaming; check name availability and ownership before registering or publishing.
+OpenHarvest is preparing its first public Python package. Version 0.1.0rc3 is a pre-release candidate with stricter duplicate and unit validation, bounded Python CSV inputs/reports and byte-level provenance. The package helper accepts `--artifact-dir /path/to/build` for artifacts built outside the default `dist/` directory. No PyPI upload is performed by the repository's package-check workflow. The existing provisional distribution name `openharvest-prototype` is retained to avoid unapproved renaming; check name availability and ownership before registering or publishing.
 
 ## Verify the release candidate
 

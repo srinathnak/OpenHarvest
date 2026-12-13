@@ -14,7 +14,7 @@ MODULES = {
     "openharvest.py", "openharvest_hapi.py", "openharvest_wfp.py",
     "openharvest_faostat.py", "openharvest_faostat_review.py",
 }
-VERSION = "0.1.0rc2"
+VERSION = "0.1.0rc3"
 NAME = "openharvest-prototype"
 
 
@@ -55,18 +55,29 @@ def main():
         run(python, "-I", "-c", """
 from datetime import date
 from pathlib import Path
-from openharvest import audit, compare
+from openharvest import audit, compare, CsvLimits, LimitError
 from importlib.metadata import version
+import hashlib
 import sys
-assert version("openharvest-prototype") == "0.1.0rc2"
+assert version("openharvest-prototype") == "0.1.0rc3"
 base = Path(sys.argv[1])
 r = audit(base / "prices.csv", date(2026, 12, 13))
 assert r["records"] == 6 and r["counts"] == {"error": 2, "warning": 1}
 assert r["report_schema"] == "openharvest.audit.v2"
 assert r["normalized_count"] == 4 and r["excluded_count"] == 2
+assert r["input"]["sha256"] == hashlib.sha256((base / "prices.csv").read_bytes()).hexdigest()
+assert r["limits"]["max_rows"] == 50000
+try:
+    audit(base / "prices.csv", date(2026, 12, 13), limits=CsvLimits(max_rows=1))
+except LimitError:
+    pass
+else:
+    raise AssertionError("Expected installed-wheel row limit")
 assert not r["ok"] and not r["normalization_complete"]
 d = compare(base / "before.csv", base / "after.csv", "row_id")
 assert d["changed_cells"] and not d["ok"]
+assert d["report_schema"] == "openharvest.compare.v2"
+assert d["inputs"]["before"]["sha256"] == hashlib.sha256((base / "before.csv").read_bytes()).hexdigest()
 """, ROOT / "examples", cwd=target)
     print("Package metadata, archive contents and isolated installed API/CLI checks passed.")
 

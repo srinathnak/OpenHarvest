@@ -1,10 +1,14 @@
 import datetime as dt
+import hashlib
+import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from decimal import Decimal
 from pathlib import Path
 
-from openharvest import DataError, audit, compare, kilograms, iso_date
+from openharvest import CsvLimits, DataError, LimitError, audit, compare, kilograms, iso_date, read_csv
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -133,3 +137,92 @@ class AgricultureTests(unittest.TestCase):
             self.assertEqual(report['counts'], {'error': 0, 'warning': 1})
             self.assertEqual(report['normalized_count'], 1)
             self.assertEqual(report['excluded_count'], 0)
+
+
+class ResourceAndProvenanceTests(unittest.TestCase):
+    def test_exact_bytes_fingerprint_includes_bom_and_line_endings(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = Path(d) / 'a.csv', Path(d) / 'b.csv'
+            original = b'\xef\xbb\xbfid;value\r\n001;hello\r\n'
+            updated = b'id;value\n001;hello\n'
+            a.write_bytes(original)
+            b.write_bytes(updated)
+            result = compare(a, b, 'id', ';')
+            self.assertTrue(result['ok'])
+            self.assertEqual(result['report_schema'], 'openharvest.compare.v2')
+            self.assertEqual(result['inputs']['before']['sha256'], hashlib.sha256(original).hexdigest())
+            self.assertEqual(result['inputs']['after']['sha256'], hashlib.sha256(updated).hexdigest())
+            self.assertEqual(result['inputs']['before']['bytes'], len(original))
+            self.assertEqual(result['inputs']['before']['delimiter'], ';')
+            self.assertNotEqual(result['inputs']['before']['sha256'], result['inputs']['after']['sha256'])
+            self.assertEqual(a.read_bytes(), original)
+            self.assertEqual(b.read_bytes(), updated)
+
+    def test_audit_fingerprint_and_limits(self):
+        p = ROOT / 'examples/prices.csv'
+        raw = p.read_bytes()
+        limits = CsvLimits(max_bytes=len(raw), max_rows=6)
+        result = audit(p, dt.date(2026, 12, 13), limits=limits)
+        self.assertEqual(result['input']['sha256'], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(result['input']['bytes'], len(raw))
+        self.assertEqual(result['limits']['max_rows'], 6)
+        self.assertEqual(result['normalized_count'] + result['excluded_count'], 6)
+        with self.assertRaisesRegex(LimitError, 'max_bytes'):
+            audit(p, dt.date(2026, 12, 13), limits=CsvLimits(max_bytes=len(raw)-1))
+        with self.assertRaisesRegex(LimitError, 'max_rows'):
+            audit(p, dt.date(2026, 12, 13), limits=CsvLimits(max_rows=5))
+
+    def test_column_cell_and_row_limits(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'table.csv'
+            p.write_text('id,value\n1,abcd\n2,efgh\n', encoding='utf-8')
+            self.assertEqual(len(read_csv(p, limits=CsvLimits(max_rows=2))[1]), 2)
+            for name, kwargs in [('max_rows', {'max_rows': 1}),
+                                 ('max_columns', {'max_columns': 1}),
+                                 ('max_cell_chars', {'max_cell_chars': 3})]:
+                with self.subTest(name=name), self.assertRaisesRegex(LimitError, name):
+                    read_csv(p, limits=CsvLimits(**kwargs))
+            p.write_text('id,x\n1,abcdef\n', encoding='utf-8')
+            with self.assertRaisesRegex(LimitError, 'max_cell_chars'):
+                read_csv(p, limits=CsvLimits(max_cell_chars=3))
+
+    def test_report_entry_budget_audit_and_compare(self):
+        with self.assertRaisesRegex(LimitError, 'max_report_entries'):
+            audit(ROOT / 'examples/prices.csv', dt.date(2026, 12, 13),
+                  limits=CsvLimits(max_report_entries=6))
+        with self.assertRaisesRegex(LimitError, 'max_report_entries'):
+            compare(ROOT / 'examples/before.csv', ROOT / 'examples/after.csv',
+                    'row_id', limits=CsvLimits(max_report_entries=5))
+        with tempfile.TemporaryDirectory() as d:
+            a, b = Path(d) / 'a.csv', Path(d) / 'b.csv'
+            a.write_text('id,x\n1,a\n2,b\n', encoding='utf-8')
+            b.write_text('id,x\n3,a\n4,b\n', encoding='utf-8')
+            with self.assertRaisesRegex(LimitError, 'max_report_entries'):
+                compare(a, b, 'id', limits=CsvLimits(max_report_entries=3))
+
+    def test_output_byte_limit_and_cli_fails_without_partial_json(self):
+        p = ROOT / 'examples/prices.csv'
+        with self.assertRaisesRegex(LimitError, 'max_report_bytes'):
+            audit(p, dt.date(2026, 12, 13), limits=CsvLimits(max_report_bytes=100))
+        result = subprocess.run([sys.executable, str(ROOT / 'openharvest.py'),
+                                 'audit', str(p), '--as-of', '2026-12-13',
+                                 '--max-report-bytes', '100'],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, '')
+        self.assertIn('max_report_bytes', result.stderr)
+
+    def test_invalid_limits(self):
+        for value in (0, -1, True, 1.5, '10'):
+            with self.subTest(value=value), self.assertRaises(DataError):
+                CsvLimits(max_rows=value)
+
+    def test_unicode_report_byte_limit(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = Path(d) / 'a.csv', Path(d) / 'b.csv'
+            a.write_text('id,x\n1,abc\n', encoding='utf-8')
+            b.write_text('id,x\n1,' + chr(0x4e00) * 500 + '\n', encoding='utf-8')
+            report = compare(a, b, 'id')
+            self.assertEqual(report['changed_cells'][0]['after'], chr(0x4e00) * 500)
+            with self.assertRaisesRegex(LimitError, 'max_report_bytes'):
+                compare(a, b, 'id', limits=CsvLimits(max_report_bytes=1400))

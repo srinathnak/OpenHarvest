@@ -2,8 +2,13 @@
 import argparse
 import csv
 import datetime as dt
+import hashlib
+import io
 import json
+import os
 import re
+import stat
+from dataclasses import asdict, dataclass
 from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 
@@ -12,24 +17,97 @@ class DataError(ValueError):
     """Malformed input that cannot be processed safely."""
 
 
-def read_csv(path, delimiter=','):
-    with Path(path).open(encoding='utf-8-sig', newline='') as handle:
+class LimitError(DataError):
+    """The requested operation exceeds its configured resource budget."""
+
+
+@dataclass(frozen=True)
+class CsvLimits:
+    """Per-input and per-report budgets for the in-memory canonical CSV engine."""
+
+    max_bytes: int = 8 * 1024 * 1024
+    max_rows: int = 50_000
+    max_columns: int = 128
+    max_cell_chars: int = 65_536
+    max_report_entries: int = 100_000
+    max_report_bytes: int = 32 * 1024 * 1024
+
+    def __post_init__(self):
+        for name, value in asdict(self).items():
+            if type(value) is not int or value < 1:
+                raise DataError(f'{name} must be a positive integer')
+
+
+DEFAULT_LIMITS = CsvLimits()
+
+
+def _read_csv_snapshot(path, delimiter, limits):
+    """Hash and parse the same bounded byte snapshot, without reopening the input."""
+    if delimiter not in (',', ';', '\t'):
+        raise DataError('Delimiter must be comma, semicolon or tab')
+    path = Path(path)
+    if not stat.S_ISREG(path.stat().st_mode):
+        raise DataError('CSV input must be a regular file')
+    with path.open('rb') as handle:
+        # Read at most one byte beyond the limit; do not rely on file-size metadata.
+        if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+            raise DataError('CSV input must be a regular file')
+        raw = handle.read(limits.max_bytes + 1)
+    if len(raw) > limits.max_bytes:
+        raise LimitError(f'Input exceeds max_bytes ({limits.max_bytes})')
+    provenance = {'sha256': hashlib.sha256(raw).hexdigest(),
+                  'bytes': len(raw), 'encoding': 'utf-8-sig', 'delimiter': delimiter}
+    with io.TextIOWrapper(io.BytesIO(raw), encoding='utf-8-sig', newline='') as handle:
         reader = csv.reader(handle, delimiter=delimiter, strict=True)
+
+        def check_fields(values, number):
+            if len(values) > limits.max_columns:
+                raise LimitError(f'CSV record {number}: exceeds max_columns ({limits.max_columns})')
+            if any(len(value) > limits.max_cell_chars for value in values):
+                raise LimitError(f'CSV record {number}: exceeds max_cell_chars ({limits.max_cell_chars})')
+
         header = next(reader, None)
-        if not header or any(not h.strip() for h in header) or len(set(header)) != len(header):
+        if not header:
+            raise DataError('CSV requires unique, nonempty column names')
+        check_fields(header, 1)
+        if any(not h.strip() for h in header) or len(set(header)) != len(header):
             raise DataError('CSV requires unique, nonempty column names')
         rows = []
         for number, values in enumerate(reader, 2):
+            if len(rows) >= limits.max_rows:
+                raise LimitError(f'Input exceeds max_rows ({limits.max_rows})')
+            check_fields(values, number)
             if len(values) != len(header):
                 raise DataError(f'CSV record {number}: unexpected number of columns')
             rows.append((number, dict(zip(header, values))))
+    return header, rows, provenance
+
+
+def read_csv(path, delimiter=',', *, limits=DEFAULT_LIMITS):
+    """Read a bounded UTF-8 CSV; retain the existing two-value return interface."""
+    header, rows, _ = _read_csv_snapshot(path, delimiter, limits)
     return header, rows
 
 
-def compare(before, after, key, delimiter=','):
+def _check_entries(count, limits):
+    if count > limits.max_report_entries:
+        raise LimitError(f'Report exceeds max_report_entries ({limits.max_report_entries})')
+
+
+def _checked_report(report, limits):
+    """Measure the actual CLI JSON representation incrementally before returning."""
+    size = 0
+    for chunk in json.JSONEncoder(ensure_ascii=False, indent=2).iterencode(report):
+        size += len(chunk.encode('utf-8'))
+        if size > limits.max_report_bytes:
+            raise LimitError(f'Report exceeds max_report_bytes ({limits.max_report_bytes})')
+    return report
+
+
+def compare(before, after, key, delimiter=',', *, limits=DEFAULT_LIMITS):
     """Compare exact strings, ignoring row and column order. Never guess a changed key."""
     def index(path):
-        columns, rows = read_csv(path, delimiter)
+        columns, rows, provenance = _read_csv_snapshot(path, delimiter, limits)
         if key not in columns:
             raise DataError(f'Missing key column: {key}')
         result = {}
@@ -38,21 +116,28 @@ def compare(before, after, key, delimiter=','):
             if not value.strip() or value in result:
                 raise DataError(f'Empty or duplicate key in CSV record {number}')
             result[value] = row
-        return columns, result
-    old_columns, old = index(before)
-    new_columns, new = index(after)
+        return columns, result, provenance
+    old_columns, old, old_input = index(before)
+    new_columns, new, new_input = index(after)
     removed_columns = sorted(set(old_columns) - set(new_columns))
     added_columns = sorted(set(new_columns) - set(old_columns))
     removed = sorted(old.keys() - new.keys())
     added = sorted(new.keys() - old.keys())
+    entries = len(removed_columns) + len(added_columns) + len(removed) + len(added)
+    _check_entries(entries, limits)
     changes = []
     for value in sorted(old.keys() & new.keys()):
         for col in old_columns:
             if col in new[value] and old[value][col] != new[value][col]:
+                _check_entries(entries + len(changes) + 1, limits)
                 changes.append({'key': value, 'field': col, 'before': old[value][col], 'after': new[value][col]})
-    return {'ok': not any((removed_columns, added_columns, removed, added, changes)),
-            'key_field': key, 'removed_columns': removed_columns, 'added_columns': added_columns,
-            'removed_keys': removed, 'added_keys': added, 'changed_cells': changes}
+    return _checked_report({
+        'report_schema': 'openharvest.compare.v2',
+        'ok': not any((removed_columns, added_columns, removed, added, changes)),
+        'key_field': key, 'removed_columns': removed_columns, 'added_columns': added_columns,
+        'removed_keys': removed, 'added_keys': added, 'changed_cells': changes,
+        'inputs': {'before': old_input, 'after': new_input},
+        'limits': asdict(limits)}, limits)
 
 
 REQUIRED = ('country', 'market_id', 'commodity_id', 'date', 'currency', 'price', 'unit', 'price_type', 'price_flag', 'source')
@@ -101,11 +186,11 @@ def iso_date(value):
     return dt.date.fromisoformat(value)
 
 
-def audit(path, as_of, stale_days=30, delimiter=','):
+def audit(path, as_of, stale_days=30, delimiter=',', *, limits=DEFAULT_LIMITS):
     """Audit canonical market observations; warnings never imply that a price is false."""
     if stale_days < 0:
         raise DataError('stale-days must be nonnegative')
-    columns, rows = read_csv(path, delimiter)
+    columns, rows, provenance = _read_csv_snapshot(path, delimiter, limits)
     missing = set(REQUIRED) - set(columns)
     if missing:
         raise DataError('Missing required columns: ' + ', '.join(sorted(missing)))
@@ -114,6 +199,7 @@ def audit(path, as_of, stale_days=30, delimiter=','):
     for number, row in rows:
         start = len(findings)
         def add(code, severity, field, **context):
+            _check_entries(len(findings) + len(normalized) + 1, limits)
             findings.append({'record': number, 'code': code, 'severity': severity, 'field': field, **context})
         for field in REQUIRED:
             if not row[field].strip():
@@ -158,16 +244,18 @@ def audit(path, as_of, stale_days=30, delimiter=','):
             with localcontext() as ctx:
                 ctx.prec = 28
                 per_kg = str(price / weight)
+            _check_entries(len(findings) + len(normalized) + 1, limits)
             normalized.append({'record': number, 'original': row, 'price_per_kg': per_kg,
                                'currency': row['currency'], 'price_type': row['price_type'],
                                'price_flag': row['price_flag']})
     counts = {severity: sum(f['severity'] == severity for f in findings) for severity in ('error', 'warning')}
     complete = len(normalized) == len(rows)
-    return {'report_schema': AUDIT_SCHEMA, 'identity_schema': IDENTITY_SCHEMA,
+    return _checked_report({'report_schema': AUDIT_SCHEMA, 'identity_schema': IDENTITY_SCHEMA,
             'ok': counts['error'] == 0 and complete, 'as_of': as_of.isoformat(), 'stale_days': stale_days,
             'records': len(rows), 'normalized_count': len(normalized),
             'excluded_count': len(rows) - len(normalized), 'normalization_complete': complete,
-            'counts': counts, 'findings': findings, 'normalized': normalized}
+            'counts': counts, 'findings': findings, 'normalized': normalized,
+            'input': provenance, 'limits': asdict(limits)}, limits)
 
 
 def main(argv=None):
@@ -183,10 +271,14 @@ def main(argv=None):
     check.add_argument('--stale-days', type=int, default=30)
     for sub in (diff, check):
         sub.add_argument('--delimiter', choices=[',', ';', '\t'], default=',')
+        for field, default in asdict(DEFAULT_LIMITS).items():
+            sub.add_argument('--' + field.replace('_', '-'), type=int, default=default)
     args = parser.parse_args(argv)
     try:
-        report = (compare(args.before, args.after, args.key, args.delimiter) if args.command == 'compare'
-                  else audit(args.file, args.as_of, args.stale_days, args.delimiter))
+        limits = CsvLimits(**{field: getattr(args, field) for field in asdict(DEFAULT_LIMITS)})
+        report = (compare(args.before, args.after, args.key, args.delimiter, limits=limits)
+                  if args.command == 'compare'
+                  else audit(args.file, args.as_of, args.stale_days, args.delimiter, limits=limits))
     except (OSError, UnicodeError, ValueError, csv.Error, ArithmeticError) as exc:
         parser.exit(2, f'openharvest: {exc}\n')
     print(json.dumps(report, ensure_ascii=False, indent=2))

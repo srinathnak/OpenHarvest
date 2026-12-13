@@ -20,7 +20,7 @@ for finding in report["findings"]:
     print(finding["record"], finding["severity"], finding["code"], finding["field"])
 ```
 
-Signature: `audit(path, as_of, stale_days=30, delimiter=',')`. Provide a filesystem path and an explicit Python date. The canonical CSV fields are documented in the README. Returns `ok`, `as_of`, `stale_days`, `records`, `counts`, `findings`, `normalized`, `report_schema`, `identity_schema`, `normalized_count`, `excluded_count` and `normalization_complete`. In audit v2, unresolved duplicate keys and unsupported mass units are errors. Every member of a duplicate group is excluded from normalization, and no winner is selected. Check `ok` and `normalization_complete` before downstream use. Read the [audit contract](audit-contract.md) for the exact key, field semantics and migration notes. A warning is not proof of economic inaccuracy. Only explicitly supported mass units are converted, in original currency and price stage; no exchange-rate conversion or interpolation occurs. Normalized rows contain original fields. Choose freshness thresholds appropriate for the reporting schedule. The API loads data into memory; use bounded, trusted inputs.
+Signature: `audit(path, as_of, stale_days=30, delimiter=',', *, limits=DEFAULT_LIMITS)`. Provide a filesystem path and an explicit Python date. The canonical CSV fields are documented in the README. Returns `ok`, `as_of`, `stale_days`, `records`, `counts`, `findings`, `normalized`, `report_schema`, `identity_schema`, `normalized_count`, `excluded_count` and `normalization_complete`. In audit v2, unresolved duplicate keys and unsupported mass units are errors. Every member of a duplicate group is excluded from normalization, and no winner is selected. Check `ok` and `normalization_complete` before downstream use. Read the [audit contract](audit-contract.md) for the exact key, field semantics and migration notes. A warning is not proof of economic inaccuracy. Only explicitly supported mass units are converted, in original currency and price stage; no exchange-rate conversion or interpolation occurs. Normalized rows contain original fields. Choose freshness thresholds appropriate for the reporting schedule. The API loads bounded snapshots into memory and returns the exact byte fingerprint and configured limits. Defaults are 8 MiB, 50,000 records, 128 columns and 65,536 decoded characters per cell, with separate entry and report-byte budgets. See [resource limits and provenance](resource-limits.md).
 
 ## Exact comparison
 
@@ -32,11 +32,11 @@ for change in report["changed_cells"]:
     print(change["key"], change["field"], change["before"], change["after"])
 ```
 
-Signature: `compare(before, after, key, delimiter=',')`. Requires unique, nonblank stable keys. Reports added/removed keys and columns and exact lexical changes, ignoring row and column order. Does not infer a changed identity, restore missing values or repair the originals. All values remain strings.
+Signature: `compare(before, after, key, delimiter=',', *, limits=DEFAULT_LIMITS)`. Compare v2 returns both exact-byte input fingerprints and effective limits. Requires unique, nonblank stable keys. Reports added/removed keys and columns and exact lexical changes, ignoring row and column order. Does not infer a changed identity, restore missing values or repair the originals. All values remain strings.
 
 ## Errors and adapters
 
-Malformed inputs may raise `openharvest.DataError`, `ValueError`, `csv.Error`, `OSError` or decoding/arithmetic errors. Treat these as an unsuccessful validation, not as clean results. The CLI converts those failures to exit status 2; findings or changes use 1; no errors or changes use 0. Review any report before sharing because it can contain original values.
+Budget failures raise `openharvest.LimitError` (a subclass of `DataError`), never a partial report. Malformed inputs may raise `openharvest.DataError`, `ValueError`, `csv.Error`, `OSError` or decoding/arithmetic errors. Treat these as an unsuccessful validation, not as clean results. The CLI converts those failures to exit status 2; findings or changes use 1; no errors or changes use 0. Review any report before sharing because it can contain original values.
 
 Use existing [FAOSTAT](faostat.md), [HDX HAPI](hapi.md) and [WFP](wfp.md) adapter guides for source-specific semantics. FAOSTAT has a verified real-data pilot; HAPI has synthetic tests and WFP live validation remains blocked. No AGMARKNET API is enabled.
 
