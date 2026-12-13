@@ -17,3 +17,7 @@ The manually runnable WFP country pilot workflow also runs on the push that intr
 Source: WFP Food Prices through HDX, https://data.humdata.org/dataset/e0d3fba6-f9a2-45d7-b949-140c455197ff . No endorsement or partnership implied.
 
 Status: adapter and pilot are experimental. Synthetic tests are not real-data validation. See the Actions run for actual execution status.
+
+## Canonical audit v2 compatibility
+
+Unsupported or ambiguous units are errors under the mass-normalization contract, not assertions that the source unit is invalid. Every repeated canonical key member is excluded from normalization; duplicate findings include original related source-record ordinals. A non-mass observation can be legitimate but requires a different schema. The adapter preserves the raw source fields. The outer `input_sha256` identifies original input bytes; nested `audit.input.sha256` identifies the generated canonical CSV. The core's default [resource limits](resource-limits.md) apply to that generated CSV and nested report, but the original adapter input and outer report still use unbounded in-memory processing. Use bounded trusted source extracts; full adapter resource controls remain unimplemented.

@@ -77,6 +77,8 @@ def audit_hapi(path, as_of, stale_days=60):
         result = audit(target, as_of, stale_days)
     for entry in result['findings'] + result['normalized']:
         entry['source_record'] = mapped[entry['record'] - 2][0]
+        if 'related_record' in entry:
+            entry['related_source_record'] = mapped[entry['related_record'] - 2][0]
     return {
         'ok': not rejected and result['ok'],
         'adapter': 'hdx-hapi-food-prices-v1',
@@ -87,7 +89,7 @@ def audit_hapi(path, as_of, stale_days=60):
         'source_records': originals,
         'audit': result,
         'date_policy': 'Reference period end, not exact observation date',
-        'note': 'Unsupported mappings and audit warnings are not evidence of source errors.',
+        'note': 'Unsupported mappings and audit findings are not evidence of source errors. Nested input fingerprint identifies generated canonical CSV, not the original source.',
     }
 
 

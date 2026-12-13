@@ -49,8 +49,12 @@ class WfpTests(unittest.TestCase):
         row = list(BASE)
         row[3] = 'L'
         report = self.report([row])
-        self.assertTrue(report['ok'])
+        self.assertFalse(report['ok'])
         self.assertEqual(report['normalized_count'], 0)
+        self.assertEqual(report['audit_counts'], {'error': 1, 'warning': 0})
+        self.assertEqual(report['audit_findings_by_code'], {'unconvertible_unit': 1})
+        self.assertFalse(report['audit']['normalization_complete'])
+        self.assertEqual(report['source_records'][0]['original']['unit'], 'L')
 
     def test_estimated_flag_distinct(self):
         row = list(BASE)
@@ -66,3 +70,16 @@ class WfpTests(unittest.TestCase):
     def test_empty(self):
         with self.assertRaises(DataError):
             self.report([])
+
+    def test_duplicate_related_source_ordinals(self):
+        skipped = list(BASE)
+        skipped[-1] = 'BRA'
+        conflict = list(BASE)
+        conflict[7] = '4600'
+        report = self.report([skipped, BASE, conflict])
+        self.assertFalse(report['ok'])
+        self.assertEqual(report['normalized_count'], 0)
+        findings = report['audit']['findings']
+        self.assertEqual([f['source_record'] for f in findings], [3, 4])
+        self.assertEqual([f['related_source_record'] for f in findings], [4, 3])
+        self.assertNotEqual(report['input_sha256'], report['audit']['input']['sha256'])

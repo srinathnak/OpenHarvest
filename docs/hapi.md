@@ -34,3 +34,7 @@ Choose an as-of date appropriate to your dataset and question. The command store
 ## Limits
 
 Staleness means older than a chosen threshold, not inaccurate. Warnings are not verified source defects. Mapping rejections may reflect an adapter limitation or schema change. No live download, pagination, HXL support or production-scale performance verification. The report can be large and contain sensitive values; review before sharing. The first real pilot must document exact file provenance, distinguish mapping failures from genuine issues, and obtain independent feedback.
+
+## Canonical audit v2 compatibility
+
+Unsupported or ambiguous units are errors under the mass-normalization contract, not assertions that the source unit is invalid. Every repeated canonical key member is excluded from normalization; duplicate findings include original related source-record ordinals. A non-mass observation can be legitimate but requires a different schema. The adapter preserves the raw source fields. The outer `input_sha256` identifies original input bytes; nested `audit.input.sha256` identifies the generated canonical CSV. The core's default [resource limits](resource-limits.md) apply to that generated CSV and nested report, but the original adapter input and outer report still use unbounded in-memory processing. Use bounded trusted source extracts; full adapter resource controls remain unimplemented.

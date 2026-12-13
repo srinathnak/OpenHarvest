@@ -76,6 +76,8 @@ def audit_wfp(path, country, source, as_of, stale_days=60, summary_only=False):
         result = audit(target, as_of, stale_days)
     for entry in result['findings'] + result['normalized']:
         entry['source_record'] = mapped[entry['record'] - 2][0]
+        if 'related_record' in entry:
+            entry['related_source_record'] = mapped[entry['related_record'] - 2][0]
     dates = []
     for entry in originals:
         try:
@@ -99,7 +101,7 @@ def audit_wfp(path, country, source, as_of, stale_days=60, summary_only=False):
         'audit_findings_by_code': dict(Counter(f['code'] for f in result['findings'])),
         'mapping_rejections_by_code': dict(Counter(
             reason for r in rejected for reason in r['reasons'])),
-        'note': 'Warnings and mapping limitations are not verified source errors. Includes all commodity categories.',
+        'note': 'Audit findings and mapping limitations are not verified source errors. Includes all commodity categories. Nested input fingerprint identifies generated canonical CSV, not the original source.',
     }
     if not summary_only:
         report.update(source_records=originals, rejected_records=rejected, audit=result)

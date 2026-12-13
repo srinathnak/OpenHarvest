@@ -55,9 +55,13 @@ class HapiTests(unittest.TestCase):
 
     def test_unsupported_unit_is_not_guessed(self):
         report = self.report(dict(self.base, unit='BAG'))
-        self.assertTrue(report['ok'])
+        self.assertFalse(report['ok'])
+        self.assertFalse(report['audit']['normalization_complete'])
+        self.assertEqual(report['audit']['excluded_count'], 1)
         self.assertEqual(report['audit']['normalized'], [])
         self.assertEqual(report['audit']['findings'][0]['code'], 'unconvertible_unit')
+        self.assertEqual(report['audit']['findings'][0]['severity'], 'error')
+        self.assertEqual(report['source_records'][0]['original']['unit'], 'BAG')
 
     def test_missing_resource(self):
         report = self.report(dict(self.base, resource_hdx_id=''))
@@ -66,3 +70,13 @@ class HapiTests(unittest.TestCase):
     def test_empty_input(self):
         with self.assertRaises(DataError):
             self.report()
+
+    def test_duplicate_related_source_ordinals(self):
+        report = self.report(dict(self.base, price_flag='unknown'),
+                             self.base, dict(self.base, price='4600'))
+        self.assertFalse(report['ok'])
+        self.assertEqual(report['audit']['normalized'], [])
+        findings = report['audit']['findings']
+        self.assertEqual([f['source_record'] for f in findings], [3, 4])
+        self.assertEqual([f['related_source_record'] for f in findings], [4, 3])
+        self.assertNotEqual(report['input_sha256'], report['audit']['input']['sha256'])
