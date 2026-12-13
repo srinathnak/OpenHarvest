@@ -1,59 +1,59 @@
 /* Generated from locales/catalog.json; source numbers are read from original data assets. */
 globalThis.OpenHarvestLocales = {
-  "te": {
+  "zh-CN": {
     "metricLabels": [
-      "పరిశీలించిన రికార్డులు",
-      "వేర్వేరు ప్రాంత కోడ్‌లు",
-      "వేర్వేరు ఉత్పత్తి కోడ్‌లు",
-      "చారిత్రక కాలపరిమితి"
+      "已审查的记录",
+      "不同地区代码",
+      "不同产品代码",
+      "历史时间范围"
     ],
     "researchMetrics": [
-      "సున్నా ధరలు",
-      "ప్రతికూల ధరలు",
-      "రెండు ఇతర శ్రేణుల్లో ధనాత్మక ధరలున్న కీలక రికార్డులు"
+      "零价格记录",
+      "负价格记录",
+      "另外两种货币序列均为正价格的唯一键"
     ],
-    "unavailable": "సమాచారం అందుబాటులో లేదు. మూల నివేదికను చూడండి.",
+    "unavailable": "数据暂不可用，请查看原始报告。",
     "headers": [
-      "పంట",
-      "రకం",
-      "MSP 2026–27",
-      "ప్రకటించిన MSP 2027–28"
+      "作物",
+      "品种",
+      "2026–27 最低支持价格",
+      "已公布的 2027–28 最低支持价格"
     ],
-    "entries": "పట్టిక రికార్డులు",
-    "announced": "ప్రకటన తేదీ",
-    "none": "సరిపోలే పంట లేదు.",
+    "entries": "条表格记录",
+    "announced": "公布日期",
+    "none": "未找到匹配的作物。",
     "crops": {
-      "Paddy": "వరి ధాన్యం",
-      "Jowar": "జొన్న",
-      "Bajra": "సజ్జ",
-      "Maize": "మొక్కజొన్న",
-      "Ragi": "రాగులు",
-      "Tur (Arhar)": "కందులు",
-      "Moong": "పెసలు",
-      "Urad": "మినుములు",
-      "Groundnut-in-shell": "వేరుశెనగ (పొట్టుతో)",
-      "Soyabean": "సోయాబీన్",
-      "Sunflower seed": "పొద్దుతిరుగుడు విత్తనాలు",
-      "Sesamum": "నువ్వులు",
-      "Nigerseed": "వెర్రి నువ్వులు (నైజర్ విత్తనాలు)",
-      "Cotton": "పత్తి",
-      "Wheat": "గోధుమ",
-      "Barley": "బార్లీ",
-      "Gram": "శనగలు",
-      "Lentil (Masur)": "మసూర్ పప్పు",
-      "Rapeseed & Mustard": "రేప్‌సీడ్, ఆవాలు",
-      "Safflower": "కుసుమ"
+      "Paddy": "稻谷",
+      "Jowar": "高粱",
+      "Bajra": "珍珠粟",
+      "Maize": "玉米",
+      "Ragi": "指粟（拉吉）",
+      "Tur (Arhar)": "木豆（阿尔哈尔豆）",
+      "Moong": "绿豆",
+      "Urad": "黑绿豆（乌拉德豆）",
+      "Groundnut-in-shell": "带壳花生",
+      "Soyabean": "大豆",
+      "Sunflower seed": "葵花籽",
+      "Sesamum": "芝麻",
+      "Nigerseed": "尼日尔籽",
+      "Cotton": "棉花",
+      "Wheat": "小麦",
+      "Barley": "大麦",
+      "Gram": "鹰嘴豆",
+      "Lentil (Masur)": "小扁豆（马苏尔）",
+      "Rapeseed & Mustard": "油菜籽和芥菜籽",
+      "Safflower": "红花"
     },
     "varieties": {
-      "Common": "సాధారణ",
-      "Grade A": "గ్రేడ్ A",
-      "Hybrid": "హైబ్రిడ్",
-      "Maldandi": "మాల్దండి",
-      "Yellow": "పసుపు రకం",
-      "Medium staple": "మధ్యస్థ పొడవు పింజ",
-      "Long staple": "పొడవైన పింజ"
+      "Common": "普通",
+      "Grade A": "A级",
+      "Hybrid": "杂交",
+      "Maldandi": "马尔丹迪",
+      "Yellow": "黄色",
+      "Medium staple": "中等纤维长度",
+      "Long staple": "长纤维"
     },
-    "numberLocale": "en-IN"
+    "numberLocale": "zh-CN"
   },
   "hi": {
     "metricLabels": [
@@ -165,6 +165,61 @@ globalThis.OpenHarvestLocales = {
     },
     "numberLocale": "es-ES"
   },
+  "ar": {
+    "metricLabels": [
+      "السجلات التي خضعت للمراجعة",
+      "رموز المناطق المميزة",
+      "رموز المنتجات المميزة",
+      "الفترة التاريخية"
+    ],
+    "researchMetrics": [
+      "الأسعار الصفرية",
+      "الأسعار السالبة",
+      "مفاتيح فريدة بأسعار موجبة في السلسلتين الأخريين"
+    ],
+    "unavailable": "البيانات غير متاحة. راجع التقرير الأصلي.",
+    "headers": [
+      "المحصول",
+      "الصنف",
+      "سعر الدعم 2026–27",
+      "سعر الدعم المعلن 2027–28"
+    ],
+    "entries": "سجلًا في الجدول",
+    "announced": "تاريخ الإعلان",
+    "none": "لا توجد محاصيل مطابقة.",
+    "crops": {
+      "Paddy": "الأرز غير المقشور",
+      "Jowar": "الذرة الرفيعة",
+      "Bajra": "الدخن اللؤلؤي",
+      "Maize": "الذرة الشامية",
+      "Ragi": "الدخن الإصبعي (راغي)",
+      "Tur (Arhar)": "البازلاء الهندية (أرهار)",
+      "Moong": "فاصوليا المونغ",
+      "Urad": "فاصوليا الأوراد السوداء",
+      "Groundnut-in-shell": "الفول السوداني بقشره",
+      "Soyabean": "فول الصويا",
+      "Sunflower seed": "بذور دوار الشمس",
+      "Sesamum": "السمسم",
+      "Nigerseed": "بذور النيجر",
+      "Cotton": "القطن",
+      "Wheat": "القمح",
+      "Barley": "الشعير",
+      "Gram": "الحمص",
+      "Lentil (Masur)": "العدس (ماسور)",
+      "Rapeseed & Mustard": "اللفت الزيتي والخردل",
+      "Safflower": "العصفر"
+    },
+    "varieties": {
+      "Common": "عادي",
+      "Grade A": "الدرجة A",
+      "Hybrid": "هجين",
+      "Maldandi": "مالداندي",
+      "Yellow": "أصفر",
+      "Medium staple": "ألياف متوسطة الطول",
+      "Long staple": "ألياف طويلة"
+    },
+    "numberLocale": "ar"
+  },
   "fr": {
     "metricLabels": [
       "Enregistrements examinés",
@@ -219,6 +274,61 @@ globalThis.OpenHarvestLocales = {
       "Long staple": "Fibres longues"
     },
     "numberLocale": "fr-FR"
+  },
+  "bn": {
+    "metricLabels": [
+      "পরীক্ষা করা রেকর্ড",
+      "স্বতন্ত্র অঞ্চল কোড",
+      "স্বতন্ত্র পণ্য কোড",
+      "ঐতিহাসিক সময়সীমা"
+    ],
+    "researchMetrics": [
+      "শূন্য মূল্য",
+      "ঋণাত্মক মূল্য",
+      "অন্য দুই সিরিজে ধনাত্মক মূল্যসহ স্বতন্ত্র কী"
+    ],
+    "unavailable": "তথ্য পাওয়া যাচ্ছে না। মূল প্রতিবেদন দেখুন।",
+    "headers": [
+      "ফসল",
+      "জাত",
+      "MSP ২০২৬–২৭",
+      "ঘোষিত MSP ২০২৭–২৮"
+    ],
+    "entries": "টি সারণির রেকর্ড",
+    "announced": "ঘোষণার তারিখ",
+    "none": "মিলে যায় এমন ফসল নেই।",
+    "crops": {
+      "Paddy": "ধান",
+      "Jowar": "জোয়ার",
+      "Bajra": "বাজরা",
+      "Maize": "ভুট্টা",
+      "Ragi": "রাগি (মাড়ুয়া)",
+      "Tur (Arhar)": "অড়হর (তুর)",
+      "Moong": "মুগ",
+      "Urad": "মাষকলাই",
+      "Groundnut-in-shell": "খোসাসহ চিনাবাদাম",
+      "Soyabean": "সয়াবিন",
+      "Sunflower seed": "সূর্যমুখীর বীজ",
+      "Sesamum": "তিল",
+      "Nigerseed": "নাইজার বীজ (রামতিল)",
+      "Cotton": "তুলা",
+      "Wheat": "গম",
+      "Barley": "যব",
+      "Gram": "ছোলা",
+      "Lentil (Masur)": "মসুর",
+      "Rapeseed & Mustard": "রেপসিড ও সরিষা",
+      "Safflower": "কুসুম ফুলের বীজ"
+    },
+    "varieties": {
+      "Common": "সাধারণ",
+      "Grade A": "গ্রেড A",
+      "Hybrid": "সংকর",
+      "Maldandi": "মালদাণ্ডি",
+      "Yellow": "হলুদ",
+      "Medium staple": "মাঝারি দৈর্ঘ্যের আঁশ",
+      "Long staple": "লম্বা আঁশ"
+    },
+    "numberLocale": "en-IN"
   },
   "pt": {
     "metricLabels": [
@@ -275,168 +385,58 @@ globalThis.OpenHarvestLocales = {
     },
     "numberLocale": "pt-BR"
   },
-  "ar": {
+  "te": {
     "metricLabels": [
-      "السجلات التي خضعت للمراجعة",
-      "رموز المناطق المميزة",
-      "رموز المنتجات المميزة",
-      "الفترة التاريخية"
+      "పరిశీలించిన రికార్డులు",
+      "వేర్వేరు ప్రాంత కోడ్‌లు",
+      "వేర్వేరు ఉత్పత్తి కోడ్‌లు",
+      "చారిత్రక కాలపరిమితి"
     ],
     "researchMetrics": [
-      "الأسعار الصفرية",
-      "الأسعار السالبة",
-      "مفاتيح فريدة بأسعار موجبة في السلسلتين الأخريين"
+      "సున్నా ధరలు",
+      "ప్రతికూల ధరలు",
+      "రెండు ఇతర శ్రేణుల్లో ధనాత్మక ధరలున్న కీలక రికార్డులు"
     ],
-    "unavailable": "البيانات غير متاحة. راجع التقرير الأصلي.",
+    "unavailable": "సమాచారం అందుబాటులో లేదు. మూల నివేదికను చూడండి.",
     "headers": [
-      "المحصول",
-      "الصنف",
-      "سعر الدعم 2026–27",
-      "سعر الدعم المعلن 2027–28"
+      "పంట",
+      "రకం",
+      "MSP 2026–27",
+      "ప్రకటించిన MSP 2027–28"
     ],
-    "entries": "سجلًا في الجدول",
-    "announced": "تاريخ الإعلان",
-    "none": "لا توجد محاصيل مطابقة.",
+    "entries": "పట్టిక రికార్డులు",
+    "announced": "ప్రకటన తేదీ",
+    "none": "సరిపోలే పంట లేదు.",
     "crops": {
-      "Paddy": "الأرز غير المقشور",
-      "Jowar": "الذرة الرفيعة",
-      "Bajra": "الدخن اللؤلؤي",
-      "Maize": "الذرة الشامية",
-      "Ragi": "الدخن الإصبعي (راغي)",
-      "Tur (Arhar)": "البازلاء الهندية (أرهار)",
-      "Moong": "فاصوليا المونغ",
-      "Urad": "فاصوليا الأوراد السوداء",
-      "Groundnut-in-shell": "الفول السوداني بقشره",
-      "Soyabean": "فول الصويا",
-      "Sunflower seed": "بذور دوار الشمس",
-      "Sesamum": "السمسم",
-      "Nigerseed": "بذور النيجر",
-      "Cotton": "القطن",
-      "Wheat": "القمح",
-      "Barley": "الشعير",
-      "Gram": "الحمص",
-      "Lentil (Masur)": "العدس (ماسور)",
-      "Rapeseed & Mustard": "اللفت الزيتي والخردل",
-      "Safflower": "العصفر"
+      "Paddy": "వరి ధాన్యం",
+      "Jowar": "జొన్న",
+      "Bajra": "సజ్జ",
+      "Maize": "మొక్కజొన్న",
+      "Ragi": "రాగులు",
+      "Tur (Arhar)": "కందులు",
+      "Moong": "పెసలు",
+      "Urad": "మినుములు",
+      "Groundnut-in-shell": "వేరుశెనగ (పొట్టుతో)",
+      "Soyabean": "సోయాబీన్",
+      "Sunflower seed": "పొద్దుతిరుగుడు విత్తనాలు",
+      "Sesamum": "నువ్వులు",
+      "Nigerseed": "వెర్రి నువ్వులు (నైజర్ విత్తనాలు)",
+      "Cotton": "పత్తి",
+      "Wheat": "గోధుమ",
+      "Barley": "బార్లీ",
+      "Gram": "శనగలు",
+      "Lentil (Masur)": "మసూర్ పప్పు",
+      "Rapeseed & Mustard": "రేప్‌సీడ్, ఆవాలు",
+      "Safflower": "కుసుమ"
     },
     "varieties": {
-      "Common": "عادي",
-      "Grade A": "الدرجة A",
-      "Hybrid": "هجين",
-      "Maldandi": "مالداندي",
-      "Yellow": "أصفر",
-      "Medium staple": "ألياف متوسطة الطول",
-      "Long staple": "ألياف طويلة"
-    },
-    "numberLocale": "ar"
-  },
-  "zh-CN": {
-    "metricLabels": [
-      "已审查的记录",
-      "不同地区代码",
-      "不同产品代码",
-      "历史时间范围"
-    ],
-    "researchMetrics": [
-      "零价格记录",
-      "负价格记录",
-      "另外两种货币序列均为正价格的唯一键"
-    ],
-    "unavailable": "数据暂不可用，请查看原始报告。",
-    "headers": [
-      "作物",
-      "品种",
-      "2026–27 最低支持价格",
-      "已公布的 2027–28 最低支持价格"
-    ],
-    "entries": "条表格记录",
-    "announced": "公布日期",
-    "none": "未找到匹配的作物。",
-    "crops": {
-      "Paddy": "稻谷",
-      "Jowar": "高粱",
-      "Bajra": "珍珠粟",
-      "Maize": "玉米",
-      "Ragi": "指粟（拉吉）",
-      "Tur (Arhar)": "木豆（阿尔哈尔豆）",
-      "Moong": "绿豆",
-      "Urad": "黑绿豆（乌拉德豆）",
-      "Groundnut-in-shell": "带壳花生",
-      "Soyabean": "大豆",
-      "Sunflower seed": "葵花籽",
-      "Sesamum": "芝麻",
-      "Nigerseed": "尼日尔籽",
-      "Cotton": "棉花",
-      "Wheat": "小麦",
-      "Barley": "大麦",
-      "Gram": "鹰嘴豆",
-      "Lentil (Masur)": "小扁豆（马苏尔）",
-      "Rapeseed & Mustard": "油菜籽和芥菜籽",
-      "Safflower": "红花"
-    },
-    "varieties": {
-      "Common": "普通",
-      "Grade A": "A级",
-      "Hybrid": "杂交",
-      "Maldandi": "马尔丹迪",
-      "Yellow": "黄色",
-      "Medium staple": "中等纤维长度",
-      "Long staple": "长纤维"
-    },
-    "numberLocale": "zh-CN"
-  },
-  "bn": {
-    "metricLabels": [
-      "পরীক্ষা করা রেকর্ড",
-      "স্বতন্ত্র অঞ্চল কোড",
-      "স্বতন্ত্র পণ্য কোড",
-      "ঐতিহাসিক সময়সীমা"
-    ],
-    "researchMetrics": [
-      "শূন্য মূল্য",
-      "ঋণাত্মক মূল্য",
-      "অন্য দুই সিরিজে ধনাত্মক মূল্যসহ স্বতন্ত্র কী"
-    ],
-    "unavailable": "তথ্য পাওয়া যাচ্ছে না। মূল প্রতিবেদন দেখুন।",
-    "headers": [
-      "ফসল",
-      "জাত",
-      "MSP ২০২৬–২৭",
-      "ঘোষিত MSP ২০২৭–২৮"
-    ],
-    "entries": "টি সারণির রেকর্ড",
-    "announced": "ঘোষণার তারিখ",
-    "none": "মিলে যায় এমন ফসল নেই।",
-    "crops": {
-      "Paddy": "ধান",
-      "Jowar": "জোয়ার",
-      "Bajra": "বাজরা",
-      "Maize": "ভুট্টা",
-      "Ragi": "রাগি (মাড়ুয়া)",
-      "Tur (Arhar)": "অড়হর (তুর)",
-      "Moong": "মুগ",
-      "Urad": "মাষকলাই",
-      "Groundnut-in-shell": "খোসাসহ চিনাবাদাম",
-      "Soyabean": "সয়াবিন",
-      "Sunflower seed": "সূর্যমুখীর বীজ",
-      "Sesamum": "তিল",
-      "Nigerseed": "নাইজার বীজ (রামতিল)",
-      "Cotton": "তুলা",
-      "Wheat": "গম",
-      "Barley": "যব",
-      "Gram": "ছোলা",
-      "Lentil (Masur)": "মসুর",
-      "Rapeseed & Mustard": "রেপসিড ও সরিষা",
-      "Safflower": "কুসুম ফুলের বীজ"
-    },
-    "varieties": {
-      "Common": "সাধারণ",
-      "Grade A": "গ্রেড A",
-      "Hybrid": "সংকর",
-      "Maldandi": "মালদাণ্ডি",
-      "Yellow": "হলুদ",
-      "Medium staple": "মাঝারি দৈর্ঘ্যের আঁশ",
-      "Long staple": "লম্বা আঁশ"
+      "Common": "సాధారణ",
+      "Grade A": "గ్రేడ్ A",
+      "Hybrid": "హైబ్రిడ్",
+      "Maldandi": "మాల్దండి",
+      "Yellow": "పసుపు రకం",
+      "Medium staple": "మధ్యస్థ పొడవు పింజ",
+      "Long staple": "పొడవైన పింజ"
     },
     "numberLocale": "en-IN"
   }

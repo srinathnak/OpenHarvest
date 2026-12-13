@@ -1,8 +1,12 @@
 # Multilingual access
 
-OpenHarvest provides nine language options: English, Telugu (తెలుగు), Hindi (हिन्दी), Spanish (Español), French (Français), Portuguese (Português; Brazilian formatting), Arabic (العربية), Simplified Chinese (简体中文) and Bengali (বাংলা). All five primary English pages and eight localized overviews provide a native-language selector that works without JavaScript. Arabic uses a right-to-left document layout; numbers and original English source names are isolated as left-to-right content. The existing yellow, navy and green styling is retained, with optional Noto fonts and script-specific fallbacks.
+OpenHarvest provides nine language options: English, Simplified Chinese (简体中文), Hindi (हिन्दी), Spanish (Español), Arabic (العربية), French (Français), Bengali (বাংলা), Portuguese (Português; Brazilian formatting) and Telugu (తెలుగు). All five primary English pages and eight localized overviews provide a native-language selector that works without JavaScript. Arabic uses a right-to-left document layout; numbers and original English source names are isolated as left-to-right content. The existing yellow, navy and green styling is retained, with optional Noto fonts and script-specific fallbacks.
 
 The overviews explain the agricultural tools, coverage, research findings and limitations. India MSP tables are searchable in the selected language or English. Source values and original English names are preserved; displayed numbers use locale-appropriate grouping with Latin digits, and original data files are shared. No values are copied into the translation catalog. Advanced tools, original reports, input headers and JSON exports remain in English; localized links identify this. Initial translations are AI-assisted and await native-speaker and agricultural terminology review. No automatic translation API, tracking or cookie is used. AGMARKNET API retrieval remains inactive.
+
+## Language order
+
+The catalog and menu follow descending estimated total speakers (first and second language combined) among supported languages, based on [Ethnologue 2026](https://www.ethnologue.com/insights/ethnologue200/) and its [published ranking summary](https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers). Simplified Chinese uses the Mandarin/Standard Chinese estimate; Arabic uses Modern Standard Arabic rather than summing spoken varieties. The catalog's key order is the source of truth. Update it when adding a language and regenerate the shared menu, alternate links and dictionary. Estimates are not site usage metrics and may change between editions.
 
 ## Maintain translations
 
