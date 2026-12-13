@@ -180,17 +180,27 @@ def main():
                 page.locator('input[name="watch"][value="msp"]').check()
                 page.evaluate('window.scrollTo(0,0)')
                 page.screenshot(path=str(OUT / f'market-watch-{name}.png'), full_page=True)
-                for locale, crop, rabi in [
-                        ('te', '\u0c35\u0c30\u0c3f', '\u0c17\u0c4b\u0c27\u0c41\u0c2e'),
-                        ('hi', '\u0927\u093e\u0928', '\u0917\u0947\u0939\u0942\u0901')]:
-                    page.goto(url + locale + '.html', wait_until='load')
+                for locale, filename, crop, rabi in [
+                        ("te", "te.html", "వరి ధాన్యం", "గోధుమ"),
+                        ("hi", "hi.html", "धान", "गेहूँ"),
+                        ("es", "es.html", "Arroz con cáscara", "Trigo"),
+                        ("fr", "fr.html", "Riz paddy (non décortiqué)", "Blé"),
+                        ("pt", "pt.html", "Arroz em casca", "Trigo"),
+                        ("ar", "ar.html", "الأرز غير المقشور", "القمح"),
+                        ("zh-CN", "zh-cn.html", "稻谷", "小麦"),
+                        ("bn", "bn.html", "ধান", "গম"),
+                ]:
+                    page.goto(url + filename, wait_until='load')
                     expect(page.locator('html')).to_have_attribute('lang', locale)
+                    if locale == 'ar':
+                        expect(page.locator('html')).to_have_attribute('dir', 'rtl')
+                        assert page.locator('html').evaluate("(el) => getComputedStyle(el).direction") == 'rtl'
                     expect(page.locator('#locale-overview')).to_be_visible()
-                    expect(page.locator('#locale-overview')).to_contain_text('13,19,583')
+                    assert ''.join(c for c in page.locator('#locale-overview strong').first.inner_text() if c.isdigit()) == '1319583'
                     expect(page.locator('#locale-msp-rows tr')).to_have_count(17)
                     page.locator('#locale-search').fill(crop)
                     expect(page.locator('#locale-msp-rows tr')).to_have_count(2)
-                    expect(page.locator('#locale-msp-rows')).to_contain_text('2,441')
+                    assert ''.join(c for c in page.locator('#locale-msp-rows tr').first.locator('td.num').inner_text() if c.isdigit()) == '2441'
                     expect(page.locator('#locale-msp-rows')).to_contain_text('Paddy')
                     page.locator('#locale-search').fill('paddy')
                     expect(page.locator('#locale-msp-rows tr')).to_have_count(2)
@@ -199,7 +209,10 @@ def main():
                     expect(page.locator('#locale-msp-rows tr')).to_have_count(6)
                     page.locator('#locale-search').fill(rabi)
                     expect(page.locator('#locale-msp-rows tr')).to_have_count(1)
-                    expect(page.locator('#locale-msp-rows')).to_contain_text('2,610')
+                    assert ''.join(c for c in page.locator('#locale-msp-rows td.num').last.inner_text() if c.isdigit()) == '2610'
+                    page.locator('.language-picker summary').click()
+                    expect(page.locator('.language-options a')).to_have_count(9)
+                    expect(page.locator('.language-options a[lang="en"]')).to_be_visible()
                     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), 'Locale overflow: ' + locale
                     assert not errors, errors
                     page.locator('#locale-search').fill('')

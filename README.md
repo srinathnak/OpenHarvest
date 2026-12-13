@@ -28,7 +28,7 @@ Explore our historical findings on the [public OpenHarvest observatory](https://
 
 ## Multilingual access
 
-The public overview and searchable India MSP schedules are available in [Telugu](https://srinathnak.github.io/OpenHarvest/te.html) and [Hindi](https://srinathnak.github.io/OpenHarvest/hi.html), with English-language analysis tools linked explicitly. Translations are AI-assisted and await native-speaker review. No source values change; see the [localization guide](docs/localization.md). AGMARKNET API retrieval remains inactive.
+The public overview and searchable India MSP schedules are available in eight translated languages alongside English: [Telugu](https://srinathnak.github.io/OpenHarvest/te.html), [Hindi](https://srinathnak.github.io/OpenHarvest/hi.html), [Spanish](https://srinathnak.github.io/OpenHarvest/es.html), [French](https://srinathnak.github.io/OpenHarvest/fr.html), [Portuguese](https://srinathnak.github.io/OpenHarvest/pt.html), [Arabic](https://srinathnak.github.io/OpenHarvest/ar.html), [Simplified Chinese](https://srinathnak.github.io/OpenHarvest/zh-cn.html) and [Bengali](https://srinathnak.github.io/OpenHarvest/bn.html), with English-language analysis tools linked explicitly. Translations are AI-assisted and await native-speaker review. No source values change; see the [localization guide](docs/localization.md). AGMARKNET API retrieval remains inactive.
 
 ## Why
 

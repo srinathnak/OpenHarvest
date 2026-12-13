@@ -1,11 +1,11 @@
 "use strict";
 (()=>{
 const lang=document.documentElement.lang, t=globalThis.OpenHarvestLocales[lang],msp=globalThis.OpenHarvestMSP,d=window.OPENHARVEST_DATA;
-const $=id=>document.getElementById(id), n=new Intl.NumberFormat("en-IN"),fmt=x=>n.format(x);
+const $=id=>document.getElementById(id), n=new Intl.NumberFormat(t.numberLocale||"en-IN",{numberingSystem:"latn"}),fmt=x=>n.format(x);
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;}
-function metric(root,v,l,cls){const box=el("div",undefined,cls);box.append(el("strong",v),el("span",l));root.append(box);}
-function cell(row,text,cls){const td=el("td",text,cls);row.append(td);return td;}
-function sourceLabel(row,value,translations){const td=cell(row,translations[value]||value||"—");if(value&&translations[value]&&translations[value]!==value){const s=el("small",value);s.lang="en";td.append(s);}else if(value){td.lang="en";}}
+function metric(root,v,l,cls){const box=el("div",undefined,cls);const value=el("strong",v);value.dir="ltr";box.append(value,el("span",l));root.append(box);}
+function cell(row,text,cls){const td=el("td",text,cls);if(cls==="num")td.dir="ltr";row.append(td);return td;}
+function sourceLabel(row,value,translations){const td=cell(row,translations[value]||value||"—");if(value&&translations[value]&&translations[value]!==value){const s=el("small",value);s.lang="en";s.dir="ltr";td.append(s);}else if(value){td.lang="en";td.dir="ltr";}}
 try{
  const b=d.baseline,r=d.review,c=r.slc_candidate_context;
  if(!r.snapshot_match||!r.baseline_reconciled||Object.values(b.elements).reduce((a,v)=>a+v,0)!==b.records)throw Error("unreconciled");

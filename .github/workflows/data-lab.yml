@@ -11,6 +11,15 @@ on:
       - 'docs/locale-data.js'
       - 'docs/te.html'
       - 'docs/hi.html'
+      - 'docs/es.html'
+      - 'docs/fr.html'
+      - 'docs/pt.html'
+      - 'docs/ar.html'
+      - 'docs/zh-cn.html'
+      - 'docs/bn.html'
+      - 'docs/language.css'
+      - 'locales/**'
+      - 'scripts/build_locales.cjs'
       - 'docs/localized-home.js'
       - 'docs/national-core.js'
       - 'docs/india-msp-data.js'
@@ -30,6 +39,15 @@ on:
       - 'docs/locale-data.js'
       - 'docs/te.html'
       - 'docs/hi.html'
+      - 'docs/es.html'
+      - 'docs/fr.html'
+      - 'docs/pt.html'
+      - 'docs/ar.html'
+      - 'docs/zh-cn.html'
+      - 'docs/bn.html'
+      - 'docs/language.css'
+      - 'locales/**'
+      - 'scripts/build_locales.cjs'
       - 'docs/localized-home.js'
       - 'docs/national-core.js'
       - 'docs/india-msp-data.js'
@@ -48,4 +66,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/build_locales.cjs --check
       - run: node --test tests/data_lab.test.cjs tests/crop_explorer.test.cjs tests/national.test.cjs tests/locales.test.cjs

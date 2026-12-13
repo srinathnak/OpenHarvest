@@ -15,3 +15,5 @@ Crop Explorer and Harvest Atlas also reuse the shared approved visual system. Ge
 Market Watch also uses the same shared styling. National sources must label price measures, reporting dates and units; do not combine support prices, actual wholesale prices and indices.
 
 Localization: preserve the approved palette, original field artwork, and card/button design. Use script-appropriate typography with readable line heights. Native-language pages declare their language, preserve original source values, and explicitly label English-only tools. See [localization guide](localization.md).
+
+The nine-language selector uses native language names and an accessible disclosure. Preserve script-appropriate typography and bidirectional text isolation for RTL languages. Use localized display grouping without changing numerical source values. Maintain translated presentation content through the localization catalog and generator.

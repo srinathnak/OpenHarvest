@@ -1,0 +1,950 @@
+{
+  "en": {
+    "name": "English",
+    "label": "Language",
+    "path": "./"
+  },
+  "te": {
+    "name": "తెలుగు",
+    "label": "భాషను ఎంచుకోండి",
+    "path": "te.html",
+    "dynamic": {
+      "metricLabels": [
+        "పరిశీలించిన రికార్డులు",
+        "వేర్వేరు ప్రాంత కోడ్‌లు",
+        "వేర్వేరు ఉత్పత్తి కోడ్‌లు",
+        "చారిత్రక కాలపరిమితి"
+      ],
+      "researchMetrics": [
+        "సున్నా ధరలు",
+        "ప్రతికూల ధరలు",
+        "రెండు ఇతర శ్రేణుల్లో ధనాత్మక ధరలున్న కీలక రికార్డులు"
+      ],
+      "unavailable": "సమాచారం అందుబాటులో లేదు. మూల నివేదికను చూడండి.",
+      "headers": [
+        "పంట",
+        "రకం",
+        "MSP 2026–27",
+        "ప్రకటించిన MSP 2027–28"
+      ],
+      "entries": "పట్టిక రికార్డులు",
+      "announced": "ప్రకటన తేదీ",
+      "none": "సరిపోలే పంట లేదు.",
+      "crops": {
+        "Paddy": "వరి ధాన్యం",
+        "Jowar": "జొన్న",
+        "Bajra": "సజ్జ",
+        "Maize": "మొక్కజొన్న",
+        "Ragi": "రాగులు",
+        "Tur (Arhar)": "కందులు",
+        "Moong": "పెసలు",
+        "Urad": "మినుములు",
+        "Groundnut-in-shell": "వేరుశెనగ (పొట్టుతో)",
+        "Soyabean": "సోయాబీన్",
+        "Sunflower seed": "పొద్దుతిరుగుడు విత్తనాలు",
+        "Sesamum": "నువ్వులు",
+        "Nigerseed": "వెర్రి నువ్వులు (నైజర్ విత్తనాలు)",
+        "Cotton": "పత్తి",
+        "Wheat": "గోధుమ",
+        "Barley": "బార్లీ",
+        "Gram": "శనగలు",
+        "Lentil (Masur)": "మసూర్ పప్పు",
+        "Rapeseed & Mustard": "రేప్‌సీడ్, ఆవాలు",
+        "Safflower": "కుసుమ"
+      },
+      "varieties": {
+        "Common": "సాధారణ",
+        "Grade A": "గ్రేడ్ A",
+        "Hybrid": "హైబ్రిడ్",
+        "Maldandi": "మాల్దండి",
+        "Yellow": "పసుపు రకం",
+        "Medium staple": "మధ్యస్థ పొడవు పింజ",
+        "Long staple": "పొడవైన పింజ"
+      },
+      "numberLocale": "en-IN"
+    }
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "label": "भाषा चुनें",
+    "path": "hi.html",
+    "dynamic": {
+      "metricLabels": [
+        "जाँचे गए रिकॉर्ड",
+        "अलग क्षेत्र कोड",
+        "अलग उत्पाद कोड",
+        "ऐतिहासिक अवधि"
+      ],
+      "researchMetrics": [
+        "शून्य मूल्य",
+        "ऋणात्मक मूल्य",
+        "अन्य दोनों श्रृंखलाओं में सकारात्मक मूल्य वाली विशिष्ट कुंजियाँ"
+      ],
+      "unavailable": "डेटा उपलब्ध नहीं है। मूल रिपोर्ट देखें।",
+      "headers": [
+        "फसल",
+        "किस्म",
+        "MSP 2026–27",
+        "घोषित MSP 2027–28"
+      ],
+      "entries": "तालिका प्रविष्टियाँ",
+      "announced": "घोषणा की तारीख",
+      "none": "कोई मेल खाती फसल नहीं।",
+      "crops": {
+        "Paddy": "धान",
+        "Jowar": "ज्वार",
+        "Bajra": "बाजरा",
+        "Maize": "मक्का",
+        "Ragi": "रागी (मड़ुआ)",
+        "Tur (Arhar)": "अरहर (तूर)",
+        "Moong": "मूंग",
+        "Urad": "उड़द",
+        "Groundnut-in-shell": "मूंगफली (छिलके सहित)",
+        "Soyabean": "सोयाबीन",
+        "Sunflower seed": "सूरजमुखी बीज",
+        "Sesamum": "तिल",
+        "Nigerseed": "रामतिल (नाइजर बीज)",
+        "Cotton": "कपास",
+        "Wheat": "गेहूँ",
+        "Barley": "जौ",
+        "Gram": "चना",
+        "Lentil (Masur)": "मसूर",
+        "Rapeseed & Mustard": "रेपसीड और सरसों",
+        "Safflower": "कुसुम"
+      },
+      "varieties": {
+        "Common": "सामान्य",
+        "Grade A": "ग्रेड A",
+        "Hybrid": "संकर",
+        "Maldandi": "मालदांडी",
+        "Yellow": "पीली",
+        "Medium staple": "मध्यम रेशा",
+        "Long staple": "लंबा रेशा"
+      },
+      "numberLocale": "en-IN"
+    }
+  },
+  "es": {
+    "name": "Español",
+    "label": "Idioma",
+    "path": "es.html",
+    "dynamic": {
+      "metricLabels": [
+        "Registros auditados",
+        "Códigos de área distintos",
+        "Códigos de producto distintos",
+        "Período histórico"
+      ],
+      "researchMetrics": [
+        "Precios iguales a cero",
+        "Precios negativos",
+        "Claves únicas con precios positivos en las otras dos series"
+      ],
+      "unavailable": "No hay datos disponibles. Consulte el informe original.",
+      "headers": [
+        "Cultivo",
+        "Variedad",
+        "MSP 2026–27",
+        "MSP anunciado 2027–28"
+      ],
+      "entries": "registros de la tabla",
+      "announced": "Fecha del anuncio",
+      "none": "No se encontraron cultivos.",
+      "crops": {
+        "Paddy": "Arroz con cáscara",
+        "Jowar": "Sorgo",
+        "Bajra": "Mijo perla",
+        "Maize": "Maíz",
+        "Ragi": "Mijo africano (ragi)",
+        "Tur (Arhar)": "Guandú (arhar)",
+        "Moong": "Frijol mungo",
+        "Urad": "Frijol urd",
+        "Groundnut-in-shell": "Cacahuete con cáscara",
+        "Soyabean": "Soja",
+        "Sunflower seed": "Semilla de girasol",
+        "Sesamum": "Sésamo",
+        "Nigerseed": "Semilla de níger",
+        "Cotton": "Algodón",
+        "Wheat": "Trigo",
+        "Barley": "Cebada",
+        "Gram": "Garbanzo",
+        "Lentil (Masur)": "Lenteja (masur)",
+        "Rapeseed & Mustard": "Colza y mostaza",
+        "Safflower": "Cártamo"
+      },
+      "varieties": {
+        "Common": "Común",
+        "Grade A": "Grado A",
+        "Hybrid": "Híbrido",
+        "Maldandi": "Maldandi",
+        "Yellow": "Amarilla",
+        "Medium staple": "Fibra de longitud media",
+        "Long staple": "Fibra larga"
+      },
+      "numberLocale": "es-ES"
+    },
+    "copy": {
+      "title": "OpenHarvest — Datos agrícolas en español",
+      "tag": "Investigación agrícola independiente y de código abierto",
+      "historical": "Datos históricos · No son cotizaciones en tiempo real",
+      "brand": "Observatorio de datos agrícolas",
+      "skip": "Ir al contenido principal",
+      "navLabel": "Navegación principal",
+      "nav": [
+        "Cobertura",
+        "Herramientas",
+        "Precios de apoyo",
+        "Investigación"
+      ],
+      "heroKicker": "OPENHARVEST / DATOS AGRÍCOLAS",
+      "hero1": "Del campo al mercado,",
+      "hero2": "mejores datos.",
+      "intro": "La agricultura necesita información fiable. Explore los precios históricos de los cultivos, examine los registros originales e identifique posibles inconsistencias con herramientas de investigación abiertas.",
+      "cta": "Explorar herramientas ↓",
+      "secondary": "Ver precios de apoyo de India ↓",
+      "art": "Ilustración de campos de cultivo, terrazas y un amanecer",
+      "scope": "Esta página de introducción y la tabla de precios mínimos de apoyo de India están en español. Las herramientas avanzadas y los informes originales todavía están en inglés.",
+      "coverageKicker": "01 / DATOS AGRÍCOLAS DEL MUNDO",
+      "coverageTitle": "Cobertura mundial de los datos",
+      "coverageSource": "FAOSTAT · Datos históricos auditados el 13 de diciembre de 2026",
+      "coverageNote": "Los códigos de área no equivalen al número de países, ni los códigos de producto al número de especies de cultivo. Los registros incluyen precios e índices.",
+      "loading": "Cargando datos…",
+      "toolsKicker": "02 / ELIJA UNA HERRAMIENTA",
+      "toolsTitle": "Explore los datos agrícolas",
+      "english": "Herramienta en inglés ↗",
+      "tools": [
+        [
+          "Datos nacionales de mercado",
+          "Precios de apoyo de India, importación local de CSV de mercados mayoristas e índices de precios del Reino Unido. No es un servicio de precios en tiempo real."
+        ],
+        [
+          "Mapa mundial de cobertura",
+          "Examine las áreas, los años y las lagunas de cobertura de los datos agrícolas."
+        ],
+        [
+          "Historial de precios de cultivos",
+          "Explore precios anuales por área, producto, moneda y año; las series de diferentes monedas se mantienen separadas."
+        ],
+        [
+          "Compruebe sus propios datos",
+          "Valide un CSV de precios agrícolas o compare dos archivos. Los archivos permanecen en su navegador."
+        ]
+      ],
+      "mspKicker": "03 / INDIA · POLÍTICA DE PRECIOS",
+      "mspTitle": "Precios mínimos de apoyo (MSP) de India",
+      "mspCaution": "Son precios de apoyo anunciados por el gobierno, no ventas reales en mercados mayoristas, garantías de compra ni previsiones. La campaña de comercialización Rabi 2027–28 es futura.",
+      "season": "Campaña de comercialización",
+      "seasons": [
+        "Kharif 2026–27",
+        "Rabi 2026–27 y anuncio 2027–28"
+      ],
+      "search": "Buscar cultivo",
+      "placeholder": "Arroz, trigo, maíz…",
+      "caption": "Rupias indias por quintal (100 kg).",
+      "source": "Anuncio oficial del gobierno ↗",
+      "verify": "Tabla oficial de comprobación ↗",
+      "mspSource": "Fuente: Gobierno de India, Press Information Bureau (PIB). Los valores originales no se modifican; también se muestran los nombres originales en inglés.",
+      "mandiGuide": "Cómo consultar los precios mayoristas de India",
+      "mandiText": "Obtenga un archivo CSV del portal oficial AGMARKNET / data.gov.in, confirme que los precios se expresan en rupias por quintal e impórtelo en Market Watch. El archivo se procesa en su dispositivo. La recopilación automática por API permanece inactiva.",
+      "mandiLink": "Importar CSV de mercados (en inglés) ↗",
+      "researchKicker": "04 / INVESTIGACIÓN REPRODUCIBLE",
+      "researchTitle": "¿Por qué examinar un precio igual a cero?",
+      "researchIntro": "Al comparar registros de FAOSTAT encontramos precios iguales a cero en la serie de moneda local estándar. Comprobamos si había precios positivos en las otras dos series para la misma área, producto, año y mes.",
+      "researchCaution": "Son registros que requieren revisión, no errores confirmados de la fuente. Las causas no se han establecido. OpenHarvest no modifica precios ni inventa valores faltantes.",
+      "researchLink": "Informe completo (en inglés) ↗",
+      "contribute": "Su colaboración es bienvenida.",
+      "contributeText": "Comparta correcciones de traducción, nombres regionales de cultivos y comentarios en GitHub. Estas traducciones asistidas por IA aún requieren revisión por hablantes nativos.",
+      "feedback": "Enviar comentarios ↗",
+      "footer": "Software con licencia MIT · Investigación independiente · Sin publicidad ni seguimiento analítico",
+      "attribution": "Fuente: FAO, FAOSTAT Agricultural Producer Prices (2026), consultado el 13 de diciembre de 2026. CC BY 4.0 sujeto a las condiciones de la base de datos y excepciones de terceros. No implica respaldo de la FAO.",
+      "terms": "Condiciones de los datos ↗",
+      "repo": "Código fuente ↗"
+    }
+  },
+  "fr": {
+    "name": "Français",
+    "label": "Langue",
+    "path": "fr.html",
+    "dynamic": {
+      "metricLabels": [
+        "Enregistrements examinés",
+        "Codes de zone distincts",
+        "Codes de produit distincts",
+        "Période historique"
+      ],
+      "researchMetrics": [
+        "Prix nuls",
+        "Prix négatifs",
+        "Clés uniques avec des prix positifs dans les deux autres séries"
+      ],
+      "unavailable": "Données indisponibles. Consultez le rapport original.",
+      "headers": [
+        "Culture",
+        "Variété",
+        "MSP 2026–27",
+        "MSP annoncé 2027–28"
+      ],
+      "entries": "entrées du tableau",
+      "announced": "Date de l’annonce",
+      "none": "Aucune culture correspondante.",
+      "crops": {
+        "Paddy": "Riz paddy (non décortiqué)",
+        "Jowar": "Sorgho",
+        "Bajra": "Mil perlé",
+        "Maize": "Maïs",
+        "Ragi": "Éleusine (ragi)",
+        "Tur (Arhar)": "Pois d’Angole (arhar)",
+        "Moong": "Haricot mungo",
+        "Urad": "Haricot urd",
+        "Groundnut-in-shell": "Arachide en coque",
+        "Soyabean": "Soja",
+        "Sunflower seed": "Graines de tournesol",
+        "Sesamum": "Sésame",
+        "Nigerseed": "Graines de niger",
+        "Cotton": "Coton",
+        "Wheat": "Blé",
+        "Barley": "Orge",
+        "Gram": "Pois chiche",
+        "Lentil (Masur)": "Lentille (masur)",
+        "Rapeseed & Mustard": "Colza et moutarde",
+        "Safflower": "Carthame"
+      },
+      "varieties": {
+        "Common": "Commun",
+        "Grade A": "Grade A",
+        "Hybrid": "Hybride",
+        "Maldandi": "Maldandi",
+        "Yellow": "Jaune",
+        "Medium staple": "Fibres de longueur moyenne",
+        "Long staple": "Fibres longues"
+      },
+      "numberLocale": "fr-FR"
+    },
+    "copy": {
+      "title": "OpenHarvest — Données agricoles en français",
+      "tag": "Recherche agricole indépendante et open source",
+      "historical": "Données historiques · Pas de cours en temps réel",
+      "brand": "Observatoire des données agricoles",
+      "skip": "Aller au contenu principal",
+      "navLabel": "Navigation principale",
+      "nav": [
+        "Couverture",
+        "Outils",
+        "Prix de soutien",
+        "Recherche"
+      ],
+      "heroKicker": "OPENHARVEST / DONNÉES AGRICOLES",
+      "hero1": "Du champ au marché,",
+      "hero2": "de meilleures données.",
+      "intro": "L’agriculture a besoin d’informations fiables. Explorez les prix historiques des cultures, examinez les enregistrements d’origine et repérez les incohérences possibles grâce à des outils de recherche ouverts.",
+      "cta": "Explorer les outils ↓",
+      "secondary": "Voir les prix de soutien indiens ↓",
+      "art": "Illustration de champs cultivés, de terrasses et d’un lever de soleil",
+      "scope": "Cette page de présentation et le tableau indien des prix minimums de soutien sont en français. Les outils d’analyse avancés et les rapports originaux restent en anglais.",
+      "coverageKicker": "01 / DONNÉES AGRICOLES MONDIALES",
+      "coverageTitle": "Couverture mondiale des données",
+      "coverageSource": "FAOSTAT · Données historiques examinées le 13 décembre 2026",
+      "coverageNote": "Les codes de zone ne correspondent pas au nombre de pays et les codes de produit ne correspondent pas au nombre d’espèces cultivées. Les enregistrements comprennent des prix et des indices.",
+      "loading": "Chargement des données…",
+      "toolsKicker": "02 / CHOISIR UN OUTIL",
+      "toolsTitle": "Explorer les données agricoles",
+      "english": "Outil en anglais ↗",
+      "tools": [
+        [
+          "Données nationales des marchés",
+          "Prix de soutien indiens, import local de CSV des marchés de gros et indices de prix britanniques. Pas de cours en temps réel."
+        ],
+        [
+          "Carte mondiale de la couverture",
+          "Explorez les zones, les années représentées et les lacunes de couverture des données."
+        ],
+        [
+          "Historique des prix des cultures",
+          "Explorez les prix annuels par zone, produit, monnaie et année. Les séries en monnaies différentes restent séparées."
+        ],
+        [
+          "Vérifier vos propres données",
+          "Validez un CSV de prix agricoles ou comparez deux fichiers. Vos fichiers restent dans votre navigateur."
+        ]
+      ],
+      "mspKicker": "03 / INDE · POLITIQUE DES PRIX",
+      "mspTitle": "Prix minimums de soutien (MSP) en Inde",
+      "mspCaution": "Ces prix de soutien sont annoncés par le gouvernement. Ils ne constituent ni des prix de vente effectifs sur les marchés de gros, ni une garantie d’achat, ni une prévision. La campagne de commercialisation Rabi 2027–28 est future.",
+      "season": "Campagne de commercialisation",
+      "seasons": [
+        "Kharif 2026–27",
+        "Rabi 2026–27 et annonce 2027–28"
+      ],
+      "search": "Rechercher une culture",
+      "placeholder": "Riz, blé, maïs…",
+      "caption": "Roupies indiennes par quintal (100 kg).",
+      "source": "Annonce officielle du gouvernement ↗",
+      "verify": "Tableau officiel de vérification ↗",
+      "mspSource": "Source : gouvernement indien, Press Information Bureau (PIB). Les valeurs originales sont conservées ; les noms anglais d’origine restent visibles.",
+      "mandiGuide": "Consulter les prix des marchés de gros en Inde",
+      "mandiText": "Téléchargez un CSV auprès du portail officiel AGMARKNET / data.gov.in, vérifiez que les prix sont en roupies par quintal et importez-le dans Market Watch. Le fichier est traité sur votre appareil. La collecte automatique via API reste inactive.",
+      "mandiLink": "Importer un CSV de marché (en anglais) ↗",
+      "researchKicker": "04 / RECHERCHE REPRODUCTIBLE",
+      "researchTitle": "Pourquoi examiner un prix nul ?",
+      "researchIntro": "En comparant les enregistrements FAOSTAT, nous avons trouvé des prix nuls dans la série en monnaie locale standard. Nous avons vérifié si des prix positifs existaient dans les deux autres séries pour la même zone, le même produit, la même année et le même mois.",
+      "researchCaution": "Ces enregistrements nécessitent un examen, mais ne constituent pas des erreurs confirmées de la source. Les causes ne sont pas établies. OpenHarvest ne modifie pas les prix et n’invente pas de valeurs manquantes.",
+      "researchLink": "Rapport complet (en anglais) ↗",
+      "contribute": "Vos contributions sont bienvenues.",
+      "contributeText": "Signalez les erreurs de traduction, les noms régionaux des cultures et vos suggestions sur GitHub. Ces traductions assistées par IA doivent encore être relues par des locuteurs natifs.",
+      "feedback": "Donner votre avis ↗",
+      "footer": "Logiciel sous licence MIT · Recherche indépendante · Sans publicité ni suivi analytique",
+      "attribution": "Source : FAO, FAOSTAT Agricultural Producer Prices (2026), consultée le 13 décembre 2026. CC BY 4.0 sous réserve des conditions de la base de données et des exceptions de tiers. Aucune approbation de la FAO n’est impliquée.",
+      "terms": "Conditions des données ↗",
+      "repo": "Code source ↗"
+    }
+  },
+  "pt": {
+    "name": "Português",
+    "label": "Idioma",
+    "path": "pt.html",
+    "dynamic": {
+      "metricLabels": [
+        "Registros auditados",
+        "Códigos de área distintos",
+        "Códigos de produto distintos",
+        "Período histórico"
+      ],
+      "researchMetrics": [
+        "Preços iguais a zero",
+        "Preços negativos",
+        "Chaves únicas com preços positivos nas outras duas séries"
+      ],
+      "unavailable": "Dados indisponíveis. Consulte o relatório original.",
+      "headers": [
+        "Cultura",
+        "Variedade",
+        "MSP 2026–27",
+        "MSP anunciado 2027–28"
+      ],
+      "entries": "registros da tabela",
+      "announced": "Data do anúncio",
+      "none": "Nenhuma cultura encontrada.",
+      "crops": {
+        "Paddy": "Arroz em casca",
+        "Jowar": "Sorgo",
+        "Bajra": "Milheto",
+        "Maize": "Milho",
+        "Ragi": "Milheto-dedo (ragi)",
+        "Tur (Arhar)": "Feijão-guandu (arhar)",
+        "Moong": "Feijão-mungo",
+        "Urad": "Feijão-urd",
+        "Groundnut-in-shell": "Amendoim com casca",
+        "Soyabean": "Soja",
+        "Sunflower seed": "Semente de girassol",
+        "Sesamum": "Gergelim",
+        "Nigerseed": "Semente de níger",
+        "Cotton": "Algodão",
+        "Wheat": "Trigo",
+        "Barley": "Cevada",
+        "Gram": "Grão-de-bico",
+        "Lentil (Masur)": "Lentilha (masur)",
+        "Rapeseed & Mustard": "Colza e mostarda",
+        "Safflower": "Cártamo"
+      },
+      "varieties": {
+        "Common": "Comum",
+        "Grade A": "Grau A",
+        "Hybrid": "Híbrido",
+        "Maldandi": "Maldandi",
+        "Yellow": "Amarela",
+        "Medium staple": "Fibra média",
+        "Long staple": "Fibra longa"
+      },
+      "numberLocale": "pt-BR"
+    },
+    "copy": {
+      "title": "OpenHarvest — Dados agrícolas em português",
+      "tag": "Pesquisa agrícola independente e de código aberto",
+      "historical": "Dados históricos · Não são cotações em tempo real",
+      "brand": "Observatório de dados agrícolas",
+      "skip": "Ir para o conteúdo principal",
+      "navLabel": "Navegação principal",
+      "nav": [
+        "Cobertura",
+        "Ferramentas",
+        "Preços de apoio",
+        "Pesquisa"
+      ],
+      "heroKicker": "OPENHARVEST / DADOS AGRÍCOLAS",
+      "hero1": "Do campo ao mercado,",
+      "hero2": "melhores dados.",
+      "intro": "A agricultura precisa de informações confiáveis. Explore preços históricos de culturas, examine os registros originais e identifique possíveis inconsistências com ferramentas abertas de pesquisa.",
+      "cta": "Explorar ferramentas ↓",
+      "secondary": "Ver preços de apoio da Índia ↓",
+      "art": "Ilustração de campos cultivados, terraços e nascer do sol",
+      "scope": "Esta página de apresentação e a tabela de preços mínimos de apoio da Índia estão em português. As ferramentas avançadas e os relatórios originais ainda estão em inglês.",
+      "coverageKicker": "01 / DADOS AGRÍCOLAS GLOBAIS",
+      "coverageTitle": "Cobertura mundial dos dados",
+      "coverageSource": "FAOSTAT · Dados históricos auditados em 13 de dezembro de 2026",
+      "coverageNote": "Os códigos de área não correspondem à quantidade de países, nem os códigos de produto à quantidade de espécies cultivadas. Os registros incluem preços e índices.",
+      "loading": "Carregando dados…",
+      "toolsKicker": "02 / ESCOLHA UMA FERRAMENTA",
+      "toolsTitle": "Explore os dados agrícolas",
+      "english": "Ferramenta em inglês ↗",
+      "tools": [
+        [
+          "Dados nacionais de mercado",
+          "Preços de apoio da Índia, importação local de CSV de mercados atacadistas e índices de preços do Reino Unido. Não é um serviço de preços em tempo real."
+        ],
+        [
+          "Mapa mundial de cobertura",
+          "Explore as áreas, os anos representados e as lacunas de cobertura dos dados."
+        ],
+        [
+          "Histórico de preços agrícolas",
+          "Consulte preços anuais por área, produto, moeda e ano. Séries em moedas diferentes permanecem separadas."
+        ],
+        [
+          "Verifique seus próprios dados",
+          "Valide um CSV de preços agrícolas ou compare dois arquivos. Seus arquivos permanecem no navegador."
+        ]
+      ],
+      "mspKicker": "03 / ÍNDIA · POLÍTICA DE PREÇOS",
+      "mspTitle": "Preços mínimos de apoio (MSP) na Índia",
+      "mspCaution": "São preços de apoio anunciados pelo governo, não preços efetivos de venda no atacado, garantias de compra ou previsões. A temporada de comercialização Rabi 2027–28 é futura.",
+      "season": "Temporada de comercialização",
+      "seasons": [
+        "Kharif 2026–27",
+        "Rabi 2026–27 e anúncio 2027–28"
+      ],
+      "search": "Buscar cultura",
+      "placeholder": "Arroz, trigo, milho…",
+      "caption": "Rúpias indianas por quintal (100 kg).",
+      "source": "Anúncio oficial do governo ↗",
+      "verify": "Tabela oficial de verificação ↗",
+      "mspSource": "Fonte: governo da Índia, Press Information Bureau (PIB). Os valores originais foram preservados; os nomes originais em inglês também são exibidos.",
+      "mandiGuide": "Como consultar preços de mercados atacadistas na Índia",
+      "mandiText": "Obtenha um CSV no portal oficial AGMARKNET / data.gov.in, confirme que os preços estão em rúpias por quintal e importe o arquivo no Market Watch. Ele é processado no seu dispositivo. A coleta automática por API permanece inativa.",
+      "mandiLink": "Importar CSV de mercado (em inglês) ↗",
+      "researchKicker": "04 / PESQUISA REPRODUTÍVEL",
+      "researchTitle": "Por que investigar um preço igual a zero?",
+      "researchIntro": "Ao comparar os registros FAOSTAT, encontramos preços iguais a zero na série em moeda local padrão. Verificamos se existiam preços positivos nas outras duas séries para a mesma área, produto, ano e mês.",
+      "researchCaution": "São registros que precisam de revisão, não erros confirmados da fonte. As causas não foram estabelecidas. O OpenHarvest não modifica preços nem inventa valores ausentes.",
+      "researchLink": "Relatório completo (em inglês) ↗",
+      "contribute": "Sua contribuição é bem-vinda.",
+      "contributeText": "Compartilhe correções de tradução, nomes regionais das culturas e sugestões no GitHub. Estas traduções assistidas por IA ainda precisam de revisão por falantes nativos.",
+      "feedback": "Enviar sugestões ↗",
+      "footer": "Software sob licença MIT · Pesquisa independente · Sem anúncios ou rastreamento analítico",
+      "attribution": "Fonte: FAO, FAOSTAT Agricultural Producer Prices (2026), acessada em 13 de dezembro de 2026. CC BY 4.0 sujeito aos termos da base e às exceções de terceiros. Não implica endosso da FAO.",
+      "terms": "Termos dos dados ↗",
+      "repo": "Código-fonte ↗"
+    }
+  },
+  "ar": {
+    "name": "العربية",
+    "label": "اللغة",
+    "path": "ar.html",
+    "dir": "rtl",
+    "dynamic": {
+      "metricLabels": [
+        "السجلات التي خضعت للمراجعة",
+        "رموز المناطق المميزة",
+        "رموز المنتجات المميزة",
+        "الفترة التاريخية"
+      ],
+      "researchMetrics": [
+        "الأسعار الصفرية",
+        "الأسعار السالبة",
+        "مفاتيح فريدة بأسعار موجبة في السلسلتين الأخريين"
+      ],
+      "unavailable": "البيانات غير متاحة. راجع التقرير الأصلي.",
+      "headers": [
+        "المحصول",
+        "الصنف",
+        "سعر الدعم 2026–27",
+        "سعر الدعم المعلن 2027–28"
+      ],
+      "entries": "سجلًا في الجدول",
+      "announced": "تاريخ الإعلان",
+      "none": "لا توجد محاصيل مطابقة.",
+      "crops": {
+        "Paddy": "الأرز غير المقشور",
+        "Jowar": "الذرة الرفيعة",
+        "Bajra": "الدخن اللؤلؤي",
+        "Maize": "الذرة الشامية",
+        "Ragi": "الدخن الإصبعي (راغي)",
+        "Tur (Arhar)": "البازلاء الهندية (أرهار)",
+        "Moong": "فاصوليا المونغ",
+        "Urad": "فاصوليا الأوراد السوداء",
+        "Groundnut-in-shell": "الفول السوداني بقشره",
+        "Soyabean": "فول الصويا",
+        "Sunflower seed": "بذور دوار الشمس",
+        "Sesamum": "السمسم",
+        "Nigerseed": "بذور النيجر",
+        "Cotton": "القطن",
+        "Wheat": "القمح",
+        "Barley": "الشعير",
+        "Gram": "الحمص",
+        "Lentil (Masur)": "العدس (ماسور)",
+        "Rapeseed & Mustard": "اللفت الزيتي والخردل",
+        "Safflower": "العصفر"
+      },
+      "varieties": {
+        "Common": "عادي",
+        "Grade A": "الدرجة A",
+        "Hybrid": "هجين",
+        "Maldandi": "مالداندي",
+        "Yellow": "أصفر",
+        "Medium staple": "ألياف متوسطة الطول",
+        "Long staple": "ألياف طويلة"
+      },
+      "numberLocale": "ar"
+    },
+    "copy": {
+      "title": "OpenHarvest — بيانات الزراعة بالعربية",
+      "tag": "بحث زراعي مستقل مفتوح المصدر",
+      "historical": "بيانات تاريخية · ليست أسعارًا لحظية",
+      "brand": "مرصد البيانات الزراعية",
+      "skip": "الانتقال إلى المحتوى الرئيسي",
+      "navLabel": "التنقل الرئيسي",
+      "nav": [
+        "تغطية البيانات",
+        "الأدوات",
+        "أسعار الدعم",
+        "البحث"
+      ],
+      "heroKicker": "OPENHARVEST / البيانات الزراعية",
+      "hero1": "من الحقل إلى السوق،",
+      "hero2": "بيانات أفضل.",
+      "intro": "تحتاج الزراعة إلى معلومات موثوقة. استكشف الأسعار التاريخية للمحاصيل، وافحص السجلات الأصلية، وتعرّف على أوجه عدم الاتساق المحتملة باستخدام أدوات بحث مفتوحة.",
+      "cta": "استكشف الأدوات ↓",
+      "secondary": "اطّلع على أسعار الدعم في الهند ↓",
+      "art": "رسم لحقول زراعية ومدرجات وشروق الشمس",
+      "scope": "صفحة التعريف هذه وجدول أسعار الدعم الدنيا في الهند متاحان بالعربية. أدوات التحليل المتقدمة والتقارير الأصلية لا تزال باللغة الإنجليزية.",
+      "coverageKicker": "01 / البيانات الزراعية العالمية",
+      "coverageTitle": "تغطية البيانات حول العالم",
+      "coverageSource": "FAOSTAT · بيانات تاريخية تمت مراجعتها في 13 ديسمبر 2026",
+      "coverageNote": "لا يساوي عدد رموز المناطق عدد البلدان، ولا يساوي عدد رموز المنتجات عدد أنواع المحاصيل. تشمل السجلات الأسعار ومؤشرات الأسعار.",
+      "loading": "جارٍ تحميل البيانات…",
+      "toolsKicker": "02 / اختر الأداة المناسبة",
+      "toolsTitle": "استكشف البيانات الزراعية",
+      "english": "أداة باللغة الإنجليزية ↗",
+      "tools": [
+        [
+          "بيانات الأسواق الوطنية",
+          "أسعار الدعم الهندية، واستيراد ملفات CSV المحلية لأسواق الجملة، ومؤشرات الأسعار البريطانية. ليست خدمة أسعار لحظية."
+        ],
+        [
+          "خريطة التغطية العالمية",
+          "تعرّف على المناطق والسنوات التي تتوفر عنها سجلات والفجوات في تغطية البيانات."
+        ],
+        [
+          "تاريخ أسعار المحاصيل",
+          "استكشف الأسعار السنوية حسب المنطقة والمنتج والعملة والسنة. تُعرض سلاسل العملات المختلفة بشكل منفصل."
+        ],
+        [
+          "افحص بياناتك",
+          "تحقق من ملف CSV للأسعار الزراعية أو قارن ملفين. تبقى الملفات في متصفحك."
+        ]
+      ],
+      "mspKicker": "03 / الهند · سياسة الأسعار الحكومية",
+      "mspTitle": "الحد الأدنى لأسعار الدعم (MSP) في الهند",
+      "mspCaution": "هذه أسعار دعم أعلنتها الحكومة، وليست أسعار بيع فعلية في أسواق الجملة أو ضمانات للشراء أو توقعات للأسعار. موسم تسويق ربيع (Rabi) 2027–28 موسم مستقبلي.",
+      "season": "موسم التسويق",
+      "seasons": [
+        "خريف (Kharif) 2026–27",
+        "ربيع (Rabi) 2026–27 والإعلان عن 2027–28"
+      ],
+      "search": "ابحث عن محصول",
+      "placeholder": "الأرز، القمح، الذرة…",
+      "caption": "روبية هندية لكل قنطار (100 كيلوغرام).",
+      "source": "الإعلان الحكومي الرسمي ↗",
+      "verify": "الجدول الرسمي للتحقق ↗",
+      "mspSource": "المصدر: حكومة الهند، مكتب المعلومات الصحفية (PIB). لم تتغير القيم الأصلية، وتظهر أسماء المحاصيل الأصلية بالإنجليزية أيضًا.",
+      "mandiGuide": "كيف تطّلع على أسعار أسواق الجملة في الهند؟",
+      "mandiText": "احصل على ملف CSV من البوابة الرسمية AGMARKNET / data.gov.in، وتأكد من أن الأسعار بالروبية لكل قنطار، ثم استورده في Market Watch. تتم معالجة الملف على جهازك. لا يزال الجمع الآلي عبر API غير مفعّل.",
+      "mandiLink": "استيراد ملف CSV للسوق (بالإنجليزية) ↗",
+      "researchKicker": "04 / بحث قابل لإعادة الإنتاج",
+      "researchTitle": "لماذا ينبغي فحص السعر الصفري؟",
+      "researchIntro": "عند مقارنة سجلات FAOSTAT وجدنا أسعارًا صفرية في سلسلة العملة المحلية المعيارية. وفحصنا وجود أسعار موجبة في السلسلتين الأخريين للمنطقة والمنتج والسنة والشهر نفسها.",
+      "researchCaution": "هذه سجلات تحتاج إلى مراجعة وليست أخطاء مؤكدة في المصدر. لم تُحدد الأسباب بعد. لا يغير OpenHarvest الأسعار ولا يختلق القيم المفقودة.",
+      "researchLink": "التقرير الكامل (بالإنجليزية) ↗",
+      "contribute": "نرحب بمساهماتكم.",
+      "contributeText": "شارك تصحيحات الترجمة وأسماء المحاصيل المحلية واقتراحاتك عبر GitHub. لا تزال هذه الترجمات بمساعدة الذكاء الاصطناعي بحاجة إلى مراجعة من الناطقين باللغة.",
+      "feedback": "إرسال الملاحظات ↗",
+      "footer": "برمجيات بترخيص MIT · بحث مستقل · دون إعلانات أو تتبع تحليلي",
+      "attribution": "المصدر: منظمة الأغذية والزراعة، FAOSTAT Agricultural Producer Prices (2026)، تاريخ الاطلاع 13 ديسمبر 2026. الترخيص CC BY 4.0 مع مراعاة شروط قاعدة البيانات واستثناءات الأطراف الثالثة. لا يعني ذلك تأييد المنظمة.",
+      "terms": "شروط البيانات ↗",
+      "repo": "الشيفرة المصدرية ↗"
+    }
+  },
+  "zh-CN": {
+    "name": "简体中文",
+    "label": "语言",
+    "path": "zh-cn.html",
+    "dynamic": {
+      "metricLabels": [
+        "已审查的记录",
+        "不同地区代码",
+        "不同产品代码",
+        "历史时间范围"
+      ],
+      "researchMetrics": [
+        "零价格记录",
+        "负价格记录",
+        "另外两种货币序列均为正价格的唯一键"
+      ],
+      "unavailable": "数据暂不可用，请查看原始报告。",
+      "headers": [
+        "作物",
+        "品种",
+        "2026–27 最低支持价格",
+        "已公布的 2027–28 最低支持价格"
+      ],
+      "entries": "条表格记录",
+      "announced": "公布日期",
+      "none": "未找到匹配的作物。",
+      "crops": {
+        "Paddy": "稻谷",
+        "Jowar": "高粱",
+        "Bajra": "珍珠粟",
+        "Maize": "玉米",
+        "Ragi": "指粟（拉吉）",
+        "Tur (Arhar)": "木豆（阿尔哈尔豆）",
+        "Moong": "绿豆",
+        "Urad": "黑绿豆（乌拉德豆）",
+        "Groundnut-in-shell": "带壳花生",
+        "Soyabean": "大豆",
+        "Sunflower seed": "葵花籽",
+        "Sesamum": "芝麻",
+        "Nigerseed": "尼日尔籽",
+        "Cotton": "棉花",
+        "Wheat": "小麦",
+        "Barley": "大麦",
+        "Gram": "鹰嘴豆",
+        "Lentil (Masur)": "小扁豆（马苏尔）",
+        "Rapeseed & Mustard": "油菜籽和芥菜籽",
+        "Safflower": "红花"
+      },
+      "varieties": {
+        "Common": "普通",
+        "Grade A": "A级",
+        "Hybrid": "杂交",
+        "Maldandi": "马尔丹迪",
+        "Yellow": "黄色",
+        "Medium staple": "中等纤维长度",
+        "Long staple": "长纤维"
+      },
+      "numberLocale": "zh-CN"
+    },
+    "copy": {
+      "title": "OpenHarvest — 中文农业数据",
+      "tag": "独立开源农业研究",
+      "historical": "历史数据 · 非实时市场报价",
+      "brand": "农业数据观测平台",
+      "skip": "跳转至主要内容",
+      "navLabel": "主导航",
+      "nav": [
+        "数据覆盖",
+        "农业工具",
+        "支持价格",
+        "研究"
+      ],
+      "heroKicker": "OPENHARVEST / 农业数据",
+      "hero1": "从农田到市场，",
+      "hero2": "让数据更可靠。",
+      "intro": "农业需要可靠的信息。使用开放的研究工具，探索作物历史价格，检查原始记录，并识别潜在的数据不一致问题。",
+      "cta": "探索农业工具 ↓",
+      "secondary": "查看印度最低支持价格 ↓",
+      "art": "描绘农田、梯田和日出的插图",
+      "scope": "本介绍页面和印度最低支持价格表已提供简体中文。高级分析工具和原始研究报告目前仍为英文。",
+      "coverageKicker": "01 / 全球农业数据",
+      "coverageTitle": "全球数据覆盖情况",
+      "coverageSource": "FAOSTAT · 2026年12月13日审查的历史数据",
+      "coverageNote": "地区代码数量不等同于国家数量，产品代码数量也不等同于作物物种数量。记录包含价格和价格指数。",
+      "loading": "正在加载数据…",
+      "toolsKicker": "02 / 选择适合的工具",
+      "toolsTitle": "探索农业数据",
+      "english": "英文工具 ↗",
+      "tools": [
+        [
+          "各国市场数据",
+          "印度最低支持价格、本地批发市场 CSV 文件导入以及英国价格指数。不是实时价格服务。"
+        ],
+        [
+          "全球数据覆盖地图",
+          "查看各地区及年份的数据记录和覆盖缺口。"
+        ],
+        [
+          "作物历史价格",
+          "按地区、产品、货币和年份探索年度价格。不同货币的序列分别展示。"
+        ],
+        [
+          "检查自己的数据",
+          "验证农业价格 CSV 文件或比较两个文件。文件保留在您的浏览器内。"
+        ]
+      ],
+      "mspKicker": "03 / 印度 · 政府价格政策",
+      "mspTitle": "印度最低支持价格（MSP）",
+      "mspCaution": "这些是政府公布的政策支持价格，而非实际批发成交价、收购保证或价格预测。2027–28 年度拉比（Rabi）销售季属于未来销售季。",
+      "season": "销售季",
+      "seasons": [
+        "卡里夫（Kharif）2026–27",
+        "拉比（Rabi）2026–27 与已公布的 2027–28"
+      ],
+      "search": "搜索作物",
+      "placeholder": "稻谷、小麦、玉米…",
+      "caption": "印度卢比/公担（100 千克）。",
+      "source": "政府官方公告 ↗",
+      "verify": "官方核对表 ↗",
+      "mspSource": "来源：印度政府新闻信息局（PIB）。原始数值未改动，同时保留原始英文作物名称。",
+      "mandiGuide": "如何查看印度批发市场价格？",
+      "mandiText": "从官方 AGMARKNET / data.gov.in 门户获取 CSV 文件，确认单位为印度卢比/公担，然后在 Market Watch 中导入。文件在您的设备上处理。API 自动采集仍未启用。",
+      "mandiLink": "导入市场 CSV 文件（英文）↗",
+      "researchKicker": "04 / 可复现的研究",
+      "researchTitle": "为什么需要检查零价格？",
+      "researchIntro": "在比较 FAOSTAT 原始记录时，我们发现标准本地货币序列中存在零价格。我们检查了相同地区、产品、年份和月份在另外两种货币序列中是否有正价格。",
+      "researchCaution": "这些是需要进一步审查的记录，而非已确认的来源错误。原因尚未确定。OpenHarvest 不修改价格，也不虚构缺失值。",
+      "researchLink": "完整研究报告（英文）↗",
+      "contribute": "欢迎您的贡献。",
+      "contributeText": "请通过 GitHub 提交翻译纠错、地区作物名称及工具建议。这些由人工智能辅助完成的翻译仍需要母语使用者审校。",
+      "feedback": "提交反馈 ↗",
+      "footer": "MIT 许可软件 · 独立研究 · 无广告或分析跟踪",
+      "attribution": "来源：FAO，FAOSTAT Agricultural Producer Prices（2026），访问日期：2026年12月13日。采用 CC BY 4.0 许可，受数据库使用条款及第三方例外约束。不代表 FAO 认可。",
+      "terms": "数据使用条款 ↗",
+      "repo": "源代码 ↗"
+    }
+  },
+  "bn": {
+    "name": "বাংলা",
+    "label": "ভাষা",
+    "path": "bn.html",
+    "dynamic": {
+      "metricLabels": [
+        "পরীক্ষা করা রেকর্ড",
+        "স্বতন্ত্র অঞ্চল কোড",
+        "স্বতন্ত্র পণ্য কোড",
+        "ঐতিহাসিক সময়সীমা"
+      ],
+      "researchMetrics": [
+        "শূন্য মূল্য",
+        "ঋণাত্মক মূল্য",
+        "অন্য দুই সিরিজে ধনাত্মক মূল্যসহ স্বতন্ত্র কী"
+      ],
+      "unavailable": "তথ্য পাওয়া যাচ্ছে না। মূল প্রতিবেদন দেখুন।",
+      "headers": [
+        "ফসল",
+        "জাত",
+        "MSP ২০২৬–২৭",
+        "ঘোষিত MSP ২০২৭–২৮"
+      ],
+      "entries": "টি সারণির রেকর্ড",
+      "announced": "ঘোষণার তারিখ",
+      "none": "মিলে যায় এমন ফসল নেই।",
+      "crops": {
+        "Paddy": "ধান",
+        "Jowar": "জোয়ার",
+        "Bajra": "বাজরা",
+        "Maize": "ভুট্টা",
+        "Ragi": "রাগি (মাড়ুয়া)",
+        "Tur (Arhar)": "অড়হর (তুর)",
+        "Moong": "মুগ",
+        "Urad": "মাষকলাই",
+        "Groundnut-in-shell": "খোসাসহ চিনাবাদাম",
+        "Soyabean": "সয়াবিন",
+        "Sunflower seed": "সূর্যমুখীর বীজ",
+        "Sesamum": "তিল",
+        "Nigerseed": "নাইজার বীজ (রামতিল)",
+        "Cotton": "তুলা",
+        "Wheat": "গম",
+        "Barley": "যব",
+        "Gram": "ছোলা",
+        "Lentil (Masur)": "মসুর",
+        "Rapeseed & Mustard": "রেপসিড ও সরিষা",
+        "Safflower": "কুসুম ফুলের বীজ"
+      },
+      "varieties": {
+        "Common": "সাধারণ",
+        "Grade A": "গ্রেড A",
+        "Hybrid": "সংকর",
+        "Maldandi": "মালদাণ্ডি",
+        "Yellow": "হলুদ",
+        "Medium staple": "মাঝারি দৈর্ঘ্যের আঁশ",
+        "Long staple": "লম্বা আঁশ"
+      },
+      "numberLocale": "en-IN"
+    },
+    "copy": {
+      "title": "OpenHarvest — বাংলায় কৃষি তথ্য",
+      "tag": "স্বাধীন ওপেন সোর্স কৃষি গবেষণা",
+      "historical": "ঐতিহাসিক তথ্য · সরাসরি বাজারদর নয়",
+      "brand": "কৃষি তথ্য পর্যবেক্ষণ কেন্দ্র",
+      "skip": "মূল বিষয়বস্তুতে যান",
+      "navLabel": "প্রধান নেভিগেশন",
+      "nav": [
+        "তথ্যের বিস্তার",
+        "কৃষি সরঞ্জাম",
+        "সহায়ক মূল্য",
+        "গবেষণা"
+      ],
+      "heroKicker": "OPENHARVEST / কৃষি তথ্য",
+      "hero1": "খেত থেকে বাজার পর্যন্ত,",
+      "hero2": "আরও নির্ভরযোগ্য তথ্য।",
+      "intro": "কৃষির জন্য নির্ভরযোগ্য তথ্য প্রয়োজন। উন্মুক্ত গবেষণা সরঞ্জাম দিয়ে ফসলের ঐতিহাসিক মূল্য দেখুন, মূল রেকর্ড পরীক্ষা করুন এবং সম্ভাব্য অসঙ্গতি চিহ্নিত করুন।",
+      "cta": "কৃষি সরঞ্জাম দেখুন ↓",
+      "secondary": "ভারতের সহায়ক মূল্য দেখুন ↓",
+      "art": "চাষের জমি, ধাপযুক্ত খেত ও সূর্যোদয়ের চিত্র",
+      "scope": "এই পরিচিতি পৃষ্ঠা এবং ভারতের ন্যূনতম সহায়ক মূল্যের সারণি বাংলায় রয়েছে। উন্নত বিশ্লেষণ সরঞ্জাম ও মূল গবেষণা প্রতিবেদন আপাতত ইংরেজিতে।",
+      "coverageKicker": "01 / বিশ্বব্যাপী কৃষি তথ্য",
+      "coverageTitle": "বিশ্বব্যাপী তথ্যের বিস্তার",
+      "coverageSource": "FAOSTAT · ১৩ ডিসেম্বর ২০২৬ তারিখে পরীক্ষা করা ঐতিহাসিক তথ্য",
+      "coverageNote": "অঞ্চল কোডের সংখ্যা দেশের সংখ্যা নয় এবং পণ্য কোডের সংখ্যা ফসলের প্রজাতির সংখ্যা নয়। রেকর্ডে মূল্য ও মূল্যসূচক অন্তর্ভুক্ত রয়েছে।",
+      "loading": "তথ্য লোড হচ্ছে…",
+      "toolsKicker": "02 / আপনার প্রয়োজনের সরঞ্জাম",
+      "toolsTitle": "কৃষি তথ্য অন্বেষণ করুন",
+      "english": "ইংরেজি সরঞ্জাম ↗",
+      "tools": [
+        [
+          "জাতীয় বাজার তথ্য",
+          "ভারতের সহায়ক মূল্য, স্থানীয় পাইকারি বাজারের CSV আমদানি ও যুক্তরাজ্যের মূল্যসূচক। সরাসরি বাজারদরের পরিষেবা নয়।"
+        ],
+        [
+          "বিশ্বব্যাপী তথ্যের মানচিত্র",
+          "কোন অঞ্চলে ও কোন বছরে রেকর্ড রয়েছে এবং কোথায় তথ্যের ঘাটতি রয়েছে তা দেখুন।"
+        ],
+        [
+          "ফসলের মূল্যের ইতিহাস",
+          "অঞ্চল, পণ্য, মুদ্রা ও বছর অনুযায়ী বার্ষিক মূল্য দেখুন। ভিন্ন মুদ্রার সিরিজ আলাদা রাখা হয়।"
+        ],
+        [
+          "নিজের তথ্য পরীক্ষা করুন",
+          "কৃষি মূল্যসংক্রান্ত CSV পরীক্ষা করুন অথবা দুটি ফাইল তুলনা করুন। ফাইল আপনার ব্রাউজারেই থাকে।"
+        ]
+      ],
+      "mspKicker": "03 / ভারত · সরকারি মূল্যনীতি",
+      "mspTitle": "ভারতের ন্যূনতম সহায়ক মূল্য (MSP)",
+      "mspCaution": "এগুলি সরকার ঘোষিত সহায়ক মূল্য; বাস্তব পাইকারি বিক্রয়মূল্য, ক্রয়ের নিশ্চয়তা বা পূর্বাভাস নয়। ২০২৭–২৮ রবি বিপণন মরসুম ভবিষ্যতের।",
+      "season": "বিপণন মরসুম",
+      "seasons": [
+        "খরিফ ২০২৬–২৭",
+        "রবি ২০২৬–২৭ ও ঘোষিত ২০২৭–২৮"
+      ],
+      "search": "ফসল খুঁজুন",
+      "placeholder": "ধান, গম, ভুট্টা…",
+      "caption": "ভারতীয় রুপি প্রতি কুইন্টাল (১০০ কিলোগ্রাম)।",
+      "source": "সরকারি ঘোষণা ↗",
+      "verify": "সরকারি যাচাই সারণি ↗",
+      "mspSource": "উৎস: ভারত সরকার, প্রেস ইনফরমেশন ব্যুরো (PIB)। মূল মান পরিবর্তন করা হয়নি এবং মূল ইংরেজি ফসলের নামও দেখানো হয়েছে।",
+      "mandiGuide": "ভারতের পাইকারি বাজারদর কীভাবে দেখবেন?",
+      "mandiText": "সরকারি AGMARKNET / data.gov.in পোর্টাল থেকে CSV সংগ্রহ করুন, মূল্য রুপি প্রতি কুইন্টালে রয়েছে কি না যাচাই করে Market Watch-এ আমদানি করুন। ফাইল আপনার যন্ত্রেই প্রক্রিয়া করা হয়। API দিয়ে স্বয়ংক্রিয় সংগ্রহ নিষ্ক্রিয় রয়েছে।",
+      "mandiLink": "বাজার CSV আমদানি (ইংরেজি) ↗",
+      "researchKicker": "04 / পুনরুৎপাদনযোগ্য গবেষণা",
+      "researchTitle": "শূন্য মূল্য কেন পরীক্ষা করা প্রয়োজন?",
+      "researchIntro": "FAOSTAT-এর মূল রেকর্ড তুলনা করে মানক স্থানীয় মুদ্রার সিরিজে শূন্য মূল্য পাওয়া গেছে। একই অঞ্চল, পণ্য, বছর ও মাসের অন্য দুই মুদ্রার সিরিজে ধনাত্মক মূল্য রয়েছে কি না পরীক্ষা করেছি।",
+      "researchCaution": "এগুলি পর্যালোচনার জন্য চিহ্নিত রেকর্ড, উৎসের নিশ্চিত ত্রুটি নয়। কারণ এখনও নির্ধারণ করা হয়নি। OpenHarvest মূল্য পরিবর্তন করে না বা অনুপস্থিত মূল্য অনুমান করে না।",
+      "researchLink": "সম্পূর্ণ গবেষণা প্রতিবেদন (ইংরেজি) ↗",
+      "contribute": "আপনার অবদানকে স্বাগত।",
+      "contributeText": "অনুবাদের সংশোধন, আঞ্চলিক ফসলের নাম ও সরঞ্জাম সম্পর্কে পরামর্শ GitHub-এ দিন। কৃত্রিম বুদ্ধিমত্তার সহায়তায় করা এই অনুবাদগুলি স্থানীয় ভাষাভাষীদের পর্যালোচনার অপেক্ষায় রয়েছে।",
+      "feedback": "মতামত দিন ↗",
+      "footer": "MIT লাইসেন্সযুক্ত সফটওয়্যার · স্বাধীন গবেষণা · বিজ্ঞাপন বা বিশ্লেষণমূলক ট্র্যাকিং নেই",
+      "attribution": "উৎস: FAO, FAOSTAT Agricultural Producer Prices (২০২৬), ১৩ ডিসেম্বর ২০২৬-এ দেখা হয়েছে। ডেটাবেসের শর্ত ও তৃতীয় পক্ষের ব্যতিক্রম সাপেক্ষে CC BY 4.0। FAO-এর অনুমোদন বোঝায় না।",
+      "terms": "তথ্য ব্যবহারের শর্ত ↗",
+      "repo": "সোর্স কোড ↗"
+    }
+  }
+}
