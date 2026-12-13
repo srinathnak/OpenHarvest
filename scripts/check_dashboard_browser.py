@@ -22,6 +22,10 @@ def main():
             for name, size in [('desktop', {'width': 1440, 'height': 1000}),
                                ('mobile', {'width': 390, 'height': 844})]:
                 page = browser.new_page(viewport=size, device_scale_factor=1)
+                # Test the fallback-font layout without any external requests.
+                page.route('https://fonts.googleapis.com/**', lambda route: route.abort())
+                page.route('https://fonts.gstatic.com/**', lambda route: route.abort())
+                page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
                 errors = []
                 page.on('pageerror', lambda error: errors.append(str(error)))
                 response = page.goto(url, wait_until='load')
@@ -40,6 +44,20 @@ def main():
                 expect(page.locator('#years')).to_contain_text('45')
                 assert page.locator('.hero-art img').evaluate('(img) => img.complete && img.naturalWidth > 0')
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), 'Horizontal overflow'
+                expect(page.locator('#verification-content')).to_be_visible()
+                expect(page.locator('#verified')).to_have_text('Original dataset fingerprint matched')
+                expect(page.locator('#revision')).to_have_text('9 October 2026')
+                expect(page.locator('#verified-date')).to_have_text('13 December 2026')
+                expect(page.locator('#fingerprint')).to_be_hidden()
+                page.locator('#technical summary').click()
+                expect(page.locator('#fingerprint')).to_be_visible()
+                expect(page.locator('#fingerprint')).to_have_text(
+                    '327f70a2230032d3966d6e9583ec5caf0e9416aa9fd91b444e02f6b8665c984d')
+                page.locator('#copy-hash').click()
+                expect(page.locator('#copy-status')).to_have_text('Copied')
+                assert page.evaluate('navigator.clipboard.readText()') == page.locator('#fingerprint').inner_text()
+                page.locator('#technical summary').click()
+                expect(page.locator('#fingerprint')).to_be_hidden()
                 assert not errors, errors
                 page.evaluate('window.scrollTo(0,0)')
                 page.screenshot(path=str(OUT / f'{name}.png'), full_page=True)

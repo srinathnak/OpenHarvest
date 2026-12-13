@@ -79,15 +79,33 @@
     $("element-filter").addEventListener("change",elements);
     $("year-mode").addEventListener("change",years);
     elements();years();
-    $("revision").textContent="Catalogue revision: "+data.provenance.catalogue_revision.slice(0,10)+". Follow-up retrieved: "+data.provenance.retrieved_utc.slice(0,10)+" UTC.";
+    const dateFormat = new Intl.DateTimeFormat("en-GB", {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+    $("revision").textContent=dateFormat.format(new Date(data.provenance.catalogue_revision.slice(0,10)+"T00:00:00Z"));
+    $("verified-date").textContent=dateFormat.format(new Date(data.provenance.retrieved_utc));
     $("fingerprint").textContent=b.archive_sha256;
-    $("verified").textContent="Exact archive fingerprint matched; baseline observation counts reconciled.";
+    $("verified").textContent="Original dataset fingerprint matched";
+    $("copy-hash").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.archive_sha256);
+        $("copy-status").textContent="Copied";
+      } catch {
+        const range=document.createRange();
+        range.selectNodeContents($("fingerprint"));
+        const selection=window.getSelection();
+        if (selection) { selection.removeAllRanges(); selection.addRange(range); }
+        $("copy-status").textContent="Select and copy the checksum manually.";
+      }
+    });
+    $("verification-content").hidden=false;
+    $("verification-unavailable").hidden=true;
   } catch (error) {
     $("load-error").hidden=false;
     $("element-filter").disabled=true;
     $("year-mode").disabled=true;
     $("overview").hidden=true;
     $("matches").hidden=true;
-    for(const id of ["finding-text","elements","years","flags","revision","fingerprint","verified"]) $(id).replaceChildren();
+    $("verification-content").hidden=true;
+    $("verification-unavailable").hidden=false;
+    for(const id of ["finding-text","elements","years","flags","revision","verified-date","fingerprint","verified"]) $(id).replaceChildren();
   }
 })();

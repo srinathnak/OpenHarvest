@@ -1,6 +1,6 @@
 # Agricultural research dashboard
 
-The static dashboard uses only published aggregate results and no third-party runtime resources. It has no database, no telemetry, and does not expose record-level data. The element filter and candidate count/share selector are independent because the source summaries do not support arbitrary joint filtering.
+The static dashboard uses only published aggregate results and no third-party application libraries. It has no database, no telemetry, and does not expose record-level data. The element filter and candidate count/share selector are independent because the source summaries do not support arbitrary joint filtering.
 
 ## Run locally
 
@@ -25,4 +25,4 @@ This is a research presentation interface, not a farmer price recommendation eng
 
 ## Visual identity and browser verification
 
-The agricultural editorial design uses original SVG fieldscape and wheat-mark artwork stored under `docs/assets/`, system fonts, and locally hosted CSS and JavaScript. No external images, trackers, fonts or runtime libraries are loaded. The design is informed by the clear source-oriented organization of the FAO market and trade portal and its FPMA tool; no code, branding or assets are copied. Browser checks in `.github/workflows/dashboard-browser.yml` use Playwright as a development-only dependency to test desktop/mobile rendering, research filters and horizontal overflow and capture screenshots. Results remain pending until the workflow completes.
+The approved agricultural design uses harvest yellow, royal blue and leaf green, original local SVG artwork, and Bricolage Grotesque / Figtree from Google Fonts with local system-font fallbacks. Fonts are the only externally requested page resources; no analytics, external images or third-party JavaScript are included. The dashboard remains usable with fonts blocked or offline. The checksum is available in an expandable verification card with an optional copy button. The design is informed by the clear source-oriented organization of the FAO market and trade portal and its FPMA tool; no code, branding or assets are copied. Browser checks in `.github/workflows/dashboard-browser.yml` use Playwright as a development-only dependency to test desktop/mobile rendering, research filters and horizontal overflow and capture screenshots. Browser checks also verify that the checksum starts collapsed, expands correctly, and is available without external fonts.

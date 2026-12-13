@@ -49,3 +49,12 @@ class DashboardTests(unittest.TestCase):
             self.assertTrue((docs / asset).is_file())
         self.assertIn('Historical data', html)
         self.assertIn('Review candidates, not confirmed errors.', html)
+
+    def test_production_verification_card(self):
+        docs = TARGET.parent
+        html = (docs / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('<details class="technical" id="technical">', html)
+        self.assertNotIn('preview-toolbar', html)
+        self.assertIn('id="verification-content" hidden', html)
+        self.assertIn('id="copy-hash"', html)
+        self.assertNotIn('327f70a2230032d3966d6e9583ec5caf0e9416aa9fd91b444e02f6b8665c984d', html)
