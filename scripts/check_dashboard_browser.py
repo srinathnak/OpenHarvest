@@ -90,6 +90,29 @@ def main():
                 assert not errors, errors
                 page.evaluate('window.scrollTo(0,0)')
                 page.screenshot(path=str(OUT / f'data-lab-{name}.png'), full_page=True)
+                page.goto(url + 'crop-explorer.html', wait_until='load')
+                csv_fixture = (
+                    'Area Code,Area,Item Code,Item,Element Code,Year,Months,Unit,Value,Flag,Note\n'
+                    '001,Test area,15,Wheat,5532,2020,Annual value,USD,123.40,A,synthetic\n'
+                    '001,Test area,15,Wheat,5532,2022,Annual value,USD,250.00,E,synthetic\n'
+                ).encode('utf-8')
+                page.locator('#crop-file').set_input_files({'name':'test.csv','mimeType':'text/csv','buffer':csv_fixture})
+                page.locator('#crop-load').click()
+                expect(page.locator('#crop-results')).to_be_visible()
+                expect(page.locator('#source-summary')).to_contain_text('Local CSV loaded')
+                expect(page.locator('#series-title')).to_have_text('Wheat · Test area')
+                expect(page.locator('#crop-rows tr')).to_have_count(3)
+                expect(page.locator('#crop-rows')).to_contain_text('123.40')
+                expect(page.locator('#crop-rows')).to_contain_text('No reported observation')
+                expect(page.locator('#crop-chart circle')).to_have_count(2)
+                expect(page.locator('#crop-chart polyline')).to_have_count(0)
+                with page.expect_download() as crop_download:
+                    page.locator('#crop-download').click()
+                assert crop_download.value.suggested_filename == 'openharvest-crop-series.json'
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), 'Crop Explorer horizontal overflow'
+                assert not errors, errors
+                page.evaluate('window.scrollTo(0,0)')
+                page.screenshot(path=str(OUT / f'crop-explorer-{name}.png'), full_page=True)
                 page.close()
             browser.close()
     finally:

@@ -14,6 +14,10 @@ Explore our historical findings on the [public OpenHarvest observatory](https://
 
 [Open Data Lab](https://srinathnak.github.io/OpenHarvest/data-lab.html) for private browser-based agricultural CSV audits and exact before/after comparisons. No upload service or account required. The browser pilot supports the canonical CSV schema and bounded files; see [Data Lab documentation](docs/data-lab.md) for privacy, checks and limitations. New pages follow the [approved website design system](docs/design-system.md).
 
+## Global Crop Explorer
+
+[Explore historical producer prices](https://srinathnak.github.io/OpenHarvest/crop-explorer.html) by area, commodity and year. Annual FAOSTAT USD observations only, with source flags and missing years preserved. A bounded, pinned-source extraction prepares a small public subset; additional filtered CSVs can be imported locally. See the [source, reproduction and limitations guide](docs/crop-explorer.md).
+
 ## Why
 
 Existing systems already collect and analyze agricultural prices. This project focuses on preserving original values, identifying data-quality problems, and explicitly distinguishing units, currencies, market stages and observation flags. It is not a live price service, an official data standard, or a recommendation engine.
