@@ -1,12 +1,12 @@
 # Python integration guide
 
-OpenHarvest's experimental Python API provides deterministic offline data-quality checks. It requires Python 3.10 or later and has no third-party runtime dependencies. Install from a trusted local checkout:
+OpenHarvest's experimental Python API provides deterministic offline data-quality checks. It requires Python 3.10 or later and has no third-party runtime dependencies. The first [experimental PyPI release](https://pypi.org/project/openharvest-prototype/0.1.0rc6/) was uploaded on 13 December 2026:
 
 ```sh
-python -m pip install .
+python -m pip install openharvest-prototype==0.1.0rc6
 ```
 
-The distribution is currently named `openharvest-prototype`; the module is `openharvest`. This is an API preview, not a stable compatibility guarantee. PyPI publication is not complete.
+The distribution is named `openharvest-prototype`; the module is `openharvest`. This is an API preview, not a stable compatibility guarantee. For local development use `python -m pip install .` from a trusted checkout. Examples below refer to synthetic CSV files in the repository checkout, not data installed by the wheel. See the [public installation verification workflow](https://github.com/srinathnak/OpenHarvest/actions/workflows/verify-pypi-install.yml).
 
 ## Audit agricultural price observations
 

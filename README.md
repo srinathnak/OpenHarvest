@@ -14,7 +14,14 @@ Agricultural data is distributed across government portals, international datase
 
 ## Use OpenHarvest in your own Python project
 
-Install from a local checkout with `python -m pip install .` (Python 3.10+). The importable `openharvest.audit` and `openharvest.compare` functions return ordinary Python dictionaries and do not modify inputs.
+The first experimental release, [`openharvest-prototype==0.1.0rc6`](https://pypi.org/project/openharvest-prototype/0.1.0rc6/), was uploaded to PyPI on 13 December 2026 through [Trusted Publishing](https://github.com/srinathnak/OpenHarvest/actions/runs/49145845912). The project is alpha-quality and has no production-readiness or stable API guarantee.
+
+```sh
+python -m pip install openharvest-prototype==0.1.0rc6
+openharvest --help
+```
+
+Python 3.10+ is required. Install from a local checkout with `python -m pip install .` for development. The importable `openharvest.audit` and `openharvest.compare` functions return ordinary Python dictionaries and do not modify inputs. The following examples require the synthetic CSV files from the repository checkout; they are not installed as wheel data.
 
 ```python
 from datetime import date
@@ -27,7 +34,7 @@ diff = compare("examples/before.csv", "examples/after.csv", key="row_id")
 print(diff["changed_cells"])
 ```
 
-See the [Python integration guide](docs/python-api.md) and [release preparation guide](docs/package-release.md). The proposed distribution name is `openharvest-prototype`, retained from the existing metadata; availability on PyPI and ownership are not yet verified. No package has been published to PyPI by this project. The interface is experimental and may change.
+See the [Python integration guide](docs/python-api.md) and [release preparation guide](docs/package-release.md). The published distribution is `openharvest-prototype`; the import module is `openharvest`. The interface is experimental and may change. See the [first release record](reports/first-pypi-release-2026-12-13.md) and [public installation verification](https://github.com/srinathnak/OpenHarvest/actions/workflows/verify-pypi-install.yml).
 
 ## Choose a tool
 
