@@ -18,6 +18,10 @@ Explore our historical findings on the [public OpenHarvest observatory](https://
 
 [Explore historical producer prices](https://srinathnak.github.io/OpenHarvest/crop-explorer.html) by area, commodity and year. Annual FAOSTAT USD observations only, with source flags and missing years preserved. The first pinned-source extraction verified and selected 193 observations across eight areas and three commodities (2015–2024); [see coverage and attribution](reports/crop-explorer-2026-12-13.md). Additional filtered CSVs can be imported locally. See the [source, reproduction and limitations guide](docs/crop-explorer.md).
 
+## Harvest Atlas
+
+[Explore worldwide source coverage](https://srinathnak.github.io/OpenHarvest/harvest-atlas.html). The Atlas visualizes area-level record counts, annual/monthly reporting and selected cereal price availability. The underlying source extraction is verified separately; see the [Atlas guide](docs/harvest-atlas.md).
+
 ## Why
 
 Existing systems already collect and analyze agricultural prices. This project focuses on preserving original values, identifying data-quality problems, and explicitly distinguishing units, currencies, market stages and observation flags. It is not a live price service, an official data standard, or a recommendation engine.

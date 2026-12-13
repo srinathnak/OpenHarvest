@@ -30,4 +30,4 @@ The selection rule requested ten named areas; eight returned eligible records. I
 
 FAO. 2026. FAOSTAT: Agricultural Producer Prices (PP). Accessed on 13 December 2026. https://www.fao.org/faostat/en/#data/PP. Licence: CC-BY-4.0, subject to [FAO database terms](https://www.fao.org/contact-us/terms/db-terms-of-use/) and third-party exceptions. See [dataset metadata](https://data.fao.org/catalog/dataset/47c17894-8ca1-4bd0-ba4d-6078e919e9b1). OpenHarvest is independent; no FAO endorsement. The source dataset retains its licensing terms; project software is MIT licensed.
 
-See [reproduction guide](../docs/crop-explorer.md) and [published subset](../docs/crop-explorer-data.js).
+See [reproduction guide](../docs/crop-explorer.md) and [published subset](crop-explorer-subset-2026-12-13.json).
