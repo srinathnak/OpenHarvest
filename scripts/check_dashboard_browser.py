@@ -220,6 +220,19 @@ def main():
                     page.screenshot(path=str(OUT / f'{locale}-{name}.png'), full_page=True)
                 page.locator('.language-switch a[lang="en"]').click()
                 expect(page.locator('html')).to_have_attribute('lang', 'en')
+                # Regression: navigate via the actual shared language menu, not page.goto.
+                for locale in ['hi', 'te', 'es', 'hi', 'en']:
+                    page.locator('.language-picker summary').click()
+                    expect(page.locator('.language-options a')).to_have_count(9)
+                    link = page.locator('.language-options a[lang="' + locale + '"]')
+                    expect(link).to_be_visible()
+                    assert 'langrev=20261213-2' in link.get_attribute('href')
+                    link.click()
+                    expect(page.locator('html')).to_have_attribute('lang', locale)
+                    assert 'langrev=20261213-2' in page.url
+                    expect(page.locator('.language-options a[aria-current="page"]')).to_have_attribute('lang', locale)
+                    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), 'Language navigation overflow'
+                    assert not errors, errors
                 page.close()
             browser.close()
     finally:

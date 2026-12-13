@@ -4,12 +4,14 @@
 const fs=require("node:fs"),path=require("node:path");
 const root=path.resolve(__dirname,".."),docs=path.join(root,"docs");
 const BASE_URL="https://srinathnak.github.io/OpenHarvest/";
+// Bump when language navigation changes to avoid serving earlier cached HTML.
+const LANGUAGE_REVISION="20261213-2";
 const MAIN=["index.html","data-lab.html","crop-explorer.html","harvest-atlas.html","market-watch.html"];
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#x27;");}
 
 function nav(reg,lang){
  const current=reg[lang]||reg.en, label=current.label, name=current.name;
- return `<nav class="language-switch" aria-label="${esc(label)}"><details class="language-picker"><summary><span class="language-label">${esc(label)}</span> <bdi>${esc(name)}</bdi></summary><div class="language-options">${Object.entries(reg).map(([code,v])=>`<a href="${esc(v.path)}" lang="${esc(code)}" hreflang="${esc(code)}"${lang===code?' aria-current="page"':""}>${esc(v.name)}</a>`).join("")}</div></details></nav>`;
+ return `<nav class="language-switch" aria-label="${esc(label)}"><details class="language-picker"><summary><span class="language-label">${esc(label)}</span> <bdi>${esc(name)}</bdi></summary><div class="language-options">${Object.entries(reg).map(([code,v])=>`<a href="${esc(v.path+"?langrev="+LANGUAGE_REVISION)}" lang="${esc(code)}" hreflang="${esc(code)}"${lang===code?' aria-current="page"':""}>${esc(v.name)}</a>`).join("")}</div></details></nav>`;
 }
 
 function alternates(reg){return Object.entries(reg).map(([code,v])=>`<link rel="alternate" hreflang="${esc(code)}" href="${BASE_URL}${v.path==="./"?"":v.path}">`).join("")+`<link rel="alternate" hreflang="x-default" href="${BASE_URL}">`;}
