@@ -10,7 +10,7 @@ const code=s=>typeof s==="string"&&/^[0-9]+$/.test(s);
 const year=y=>Number.isInteger(y)&&y>=1900&&y<=2100;
 const fields=["Area Code","Area","Item Code","Item","Element Code","Year","Months","Unit","Value","Flag"];
 function validate(data){
-  if(!data||![1,2].includes(data.schema)||!data.areas||!data.items||!Array.isArray(data.observations)||!data.observations.length||data.observations.length>25000)throw Error("No supported annual USD price observations.");
+  if(!data||![1,2].includes(data.schema)||!data.areas||!data.items||!Array.isArray(data.observations)||!data.observations.length||data.observations.length>25000)throw Error("No supported annual producer-price observations.");
   const seen=new Set();
   for(const r of data.observations){
     if(!Array.isArray(r)||r.length!==(data.schema===1?7:8)||!code(r[0])||!code(r[1])||!year(r[2])||!validValue(r[3])||typeof r[4]!=="string"||typeof r[5]!=="string"||!validUnit(r[5],element(r))||typeof r[6]!=="string"||!Object.hasOwn(data.areas,r[0])||!Object.hasOwn(data.items,r[1])||typeof data.areas[r[0]]!=="string"||!data.areas[r[0]].trim()||typeof data.items[r[1]]!=="string"||!data.items[r[1]].trim())throw Error("Unsupported price, unit, year or source identifier.");

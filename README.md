@@ -16,7 +16,7 @@ Explore our historical findings on the [public OpenHarvest observatory](https://
 
 ## Global Crop Explorer
 
-[Explore historical producer prices](https://srinathnak.github.io/OpenHarvest/crop-explorer.html) by area, commodity and year. Annual FAOSTAT USD observations only, with source flags and missing years preserved. The expanded pinned-source extraction verified 8,937 cereal price observations across 165 areas, with separate currency series. [See global coverage and attribution](reports/global-coverage-2026-12-13.md). The original eight-area pilot remains archived. Additional filtered CSVs can be imported locally. See the [source, reproduction and limitations guide](docs/crop-explorer.md).
+[Explore historical producer prices](https://srinathnak.github.io/OpenHarvest/crop-explorer.html) by area, commodity and year. Annual FAOSTAT LCU, SLC and USD observations in separate series, with source flags and missing years preserved. The expanded pinned-source extraction verified 8,937 cereal price observations across 165 areas, with separate currency series. [See global coverage and attribution](reports/global-coverage-2026-12-13.md). The original eight-area pilot remains archived. Additional filtered CSVs can be imported locally. See the [source, reproduction and limitations guide](docs/crop-explorer.md).
 
 ## Harvest Atlas
 

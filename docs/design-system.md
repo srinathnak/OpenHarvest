@@ -9,3 +9,5 @@ Approved design direction: use the current visual identity for new pages and com
 - Keep validation local by default. Distinguish source observations, review candidates and actual confirmed defects. No fictional live prices or unsupported claims of endorsement. New features should link to source and limitations.
 
 Data Lab extends the shared CSS, rather than replacing the approved homepage theme.
+
+Crop Explorer and Harvest Atlas also reuse the shared approved visual system. Geographic maps include source attribution, an accessible searchable table and explicit unmatched/coverage states. Never imply complete country coverage or combine local currency, USD and price indices.
