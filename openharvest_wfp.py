@@ -1,14 +1,16 @@
 """Audit original WFP country CSV files downloaded from HDX."""
 import argparse
 import csv
-import hashlib
-import io
 import json
 import re
 import tempfile
 from collections import Counter
+from dataclasses import asdict
 from pathlib import Path
-from openharvest import DataError, REQUIRED, audit, iso_date
+from openharvest import (DataError, DEFAULT_LIMITS, audit, iso_date,
+                         _read_csv_snapshot, _write_canonical_csv, _check_entries,
+                         _checked_report, _add_limit_arguments, _limits_from_args,
+                         _add_registry_arguments, _registry_from_args)
 
 FIELDS = {'date', 'market_id', 'commodity_id', 'unit', 'priceflag',
           'pricetype', 'currency', 'price'}
@@ -19,26 +21,20 @@ FLAGS = {'actual': 'observed', 'aggregate': 'aggregate',
          'forecasted': 'forecast'}
 
 
-def audit_wfp(path, country, source, as_of, stale_days=60, summary_only=False):
+def audit_wfp(path, country, source, as_of, stale_days=60, summary_only=False,
+              *, limits=DEFAULT_LIMITS, registry=None):
     if not re.fullmatch(r'[A-Z]{3}', country) or not source.strip():
         raise DataError('Require explicit three-letter country and nonempty source ID')
-    data = Path(path).read_bytes()
-    reader = csv.reader(io.StringIO(data.decode('utf-8-sig'), newline=''), strict=True)
-    header = next(reader, None)
-    if not header or any(not h.strip() for h in header) or len(set(header)) != len(header):
-        raise DataError('CSV requires unique nonempty headers')
+    header, rows, provenance = _read_csv_snapshot(path, ',', limits)
     missing = FIELDS - set(header)
     if missing:
         raise DataError('Missing WFP columns: ' + ', '.join(sorted(missing)))
     originals, mapped, rejected = [], [], []
     units, flags, stages = Counter(), Counter(), Counter()
     hxl_skipped = False
-    for number, values in enumerate(reader, 2):
-        if len(values) != len(header):
-            raise DataError(f'CSV record {number}: unexpected column count')
-        row = dict(zip(header, values))
+    for number, row in rows:
         if number == 2 and row['date'].startswith('#date') and all(
-            not value or value.startswith('#') for value in values
+            not value or value.startswith('#') for value in row.values()
         ):
             hxl_skipped = True
             continue
@@ -69,11 +65,11 @@ def audit_wfp(path, country, source, as_of, stale_days=60, summary_only=False):
         raise DataError('No WFP observations found')
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp) / 'canonical.csv'
-        with target.open('w', encoding='utf-8', newline='') as handle:
-            writer = csv.DictWriter(handle, fieldnames=REQUIRED)
-            writer.writeheader()
-            writer.writerows(row for _, row in mapped)
-        result = audit(target, as_of, stale_days)
+        _write_canonical_csv(target, mapped, limits)
+        result = audit(target, as_of, stale_days, limits=limits, registry=registry)
+    # Bound the full report construction, including retained source records.
+    _check_entries(len(originals) + len(rejected) + len(result['findings']) +
+                   len(result['normalized']), limits)
     for entry in result['findings'] + result['normalized']:
         entry['source_record'] = mapped[entry['record'] - 2][0]
         if 'related_record' in entry:
@@ -88,7 +84,9 @@ def audit_wfp(path, country, source, as_of, stale_days=60, summary_only=False):
         'ok': not rejected and result['ok'],
         'adapter': 'wfp-country-csv-v1',
         'country': country, 'source': source,
-        'input_sha256': hashlib.sha256(data).hexdigest(),
+        'input_sha256': provenance['sha256'],
+        'input': provenance, 'limits': asdict(limits),
+        'code_validation': result['code_validation'],
         'as_of': as_of.isoformat(), 'stale_days': stale_days,
         'input_records': len(originals), 'mapped_records': len(mapped),
         'rejected_count': len(rejected), 'hxl_metadata_row_skipped': hxl_skipped,
@@ -105,7 +103,7 @@ def audit_wfp(path, country, source, as_of, stale_days=60, summary_only=False):
     }
     if not summary_only:
         report.update(source_records=originals, rejected_records=rejected, audit=result)
-    return report
+    return _checked_report(report, limits)
 
 
 def main(argv=None):
@@ -116,10 +114,13 @@ def main(argv=None):
     parser.add_argument('--as-of', required=True, type=iso_date)
     parser.add_argument('--stale-days', type=int, default=60)
     parser.add_argument('--summary-only', action='store_true')
+    _add_limit_arguments(parser)
+    _add_registry_arguments(parser)
     args = parser.parse_args(argv)
     try:
         report = audit_wfp(args.file, args.country, args.source, args.as_of,
-                           args.stale_days, args.summary_only)
+                           args.stale_days, args.summary_only,
+                           limits=_limits_from_args(args), registry=_registry_from_args(args))
     except (OSError, UnicodeError, ValueError, csv.Error, ArithmeticError) as exc:
         parser.exit(2, f'openharvest-wfp: {exc}\n')
     print(json.dumps(report, ensure_ascii=False, indent=2))

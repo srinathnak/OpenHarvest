@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from openharvest import DataError
+from openharvest import CsvLimits, DataError, LimitError
 from openharvest_hapi import HAPI_FIELDS, audit_hapi
 
 
@@ -19,12 +19,12 @@ class HapiTests(unittest.TestCase):
             '4500.00', '90 KG', 'Wholesale', 'actual', 'synthetic-resource',
         )))
 
-    def report(self, *rows):
+    def report(self, *rows, **kwargs):
         with self.path.open('w', encoding='utf-8', newline='') as handle:
             writer = csv.DictWriter(handle, fieldnames=HAPI_FIELDS)
             writer.writeheader()
             writer.writerows(rows)
-        return audit_hapi(self.path, dt.date(2026, 12, 13))
+        return audit_hapi(self.path, dt.date(2026, 12, 13), **kwargs)
 
     def test_exact_source_and_conversion(self):
         report = self.report(self.base)
@@ -80,3 +80,21 @@ class HapiTests(unittest.TestCase):
         self.assertEqual([f['source_record'] for f in findings], [3, 4])
         self.assertEqual([f['related_source_record'] for f in findings], [4, 3])
         self.assertNotEqual(report['input_sha256'], report['audit']['input']['sha256'])
+
+
+    def test_source_and_outer_report_limits(self):
+        report = self.report(self.base, limits=CsvLimits(max_rows=1))
+        self.assertEqual(report['input']['sha256'], report['input_sha256'])
+        self.assertEqual(report['input']['bytes'], len(self.path.read_bytes()))
+        self.assertEqual(report['limits']['max_rows'], 1)
+        for name, limits in [
+            ('max_bytes', CsvLimits(max_bytes=10)),
+            ('max_rows', CsvLimits(max_rows=1)),
+            ('max_columns', CsvLimits(max_columns=5)),
+            ('max_cell_chars', CsvLimits(max_cell_chars=4)),
+            ('max_report_entries', CsvLimits(max_report_entries=1)),
+            ('max_report_bytes', CsvLimits(max_report_bytes=100)),
+        ]:
+            rows = (self.base, self.base) if name == 'max_rows' else (self.base,)
+            with self.subTest(name=name), self.assertRaisesRegex(LimitError, name):
+                self.report(*rows, limits=limits)

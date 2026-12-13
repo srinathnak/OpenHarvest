@@ -1,13 +1,15 @@
 """Audit a saved HDX HAPI Food Prices CSV without altering the source."""
 import argparse
 import csv
-import hashlib
-import io
 import json
 import tempfile
+from dataclasses import asdict
 from pathlib import Path
 
-from openharvest import DataError, REQUIRED, audit, iso_date
+from openharvest import (DataError, DEFAULT_LIMITS, audit, iso_date,
+                         _read_csv_snapshot, _write_canonical_csv, _check_entries,
+                         _checked_report, _add_limit_arguments, _limits_from_args,
+                         _add_registry_arguments, _registry_from_args)
 
 HAPI_FIELDS = (
     'location_code', 'market_code', 'commodity_code', 'reference_period_start',
@@ -19,22 +21,14 @@ FLAGS = {'actual': 'observed', 'aggregate': 'aggregate',
          'actual,aggregate': 'mixed_actual_aggregate'}
 
 
-def audit_hapi(path, as_of, stale_days=60):
+def audit_hapi(path, as_of, stale_days=60, *, limits=DEFAULT_LIMITS, registry=None):
     """Preserve all source records and distinguish adapter rejections from audit findings."""
-    data = Path(path).read_bytes()
-    digest = hashlib.sha256(data).hexdigest()
-    reader = csv.reader(io.StringIO(data.decode('utf-8-sig'), newline=''), strict=True)
-    header = next(reader, None)
-    if not header or len(set(header)) != len(header) or any(not h.strip() for h in header):
-        raise DataError('CSV requires unique, nonempty column names')
+    header, rows, provenance = _read_csv_snapshot(path, ',', limits)
     missing = set(HAPI_FIELDS) - set(header)
     if missing:
         raise DataError('Missing HAPI fields: ' + ', '.join(sorted(missing)))
     mapped, rejected, originals = [], [], []
-    for number, values in enumerate(reader, 2):
-        if len(values) != len(header):
-            raise DataError(f'CSV record {number}: unexpected number of columns')
-        row = dict(zip(header, values))
+    for number, row in rows:
         original = {'source_record': number, 'original': row}
         originals.append(original)
         reasons = []
@@ -70,19 +64,20 @@ def audit_hapi(path, as_of, stale_days=60):
         raise DataError('Input contains no data records')
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp) / 'canonical.csv'
-        with target.open('w', encoding='utf-8', newline='') as handle:
-            writer = csv.DictWriter(handle, fieldnames=REQUIRED)
-            writer.writeheader()
-            writer.writerows(row for _, row in mapped)
-        result = audit(target, as_of, stale_days)
+        _write_canonical_csv(target, mapped, limits)
+        result = audit(target, as_of, stale_days, limits=limits, registry=registry)
+    # Bound the full report construction, including retained source records.
+    _check_entries(len(originals) + len(rejected) + len(result['findings']) +
+                   len(result['normalized']), limits)
     for entry in result['findings'] + result['normalized']:
         entry['source_record'] = mapped[entry['record'] - 2][0]
         if 'related_record' in entry:
             entry['related_source_record'] = mapped[entry['related_record'] - 2][0]
-    return {
+    report = {
         'ok': not rejected and result['ok'],
         'adapter': 'hdx-hapi-food-prices-v1',
-        'input_sha256': digest,
+        'input_sha256': provenance['sha256'],
+        'input': provenance, 'limits': asdict(limits),
         'input_records': len(originals),
         'mapped_records': len(mapped),
         'rejected_records': rejected,
@@ -91,6 +86,7 @@ def audit_hapi(path, as_of, stale_days=60):
         'date_policy': 'Reference period end, not exact observation date',
         'note': 'Unsupported mappings and audit findings are not evidence of source errors. Nested input fingerprint identifies generated canonical CSV, not the original source.',
     }
+    return _checked_report(report, limits)
 
 
 def main(argv=None):
@@ -98,9 +94,12 @@ def main(argv=None):
     parser.add_argument('file', help='Saved HDX HAPI food prices CSV')
     parser.add_argument('--as-of', required=True, type=iso_date)
     parser.add_argument('--stale-days', type=int, default=60)
+    _add_limit_arguments(parser)
+    _add_registry_arguments(parser)
     args = parser.parse_args(argv)
     try:
-        report = audit_hapi(args.file, args.as_of, args.stale_days)
+        report = audit_hapi(args.file, args.as_of, args.stale_days,
+                            limits=_limits_from_args(args), registry=_registry_from_args(args))
     except (OSError, UnicodeError, ValueError, csv.Error, ArithmeticError) as exc:
         parser.exit(2, f'openharvest-hapi: {exc}\n')
     print(json.dumps(report, indent=2, ensure_ascii=False))

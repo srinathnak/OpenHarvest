@@ -14,7 +14,7 @@ MODULES = {
     "openharvest.py", "openharvest_hapi.py", "openharvest_wfp.py",
     "openharvest_faostat.py", "openharvest_faostat_review.py",
 }
-VERSION = "0.1.0rc3"
+VERSION = "0.1.0rc4"
 NAME = "openharvest-prototype"
 
 
@@ -59,7 +59,7 @@ from openharvest import audit, compare, CsvLimits, LimitError
 from importlib.metadata import version
 import hashlib
 import sys
-assert version("openharvest-prototype") == "0.1.0rc3"
+assert version("openharvest-prototype") == "0.1.0rc4"
 base = Path(sys.argv[1])
 r = audit(base / "prices.csv", date(2026, 12, 13))
 assert r["records"] == 6 and r["counts"] == {"error": 2, "warning": 1}
@@ -67,6 +67,8 @@ assert r["report_schema"] == "openharvest.audit.v2"
 assert r["normalized_count"] == 4 and r["excluded_count"] == 2
 assert r["input"]["sha256"] == hashlib.sha256((base / "prices.csv").read_bytes()).hexdigest()
 assert r["limits"]["max_rows"] == 50000
+assert r["measurement_schema"] == "explicit-mass-v1"
+assert r["code_validation"]["mode"] == "format-only"
 try:
     audit(base / "prices.csv", date(2026, 12, 13), limits=CsvLimits(max_rows=1))
 except LimitError:

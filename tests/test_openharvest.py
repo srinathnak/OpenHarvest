@@ -1,5 +1,6 @@
 import datetime as dt
 import hashlib
+import json
 import subprocess
 import sys
 import tempfile
@@ -225,3 +226,71 @@ class ResourceAndProvenanceTests(unittest.TestCase):
             self.assertEqual(report['changed_cells'][0]['after'], chr(0x4e00) * 500)
             with self.assertRaisesRegex(LimitError, 'max_report_bytes'):
                 compare(a, b, 'id', limits=CsvLimits(max_report_bytes=1400))
+
+
+class RegistryTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = Path(self.tmp.name) / 'registry.json'
+        source = {'url': 'https://example.org/synthetic-codes',
+                  'retrieved_on': '2026-12-13', 'sha256': '0' * 64,
+                  'scope': 'Synthetic test fixture, not official'}
+        self.manifest = {'schema': 'openharvest.code-registry.v1',
+                         'countries': ['IND', 'KEN'], 'currencies': ['INR', 'KES'],
+                         'country_source': source, 'currency_source': dict(source)}
+
+    def load(self):
+        from openharvest import load_code_registry
+        raw = json.dumps(self.manifest).encode('utf-8')
+        self.path.write_bytes(raw)
+        return load_code_registry(self.path, hashlib.sha256(raw).hexdigest())
+
+    def test_membership_is_optional_and_pinned(self):
+        p = Path(self.tmp.name) / 'input.csv'
+        p.write_text('country,market_id,commodity_id,date,currency,price,unit,price_type,price_flag,source\n'
+                     'IND,m1,rice,2026-12-13,INR,100,kg,retail,observed,synthetic\n'
+                     'ZZZ,m2,rice,2026-12-13,ABC,100,kg,retail,observed,synthetic\n', encoding='utf-8')
+        registry = self.load()
+        plain = audit(p, dt.date(2026, 12, 13))
+        self.assertTrue(plain['ok'])
+        self.assertEqual(plain['code_validation']['mode'], 'format-only')
+        report = audit(p, dt.date(2026, 12, 13), registry=registry)
+        self.assertFalse(report['ok'])
+        self.assertEqual(report['normalized_count'], 1)
+        self.assertEqual(report['excluded_count'], 1)
+        self.assertEqual(report['measurement_schema'], 'explicit-mass-v1')
+        self.assertEqual(report['code_validation']['registry']['sha256'],
+                         hashlib.sha256(self.path.read_bytes()).hexdigest())
+        self.assertEqual([f['code'] for f in report['findings']], ['code_not_in_registry'] * 2)
+        self.assertEqual([f['field'] for f in report['findings']], ['country', 'currency'])
+
+    def test_pin_mismatch_and_invalid_manifest(self):
+        from openharvest import load_code_registry
+        self.load()
+        with self.assertRaisesRegex(DataError, 'SHA-256 mismatch'):
+            load_code_registry(self.path, '1' * 64)
+        self.manifest['countries'] = ['IND', 'IND']
+        with self.assertRaisesRegex(DataError, 'unique uppercase'):
+            self.load()
+        self.manifest['countries'] = ['IND']
+        self.manifest['country_source']['url'] = 'https://user:secret@example.org/'
+        with self.assertRaisesRegex(DataError, 'public HTTPS'):
+            self.load()
+
+    def test_duplicate_json_key_rejected(self):
+        from openharvest import load_code_registry
+        raw = b'{"schema":"openharvest.code-registry.v1","schema":"duplicate"}'
+        self.path.write_bytes(raw)
+        with self.assertRaisesRegex(DataError, 'Duplicate JSON key'):
+            load_code_registry(self.path, hashlib.sha256(raw).hexdigest())
+
+    def test_cli_registry_arguments_required_together(self):
+        p = ROOT / 'examples/prices.csv'
+        result = subprocess.run([sys.executable, str(ROOT / 'openharvest.py'), 'audit',
+                                 str(p), '--as-of', '2026-12-13',
+                                 '--code-registry', str(self.path)],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, '')
+        self.assertIn('Supply both', result.stderr)

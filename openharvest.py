@@ -11,6 +11,7 @@ import stat
 from dataclasses import asdict, dataclass
 from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 class DataError(ValueError):
@@ -41,20 +42,26 @@ class CsvLimits:
 DEFAULT_LIMITS = CsvLimits()
 
 
+def _read_bounded_bytes(path, max_bytes):
+    """Read one bounded snapshot of a stable local regular file."""
+    path = Path(path)
+    if not stat.S_ISREG(path.stat().st_mode):
+        raise DataError('Input must be a regular file')
+    with path.open('rb') as handle:
+        # Read at most one byte beyond the limit; do not rely on file-size metadata.
+        if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+            raise DataError('Input must be a regular file')
+        raw = handle.read(max_bytes + 1)
+    if len(raw) > max_bytes:
+        raise LimitError(f'Input exceeds max_bytes ({max_bytes})')
+    return raw
+
+
 def _read_csv_snapshot(path, delimiter, limits):
     """Hash and parse the same bounded byte snapshot, without reopening the input."""
     if delimiter not in (',', ';', '\t'):
         raise DataError('Delimiter must be comma, semicolon or tab')
-    path = Path(path)
-    if not stat.S_ISREG(path.stat().st_mode):
-        raise DataError('CSV input must be a regular file')
-    with path.open('rb') as handle:
-        # Read at most one byte beyond the limit; do not rely on file-size metadata.
-        if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
-            raise DataError('CSV input must be a regular file')
-        raw = handle.read(limits.max_bytes + 1)
-    if len(raw) > limits.max_bytes:
-        raise LimitError(f'Input exceeds max_bytes ({limits.max_bytes})')
+    raw = _read_bounded_bytes(path, limits.max_bytes)
     provenance = {'sha256': hashlib.sha256(raw).hexdigest(),
                   'bytes': len(raw), 'encoding': 'utf-8-sig', 'delimiter': delimiter}
     with io.TextIOWrapper(io.BytesIO(raw), encoding='utf-8-sig', newline='') as handle:
@@ -104,6 +111,53 @@ def _checked_report(report, limits):
     return report
 
 
+def _write_canonical_csv(path, mapped, limits):
+    """Write the generated canonical CSV without exceeding its input budget."""
+    if len(REQUIRED) > limits.max_columns or len(mapped) > limits.max_rows:
+        raise LimitError('Generated canonical CSV exceeds max_columns or max_rows')
+    size = 0
+    with Path(path).open('wb') as handle:
+        buffer = io.StringIO(newline='')
+        writer = csv.writer(buffer)
+        for values in _canonical_values(mapped):
+            if any(len(value) > limits.max_cell_chars for value in values):
+                raise LimitError('Generated canonical CSV exceeds max_cell_chars')
+            buffer.seek(0)
+            buffer.truncate(0)
+            writer.writerow(values)
+            chunk = buffer.getvalue().encode('utf-8')
+            size += len(chunk)
+            if size > limits.max_bytes:
+                raise LimitError('Generated canonical CSV exceeds max_bytes')
+            handle.write(chunk)
+
+
+def _canonical_values(mapped):
+    yield REQUIRED
+    for _, row in mapped:
+        yield [row[field] for field in REQUIRED]
+
+
+def _add_limit_arguments(parser):
+    for field, default in asdict(DEFAULT_LIMITS).items():
+        parser.add_argument('--' + field.replace('_', '-'), type=int, default=default)
+
+
+def _limits_from_args(args):
+    return CsvLimits(**{field: getattr(args, field) for field in asdict(DEFAULT_LIMITS)})
+
+
+def _add_registry_arguments(parser):
+    parser.add_argument('--code-registry', help='Local reviewed code-list manifest (JSON)')
+    parser.add_argument('--registry-sha256', help='Expected SHA-256 of that manifest')
+
+
+def _registry_from_args(args):
+    if bool(args.code_registry) != bool(args.registry_sha256):
+        raise DataError('Supply both --code-registry and --registry-sha256')
+    return load_code_registry(args.code_registry, args.registry_sha256) if args.code_registry else None
+
+
 def compare(before, after, key, delimiter=',', *, limits=DEFAULT_LIMITS):
     """Compare exact strings, ignoring row and column order. Never guess a changed key."""
     def index(path):
@@ -142,6 +196,7 @@ def compare(before, after, key, delimiter=',', *, limits=DEFAULT_LIMITS):
 
 REQUIRED = ('country', 'market_id', 'commodity_id', 'date', 'currency', 'price', 'unit', 'price_type', 'price_flag', 'source')
 AUDIT_SCHEMA = 'openharvest.audit.v2'
+MASS_UNIT_SCHEMA = 'explicit-mass-v1'
 IDENTITY_SCHEMA = 'canonical-observation-v1'
 IDENTITY_FIELDS = tuple(field for field in REQUIRED if field != 'price')
 WEIGHTS = {'g': Decimal('0.001'), 'kg': Decimal('1'), 't': Decimal('1000'), 'lb': Decimal('0.45359237')}
@@ -186,10 +241,82 @@ def iso_date(value):
     return dt.date.fromisoformat(value)
 
 
-def audit(path, as_of, stale_days=30, delimiter=',', *, limits=DEFAULT_LIMITS):
+@dataclass(frozen=True)
+class CodeRegistry:
+    """A caller-reviewed snapshot, not a built-in authoritative registry."""
+
+    countries: frozenset
+    currencies: frozenset
+    sha256: str
+    country_source: tuple
+    currency_source: tuple
+
+    def descriptor(self):
+        names = ('url', 'retrieved_on', 'sha256', 'scope')
+        return {'schema': 'openharvest.code-registry.v1', 'sha256': self.sha256,
+                'countries': len(self.countries), 'currencies': len(self.currencies),
+                'country_source': dict(zip(names, self.country_source)),
+                'currency_source': dict(zip(names, self.currency_source)),
+                'note': 'Membership only; source metadata is caller-supplied and not authenticated.'}
+
+
+def _unique_json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise DataError('Duplicate JSON key in registry manifest')
+        result[key] = value
+    return result
+
+
+def load_code_registry(path, expected_sha256):
+    """Load a small local, explicitly pinned code-list manifest without network access."""
+    if not isinstance(expected_sha256, str) or not re.fullmatch(r'[a-f0-9]{64}', expected_sha256):
+        raise DataError('Expected lowercase 64-character registry SHA-256')
+    raw = _read_bounded_bytes(path, 1024 * 1024)
+    if hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise DataError('Registry SHA-256 mismatch')
+    manifest = json.loads(raw.decode('utf-8-sig'), object_pairs_hook=_unique_json_object)
+    if not isinstance(manifest, dict) or set(manifest) != {
+        'schema', 'countries', 'currencies', 'country_source', 'currency_source'
+    } or manifest['schema'] != 'openharvest.code-registry.v1':
+        raise DataError('Unsupported registry manifest schema')
+
+    def codes(field):
+        values = manifest[field]
+        if not isinstance(values, list) or not values or any(
+            not isinstance(value, str) or not re.fullmatch(r'[A-Z]{3}', value)
+            for value in values
+        ) or len(set(values)) != len(values):
+            raise DataError(f'{field} requires unique uppercase three-letter codes')
+        return frozenset(values)
+
+    def source(field):
+        value = manifest[field]
+        names = ('url', 'retrieved_on', 'sha256', 'scope')
+        if not isinstance(value, dict) or set(value) != set(names) or any(
+            not isinstance(value[k], str) or not value[k].strip() or len(value[k]) > 2048
+            for k in names
+        ):
+            raise DataError(f'Invalid {field} metadata')
+        url = urlsplit(value['url'])
+        if url.scheme != 'https' or not url.hostname or url.username or url.password or url.query or url.fragment:
+            raise DataError('Registry source must be a public HTTPS URL without credentials, query or fragment')
+        iso_date(value['retrieved_on'])
+        if not re.fullmatch(r'[a-f0-9]{64}', value['sha256']):
+            raise DataError(f'Invalid {field} source SHA-256')
+        return tuple(value[k] for k in names)
+
+    return CodeRegistry(codes('countries'), codes('currencies'), expected_sha256,
+                        source('country_source'), source('currency_source'))
+
+
+def audit(path, as_of, stale_days=30, delimiter=',', *, limits=DEFAULT_LIMITS, registry=None):
     """Audit canonical market observations; warnings never imply that a price is false."""
     if stale_days < 0:
         raise DataError('stale-days must be nonnegative')
+    if registry is not None and not isinstance(registry, CodeRegistry):
+        raise DataError('Use load_code_registry to provide a reviewed registry')
     columns, rows, provenance = _read_csv_snapshot(path, delimiter, limits)
     missing = set(REQUIRED) - set(columns)
     if missing:
@@ -207,6 +334,10 @@ def audit(path, as_of, stale_days=30, delimiter=',', *, limits=DEFAULT_LIMITS):
         for field in ('country', 'currency'):
             if not re.fullmatch(r'[A-Z]{3}', row[field]):
                 add('invalid_code_format', 'error', field)
+            elif registry is not None:
+                allowed = registry.countries if field == 'country' else registry.currencies
+                if row[field] not in allowed:
+                    add('code_not_in_registry', 'error', field, value=row[field])
         if row['price_type'] not in PRICE_TYPES:
             add('unknown_price_type', 'error', 'price_type')
         if row['price_flag'] not in FLAGS:
@@ -255,7 +386,10 @@ def audit(path, as_of, stale_days=30, delimiter=',', *, limits=DEFAULT_LIMITS):
             'records': len(rows), 'normalized_count': len(normalized),
             'excluded_count': len(rows) - len(normalized), 'normalization_complete': complete,
             'counts': counts, 'findings': findings, 'normalized': normalized,
-            'input': provenance, 'limits': asdict(limits)}, limits)
+            'input': provenance, 'limits': asdict(limits),
+            'measurement_schema': MASS_UNIT_SCHEMA,
+            'code_validation': {'mode': 'format-only'} if registry is None else
+                {'mode': 'pinned-membership', 'registry': registry.descriptor()}}, limits)
 
 
 def main(argv=None):
@@ -271,14 +405,15 @@ def main(argv=None):
     check.add_argument('--stale-days', type=int, default=30)
     for sub in (diff, check):
         sub.add_argument('--delimiter', choices=[',', ';', '\t'], default=',')
-        for field, default in asdict(DEFAULT_LIMITS).items():
-            sub.add_argument('--' + field.replace('_', '-'), type=int, default=default)
+        _add_limit_arguments(sub)
+    _add_registry_arguments(check)
     args = parser.parse_args(argv)
     try:
-        limits = CsvLimits(**{field: getattr(args, field) for field in asdict(DEFAULT_LIMITS)})
+        limits = _limits_from_args(args)
         report = (compare(args.before, args.after, args.key, args.delimiter, limits=limits)
                   if args.command == 'compare'
-                  else audit(args.file, args.as_of, args.stale_days, args.delimiter, limits=limits))
+                  else audit(args.file, args.as_of, args.stale_days, args.delimiter,
+                             limits=limits, registry=_registry_from_args(args)))
     except (OSError, UnicodeError, ValueError, csv.Error, ArithmeticError) as exc:
         parser.exit(2, f'openharvest: {exc}\n')
     print(json.dumps(report, ensure_ascii=False, indent=2))

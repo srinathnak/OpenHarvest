@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from openharvest import DataError
+from openharvest import CsvLimits, DataError, LimitError
 from openharvest_wfp import audit_wfp
 
 HEADER = ['date','market_id','commodity_id','unit','priceflag','pricetype','currency','price','countryiso3']
@@ -12,7 +12,7 @@ BASE = ['2026-10-15','001','002','90 KG','actual','Wholesale','KES','4500','KEN'
 
 
 class WfpTests(unittest.TestCase):
-    def report(self, rows, summary_only=False):
+    def report(self, rows, summary_only=False, **kwargs):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d)/'sample.csv'
             with path.open('w', encoding='utf-8', newline='') as f:
@@ -20,7 +20,7 @@ class WfpTests(unittest.TestCase):
                 writer.writerow(HEADER)
                 writer.writerows(rows)
             return audit_wfp(path, 'KEN', 'synthetic-test', dt.date(2026,12,13),
-                             60, summary_only)
+                             60, summary_only, **kwargs)
 
     def test_hxl_and_weight(self):
         row = ['#date','#market+code','#item+code','#item+unit','#item+price+flag',
@@ -83,3 +83,22 @@ class WfpTests(unittest.TestCase):
         self.assertEqual([f['source_record'] for f in findings], [3, 4])
         self.assertEqual([f['related_source_record'] for f in findings], [4, 3])
         self.assertNotEqual(report['input_sha256'], report['audit']['input']['sha256'])
+
+
+    def test_source_and_outer_report_limits(self):
+        report = self.report([BASE], limits=CsvLimits(max_rows=1))
+        self.assertEqual(report['input']['sha256'], report['input_sha256'])
+        self.assertEqual(report['limits']['max_rows'], 1)
+        for name, limits in [
+            ('max_bytes', CsvLimits(max_bytes=10)),
+            ('max_rows', CsvLimits(max_rows=1)),
+            ('max_columns', CsvLimits(max_columns=5)),
+            ('max_cell_chars', CsvLimits(max_cell_chars=4)),
+            ('max_report_entries', CsvLimits(max_report_entries=1)),
+            ('max_report_bytes', CsvLimits(max_report_bytes=100)),
+        ]:
+            rows = [BASE, BASE] if name == 'max_rows' else [BASE]
+            with self.subTest(name=name), self.assertRaisesRegex(LimitError, name):
+                self.report(rows, limits=limits)
+        with self.assertRaisesRegex(LimitError, 'max_report_entries'):
+            self.report([BASE], True, limits=CsvLimits(max_report_entries=1))
