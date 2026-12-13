@@ -1,4 +1,5 @@
 """Check package artifacts and exercise installed CLI/API from outside the checkout."""
+import argparse
 import email
 import subprocess
 import sys
@@ -13,7 +14,7 @@ MODULES = {
     "openharvest.py", "openharvest_hapi.py", "openharvest_wfp.py",
     "openharvest_faostat.py", "openharvest_faostat_review.py",
 }
-VERSION = "0.1.0rc1"
+VERSION = "0.1.0rc2"
 NAME = "openharvest-prototype"
 
 
@@ -22,8 +23,12 @@ def run(*args, cwd=None):
 
 
 def main():
-    wheels = list((ROOT / "dist").glob("*.whl"))
-    archives = list((ROOT / "dist").glob("*.tar.gz"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--artifact-dir", type=Path, default=ROOT / "dist")
+    args = parser.parse_args()
+    artifact_dir = args.artifact_dir.resolve()
+    wheels = list(artifact_dir.glob("*.whl"))
+    archives = list(artifact_dir.glob("*.tar.gz"))
     assert len(wheels) == len(archives) == 1, "Expected one wheel and one sdist"
     with zipfile.ZipFile(wheels[0]) as z:
         names = z.namelist()
@@ -53,10 +58,13 @@ from pathlib import Path
 from openharvest import audit, compare
 from importlib.metadata import version
 import sys
-assert version("openharvest-prototype") == "0.1.0rc1"
+assert version("openharvest-prototype") == "0.1.0rc2"
 base = Path(sys.argv[1])
 r = audit(base / "prices.csv", date(2026, 12, 13))
-assert r["records"] == 6 and r["counts"]["error"] >= 1
+assert r["records"] == 6 and r["counts"] == {"error": 2, "warning": 1}
+assert r["report_schema"] == "openharvest.audit.v2"
+assert r["normalized_count"] == 4 and r["excluded_count"] == 2
+assert not r["ok"] and not r["normalization_complete"]
 d = compare(base / "before.csv", base / "after.csv", "row_id")
 assert d["changed_cells"] and not d["ok"]
 """, ROOT / "examples", cwd=target)

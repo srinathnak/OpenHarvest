@@ -4,7 +4,7 @@
 
 ## 1. Check a dataset
 
-Open [Data Lab](https://srinathnak.github.io/OpenHarvest/data-lab.html#workspace). Select Agricultural price audit and click **Try sample data**. The invented example has six records, one error and two warnings. Filter to Errors to inspect the invalid positive-decimal price finding. These are rule findings, not confirmed defects in a real dataset.
+Open [Data Lab](https://srinathnak.github.io/OpenHarvest/data-lab.html#workspace). Select Agricultural price audit and click **Try sample data**. The invented example has six records, two errors and one warning. Filter to Errors to inspect the invalid positive-decimal price and unsupported mass-unit findings. These are rule findings, not confirmed defects in a real dataset.
 
 Download the JSON report. Switch to Compare CSV files and click **Try sample data** again. Six exact changed cells should appear. Inspect the original identifier `001234` to see why preserving text matters.
 

@@ -62,15 +62,26 @@ function auditCsv(table, asOf, staleDays) {
   const missing=REQUIRED.filter(f=>!table.header.includes(f));
   if(missing.length)throw Error("Missing required columns: "+missing.join(", ")+". Use the sample template.");
   const ix=Object.fromEntries(REQUIRED.map(f=>[f,table.header.indexOf(f)]));
-  const seen=new Set(), findings=[], counts={error:0,warning:0};
+  const findings=[], counts={error:0,warning:0};
+  // All members of repeated canonical keys fail, even if their prices match.
+  const identityFields=REQUIRED.filter(f=>f!=="price");
+  const first=new Map(), duplicates=new Map();
+  table.rows.forEach((row,i)=>{
+    const record=i+2, key=JSON.stringify(identityFields.map(f=>row[ix[f]])), price=row[ix.price];
+    if(first.has(key)){
+      const related=first.get(key);
+      duplicates.set(record,related);
+      if(!duplicates.has(related.record))duplicates.set(related.record,{record,price});
+    }else first.set(key,{record,price});
+  });
   let affected=0;
   const flags=new Set(["observed","imputed","forecast","aggregate","mixed_actual_aggregate","estimated"]);
   const stages=new Set(["retail","wholesale","farmgate"]);
   table.rows.forEach((row,i)=>{
     const record=i+2, get=f=>row[ix[f]], before=findings.length;
-    function add(code,severity,field,message) {
+    function add(code,severity,field,message,context={}) {
       if(findings.length>=LIMITS.findings)throw Error("Too many findings for this browser pilot; split the dataset.");
-      findings.push({record,code,severity,field,message});counts[severity]++;
+      findings.push({record,code,severity,field,message,...context});counts[severity]++;
     }
     for(const f of REQUIRED)if(!get(f).trim())add("missing_value","error",f,"Required value is blank.");
     for(const f of ["country","currency"])if(!/^[A-Z]{3}$/.test(get(f)))add("invalid_code_format","error",f,"Expected three uppercase letters; registry membership is not checked.");
@@ -83,13 +94,18 @@ function auditCsv(table, asOf, staleDays) {
       else if(as-d>staleDays)add("older_than_threshold","warning","date","Observation is older than the chosen threshold; historical records may be expected.");
     }
     if(!positiveDecimal(get("price")))add("invalid_positive_decimal","error","price","Expected a positive decimal with a dot and no grouping separators.");
-    if(!explicitWeight(get("unit")))add("unconvertible_unit","warning","unit","Not an explicit supported mass unit; no conversion is guessed.");
-    const identity=JSON.stringify(REQUIRED.filter(f=>f!=="price").map(get));
-    if(seen.has(identity))add("duplicate_observation_key","warning","market_id","Repeated observation key; review before removing records.");
-    seen.add(identity);
+    if(!explicitWeight(get("unit"))){
+      const m=/^([+-]?[0-9]+(?:\.[0-9]+)?) (g|kg|t|lb)$/.exec(get("unit").trim());
+      const invalid=m&&(m[1].startsWith("-")||!/[1-9]/.test(m[1]));
+      add(invalid?"invalid_unit_quantity":"unconvertible_unit","error","unit",invalid?"Explicit mass quantity must be positive.":"Unsupported mass unit for this audit; no conversion is guessed.");
+    }
+    if(duplicates.has(record)){
+      const related=duplicates.get(record);
+      add("duplicate_observation_key","error","market_id","Repeated canonical observation key; resolve all matching records before using the dataset.",{related_record:related.record,price:get("price"),related_price:related.price});
+    }
     if(findings.length>before)affected++;
   });
-  return {tool:"openharvest-data-lab-v1",mode:"audit",ok:counts.error===0,records:table.rows.length,affected_records:affected,as_of:asOf,stale_days:staleDays,counts,findings,note:"Rule findings, not verified data defects. No currency conversion, unit conversion, automatic repair or price-accuracy guarantee."};
+  return {tool:"openharvest-data-lab-v2",report_schema:"openharvest.browser-audit.v2",identity_schema:"canonical-observation-v1",mode:"audit",ok:counts.error===0,records:table.rows.length,affected_records:affected,as_of:asOf,stale_days:staleDays,counts,findings,note:"Rule findings, not verified data defects. No currency conversion, unit conversion, automatic repair or price-accuracy guarantee."};
 }
 
 function compareCsv(before, after, key) {

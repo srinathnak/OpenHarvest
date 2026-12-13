@@ -60,7 +60,7 @@ class AgricultureTests(unittest.TestCase):
 
     def test_audit_demo(self):
         report = audit(ROOT/'examples/prices.csv', dt.date(2026,12,13))
-        self.assertEqual(report['counts'], {'error': 1, 'warning': 2})
+        self.assertEqual(report['counts'], {'error': 2, 'warning': 1})
         self.assertEqual(len(report['normalized']), 4)
         self.assertEqual(report['normalized'][0]['price_per_kg'], '24')
         self.assertEqual(report['normalized'][0]['currency'], 'INR')
@@ -78,3 +78,58 @@ class AgricultureTests(unittest.TestCase):
             self.assertTrue(audit(p, dt.date(2026,12,13))['ok'])
             p.write_text(p.read_text().replace('forecast','observed'))
             self.assertFalse(audit(p, dt.date(2026,12,13))['ok'])
+
+
+    def test_duplicate_group_excludes_first_and_later_rows(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'prices.csv'
+            header = 'country,market_id,commodity_id,date,currency,price,unit,price_type,price_flag,source\n'
+            rows = ['KEN,k1,maize,2026-12-12,KES,2400,100 kg,wholesale,observed,demo\n',
+                    'KEN,k2,maize,2026-12-12,KES,1800,100 kg,wholesale,observed,demo\n',
+                    'KEN,k1,maize,2026-12-12,KES,2500,100 kg,wholesale,observed,demo\n',
+                    'KEN,k1,maize,2026-12-12,KES,2400,100 kg,wholesale,observed,demo\n']
+            text = header + ''.join(rows)
+            p.write_text(text, encoding='utf-8')
+            report = audit(p, dt.date(2026, 12, 13))
+            self.assertFalse(report['ok'])
+            self.assertFalse(report['normalization_complete'])
+            self.assertEqual(report['report_schema'], 'openharvest.audit.v2')
+            self.assertEqual(report['identity_schema'], 'canonical-observation-v1')
+            self.assertEqual(report['normalized_count'], 1)
+            self.assertEqual(report['excluded_count'], 3)
+            self.assertEqual(report['normalized'][0]['record'], 3)
+            self.assertEqual(report['counts'], {'error': 3, 'warning': 0})
+            self.assertEqual([x['record'] for x in report['findings']], [2, 4, 5])
+            self.assertEqual(report['findings'][0]['related_record'], 4)
+            self.assertEqual(report['findings'][0]['related_price'], '2500')
+            self.assertEqual(report['findings'][1]['related_record'], 2)
+            self.assertEqual(p.read_text(encoding='utf-8'), text)
+
+    def test_units_cannot_silently_reduce_normalized_output(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'prices.csv'
+            header = 'country,market_id,commodity_id,date,currency,price,unit,price_type,price_flag,source\n'
+            rows = [f'KEN,k{i},maize,2026-12-12,KES,100,{unit},wholesale,observed,demo\n'
+                    for i, unit in enumerate(('50 kg', 'bushel', '0 kg', '-2 kg'))]
+            p.write_text(header + ''.join(rows), encoding='utf-8')
+            report = audit(p, dt.date(2026, 12, 13))
+            self.assertFalse(report['ok'])
+            self.assertFalse(report['normalization_complete'])
+            self.assertEqual(report['normalized_count'], 1)
+            self.assertEqual(report['excluded_count'], 3)
+            self.assertEqual(report['normalized'][0]['price_per_kg'], '2')
+            self.assertEqual([x['code'] for x in report['findings']],
+                             ['unconvertible_unit', 'invalid_unit_quantity', 'invalid_unit_quantity'])
+            self.assertTrue(all(x['severity'] == 'error' for x in report['findings']))
+
+    def test_complete_normalization_can_have_freshness_warning(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'prices.csv'
+            p.write_text('country,market_id,commodity_id,date,currency,price,unit,price_type,price_flag,source\n'
+                         'KEN,k1,maize,2026-01-01,KES,100,50 kg,wholesale,observed,demo\n')
+            report = audit(p, dt.date(2026, 12, 13))
+            self.assertTrue(report['ok'])
+            self.assertTrue(report['normalization_complete'])
+            self.assertEqual(report['counts'], {'error': 0, 'warning': 1})
+            self.assertEqual(report['normalized_count'], 1)
+            self.assertEqual(report['excluded_count'], 0)

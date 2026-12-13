@@ -56,6 +56,9 @@ def compare(before, after, key, delimiter=','):
 
 
 REQUIRED = ('country', 'market_id', 'commodity_id', 'date', 'currency', 'price', 'unit', 'price_type', 'price_flag', 'source')
+AUDIT_SCHEMA = 'openharvest.audit.v2'
+IDENTITY_SCHEMA = 'canonical-observation-v1'
+IDENTITY_FIELDS = tuple(field for field in REQUIRED if field != 'price')
 WEIGHTS = {'g': Decimal('0.001'), 'kg': Decimal('1'), 't': Decimal('1000'), 'lb': Decimal('0.45359237')}
 PRICE_TYPES = {'retail', 'wholesale', 'farmgate'}
 FLAGS = {'observed', 'imputed', 'forecast', 'aggregate', 'mixed_actual_aggregate', 'estimated'}
@@ -68,6 +71,28 @@ def kilograms(unit):
         return None
     quantity = Decimal(match[1] or '1')
     return quantity * WEIGHTS[match[2]] if quantity > 0 else None
+
+
+def unit_error(unit):
+    """Distinguish an invalid explicit mass quantity from unsupported conversion."""
+    match = re.fullmatch(r'([+-]?[0-9]+(?:\.[0-9]+)?) (g|kg|t|lb)', unit.strip())
+    if match and Decimal(match[1]) <= 0:
+        return 'invalid_unit_quantity'
+    return 'unconvertible_unit'
+
+
+def duplicate_observations(rows):
+    """Link every repeated key member to another member; never choose a winner."""
+    first, related = {}, {}
+    for number, row in rows:
+        identity = tuple(row[field] for field in IDENTITY_FIELDS)
+        if identity in first:
+            first_number, first_price = first[identity]
+            related[number] = (first_number, first_price)
+            related.setdefault(first_number, (number, row['price']))
+        else:
+            first[identity] = (number, row['price'])
+    return related
 
 
 def iso_date(value):
@@ -85,11 +110,11 @@ def audit(path, as_of, stale_days=30, delimiter=','):
     if missing:
         raise DataError('Missing required columns: ' + ', '.join(sorted(missing)))
     findings, normalized = [], []
-    seen = set()
+    duplicates = duplicate_observations(rows)
     for number, row in rows:
         start = len(findings)
-        def add(code, severity, field):
-            findings.append({'record': number, 'code': code, 'severity': severity, 'field': field})
+        def add(code, severity, field, **context):
+            findings.append({'record': number, 'code': code, 'severity': severity, 'field': field, **context})
         for field in REQUIRED:
             if not row[field].strip():
                 add('missing_value', 'error', field)
@@ -122,11 +147,12 @@ def audit(path, as_of, stale_days=30, delimiter=','):
             add('invalid_positive_decimal', 'error', 'price')
         weight = kilograms(row['unit'])
         if weight is None:
-            add('unconvertible_unit', 'warning', 'unit')
-        identity = tuple(row[f] for f in ('country', 'market_id', 'commodity_id', 'date', 'currency', 'unit', 'price_type', 'price_flag', 'source'))
-        if identity in seen:
-            add('duplicate_observation_key', 'warning', 'market_id')
-        seen.add(identity)
+            add(unit_error(row['unit']), 'error', 'unit')
+        if number in duplicates:
+            related_record, related_price = duplicates[number]
+            add('duplicate_observation_key', 'error', 'market_id',
+                related_record=related_record, price=row['price'],
+                related_price=related_price)
         row_errors = any(f['severity'] == 'error' for f in findings[start:])
         if price is not None and weight is not None and not row_errors:
             with localcontext() as ctx:
@@ -136,8 +162,12 @@ def audit(path, as_of, stale_days=30, delimiter=','):
                                'currency': row['currency'], 'price_type': row['price_type'],
                                'price_flag': row['price_flag']})
     counts = {severity: sum(f['severity'] == severity for f in findings) for severity in ('error', 'warning')}
-    return {'ok': counts['error'] == 0, 'as_of': as_of.isoformat(), 'stale_days': stale_days,
-            'records': len(rows), 'counts': counts, 'findings': findings, 'normalized': normalized}
+    complete = len(normalized) == len(rows)
+    return {'report_schema': AUDIT_SCHEMA, 'identity_schema': IDENTITY_SCHEMA,
+            'ok': counts['error'] == 0 and complete, 'as_of': as_of.isoformat(), 'stale_days': stale_days,
+            'records': len(rows), 'normalized_count': len(normalized),
+            'excluded_count': len(rows) - len(normalized), 'normalization_complete': complete,
+            'counts': counts, 'findings': findings, 'normalized': normalized}
 
 
 def main(argv=None):

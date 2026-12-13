@@ -74,7 +74,8 @@ def main():
                 expect(page.locator('#result-metrics')).to_contain_text('6')
                 expect(page.locator('#result-body tr')).to_have_count(3)
                 page.locator('#finding-filter').select_option('error')
-                expect(page.locator('#result-body tr')).to_have_count(1)
+                expect(page.locator('#result-body tr')).to_have_count(2)
+                expect(page.locator('#result-body')).to_contain_text('Unsupported mass unit')
                 expect(page.locator('#result-body')).to_contain_text('positive decimal')
                 with page.expect_download() as download_info:
                     page.locator('#download').click()
@@ -237,7 +238,14 @@ def main():
                     expect(page.locator('html')).to_have_attribute('lang', locale)
                     assert 'langrev=20261213-2' in page.url
                     expect(page.locator('.language-options a[aria-current="page"]')).to_have_attribute('lang', locale)
-                    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), 'Language navigation overflow'
+                    page.evaluate('document.fonts.ready')
+                    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), (
+                        f'Language navigation overflow: {name} {locale}: ' +
+                        str(page.evaluate("""() => [...document.querySelectorAll('body *')]
+                          .filter(e => e.getBoundingClientRect().right > innerWidth + 1 &&
+                            !e.closest('.scroll'))
+                          .slice(0, 12).map(e => [e.tagName, e.id, String(e.className), e.getBoundingClientRect().right])""")))
+
                     assert not errors, errors
                 page.close()
             browser.close()
