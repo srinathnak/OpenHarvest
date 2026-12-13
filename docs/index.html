@@ -8,6 +8,7 @@
 <title>OpenHarvest — Global agricultural data observatory</title>
 <link rel="icon" href="assets/harvest-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="data-lab.css">
 <script defer src="dashboard-data.js"></script>
 <script defer src="dashboard.js"></script>
 </head>
@@ -16,7 +17,7 @@
 <div class="utility"><div class="shell utility-inner"><span>Independent open-source agricultural research</span><span class="utility-snapshot">Historical data · 13 December 2026</span></div></div>
 <header class="shell top">
 <a class="brand" href="./" aria-label="OpenHarvest home"><img src="assets/harvest-mark.svg" width="48" height="48" alt=""><span class="wordmark">OpenHarvest<small>AGRICULTURAL DATA OBSERVATORY</small></span></a>
-<nav aria-label="Main navigation"><a href="#coverage">Data coverage</a><a href="#findings">Market research</a><a href="#sources">Data sources</a><a href="#method">Methodology</a><a class="nav-github" href="https://github.com/srinathnak/OpenHarvest">GitHub <span aria-hidden="true">↗</span></a></nav>
+<nav aria-label="Main navigation"><a href="#coverage">Data coverage</a><a href="#findings">Market research</a><a href="data-lab.html" class="lab-active">Data Lab</a><a href="#sources">Data sources</a><a href="#method">Methodology</a><a class="nav-github" href="https://github.com/srinathnak/OpenHarvest">GitHub <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main id="main">
 <section class="hero shell" aria-labelledby="hero-title">
@@ -40,6 +41,7 @@
 <p class="coverage-foot">Area and item codes are source identifiers, not verified counts of unique countries or crop species. Historical observations, not live market quotations.</p>
 </div></section>
 <div class="shell editorial">
+<section class="home-lab" aria-labelledby="home-lab-title"><div><p class="eyebrow">NEW / OPENHARVEST DATA LAB</p><h2 id="home-lab-title">Bring your own agricultural data.</h2><p>Audit price records or compare CSV files. Your data stays in your browser.</p></div><a class="button" href="data-lab.html">Open Data Lab ↗</a></section>
 <section id="findings" class="section" aria-labelledby="findings-heading">
 <div class="section-heading"><div><p class="eyebrow"><span class="kicker-line"></span> FIELD NOTE 01 · PRODUCER PRICES</p><h2 id="findings-heading">When a zero price needs a closer look.</h2></div><a class="text-link" href="https://github.com/srinathnak/OpenHarvest/blob/main/reports/faostat-counterparts-2026-12-13.md">Full investigation <span aria-hidden="true">↗</span></a></div>
 <div class="research-intro"><div><p class="lead">The price a farmer receives matters. A zero recorded in one currency series can be misleading if the corresponding prices in other series are positive.</p><p id="finding-text" aria-live="polite"></p></div><aside class="research-note"><p class="eyebrow">INTERPRETATION</p><strong>Review candidates, not confirmed errors.</strong><p>Our findings are a starting point for agricultural economists and data maintainers. They do not establish source defects or current market prices.</p></aside></div>

@@ -10,6 +10,10 @@ The FAOSTAT pilot processed 1,319,583 actual producer-price and related observat
 
 Explore our historical findings on the [public OpenHarvest observatory](https://srinathnak.github.io/OpenHarvest/) ([website source](docs/index.html)) and [local preview / GitHub Pages setup instructions](docs/dashboard.md). The latest [matched currency-series investigation](reports/faostat-counterparts-2026-12-13.md) reproduced the pinned snapshot and found positive LCU and USD counterparts for all 56 SLC zero-price keys. All 56 tests passed in that pilot. This is an automated research result, not a proven conversion defect; independent expert review remains outstanding.
 
+## Data Lab
+
+[Open Data Lab](https://srinathnak.github.io/OpenHarvest/data-lab.html) for private browser-based agricultural CSV audits and exact before/after comparisons. No upload service or account required. The browser pilot supports the canonical CSV schema and bounded files; see [Data Lab documentation](docs/data-lab.md) for privacy, checks and limitations. New pages follow the [approved website design system](docs/design-system.md).
+
 ## Why
 
 Existing systems already collect and analyze agricultural prices. This project focuses on preserving original values, identifying data-quality problems, and explicitly distinguishing units, currencies, market stages and observation flags. It is not a live price service, an official data standard, or a recommendation engine.

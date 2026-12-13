@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14213d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="Check agricultural price CSVs and detect changes between spreadsheets locally with OpenHarvest Data Lab.">
+<title>Data Lab | OpenHarvest</title>
+<link rel="icon" href="assets/harvest-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="data-lab.css">
+<script defer src="data-lab-core.js"></script><script defer src="data-lab-samples.js"></script><script defer src="data-lab.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to Data Lab</a>
+<div class="utility"><div class="shell utility-inner"><span>Independent open-source agricultural research</span><span>Local file processing · No server uploads</span></div></div>
+<header class="shell top"><a class="brand" href="./" aria-label="OpenHarvest home"><img src="assets/harvest-mark.svg" width="48" height="48" alt=""><span class="wordmark">OpenHarvest<small>AGRICULTURAL DATA OBSERVATORY</small></span></a><nav aria-label="Main navigation"><a href="./">Home</a><a href="./#findings">Market research</a><a href="data-lab.html" aria-current="page" class="lab-active">Data Lab</a><a href="./#method">Methodology</a><a class="nav-github" href="https://github.com/srinathnak/OpenHarvest">GitHub ↗</a></nav></header>
+<main id="main">
+<section class="shell lab-hero"><div><p class="eyebrow">OPENHARVEST / FIELD TO DATA</p><h1>Good harvests.<br><em>Better data.</em></h1><p>Check agricultural price records before analysis, or compare two CSV files to uncover silent spreadsheet changes. Your files stay in your browser.</p><a class="button lab-primary" href="#workspace">Open Data Lab ↓</a></div><div class="lab-hero-art"><img src="assets/fieldscape.svg" alt="Illustrated fields at sunrise" width="800" height="560"></div></section>
+<div class="shell lab-workspace" id="workspace">
+<div class="lab-heading"><div><p class="eyebrow">01 / CHOOSE A TOOL</p><h2>Data Lab</h2></div><p class="muted">Free · No account · CSV only</p></div>
+<noscript><p class="callout">JavaScript is required for local file processing. Use the <a href="https://github.com/srinathnak/OpenHarvest">Python CLI</a> instead.</p></noscript>
+<fieldset class="lab-modes"><legend class="sr-only">Choose analysis mode</legend><label class="mode-card"><input type="radio" name="mode" value="audit" checked><span><strong>Agricultural price audit</strong><small>Check dates, units, price fields and duplicate observations.</small></span></label><label class="mode-card"><input type="radio" name="mode" value="compare"><span><strong>Compare CSV files</strong><small>Detect exact value changes, missing records and altered identifiers.</small></span></label></fieldset>
+<div class="lab-grid">
+<section class="panel lab-input" aria-labelledby="input-title"><h3 id="input-title">Select your dataset</h3>
+<p class="muted">UTF-8 CSV · Up to 5 MiB per file and 25,000 records · First row must contain headers.</p>
+<form id="lab-form">
+<div class="lab-fields">
+<label for="delimiter">Field separator<select id="delimiter"><option value=",">Comma (,)</option><option value=";">Semicolon (;)</option><option value="tab">Tab</option></select></label>
+</div>
+<div id="audit-fields">
+<label for="audit-file" class="file-box" id="audit-drop"><strong>Choose or drop a price CSV</strong><span>Use the OpenHarvest agricultural schema.</span><input id="audit-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values,text/plain"></label>
+<div class="lab-fields two"><label for="as-of">Reference date (UTC)<input id="as-of" type="date" required></label><label for="stale-days">Review age (days)<input id="stale-days" type="number" min="0" max="3650000" step="1" value="30" required></label></div>
+<p class="muted">Older observations are warnings, not errors. Use a large threshold for historical datasets.</p>
+</div>
+<div id="compare-fields" hidden>
+<label class="file-box" for="before-file" id="before-drop"><strong>Original CSV</strong><input id="before-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values,text/plain"></label>
+<label class="file-box" for="after-file" id="after-drop"><strong>Edited CSV</strong><input id="after-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values,text/plain"></label>
+<div class="lab-fields"><label for="key">Stable unique key column<input id="key" type="text" value="row_id" autocomplete="off" maxlength="256" disabled></label></div><p class="muted">Keys are exact strings. Changed keys are shown as removed and added; no matching is guessed.</p>
+</div>
+<div class="lab-actions"><button type="submit" class="button lab-primary" id="run">Analyze dataset</button><button type="button" class="button lab-secondary" id="sample">Try sample data</button><button type="button" class="lab-link" id="reset">Clear</button></div>
+<p id="lab-status" class="lab-status" role="status" aria-live="polite"></p><p id="lab-error" class="lab-error" role="alert" hidden></p>
+</form>
+</section>
+<aside class="panel lab-aside"><p class="eyebrow">YOUR DATA, YOUR DEVICE</p><h3>Private by design</h3><p>Files are read locally. No upload endpoint, account, analytics or storage of your records. The page blocks network connections from its scripts.</p><hr><h3>Start with a template</h3><p class="muted">Sample files contain invented prices and intentionally introduced changes.</p><button type="button" class="lab-link" id="template">Download sample price CSV ↓</button><details class="lab-schema"><summary>Required agricultural columns</summary><p>country, market_id, commodity_id, date, currency, price, unit, price_type, price_flag, source.</p><p>Country and currency are three uppercase letters; dates use YYYY-MM-DD. Supported mass units: g, kg, t, lb or a positive quantity such as 50 kg. No ambiguous conversion.</p><p><a href="https://github.com/srinathnak/OpenHarvest#canonical-input-experimental">Full schema and flag definitions ↗</a></p></details></aside>
+</div>
+<section id="results" class="lab-results" hidden aria-labelledby="results-title"><div class="lab-heading"><div><p class="eyebrow">02 / REVIEW YOUR FINDINGS</p><h2 id="results-title" tabindex="-1">Analysis results</h2></div><button type="button" class="button lab-primary" id="download">Download JSON report ↓</button></div>
+<p id="result-note" class="lab-result-note"></p><div id="result-metrics" class="lab-metrics"></div>
+<section class="panel"><div class="panel-header"><h3 id="finding-title">Findings</h3><label for="finding-filter">Show <select id="finding-filter"></select></label></div><p id="finding-count" class="muted" aria-live="polite"></p><div class="scroll lab-table"><table><caption id="table-caption">Review findings</caption><thead id="result-head"></thead><tbody id="result-body"></tbody></table></div><div class="lab-pagination"><button type="button" class="lab-secondary button" id="previous">Previous</button><span id="page-label" aria-live="polite"></span><button type="button" class="lab-secondary button" id="next">Next</button></div></section>
+<p class="muted">Reports can contain original field values or identifiers. Review before sharing. This tool does not repair files or establish that prices are accurate.</p>
+</section>
+<section class="section lab-guidance"><p class="eyebrow">03 / UNDERSTAND THE RESULTS</p><h2>Evidence, not automatic corrections.</h2><div class="lab-guidance-grid"><article><h3>Preserve</h3><p>Leading zeros, long numbers and text stay as strings. Original files remain untouched.</p></article><article><h3>Review</h3><p>Warnings identify ambiguous units, repeated keys and older observations. They do not prove source errors.</p></article><article><h3>Collaborate</h3><p>Tell us which agricultural formats and rules your team needs. <a href="https://github.com/srinathnak/OpenHarvest/issues">Share feedback ↗</a></p></article></div></section>
+</div></main>
+<footer class="shell footer"><div class="footer-bottom"><span>OpenHarvest · MIT-licensed code · Experimental tool</span><a href="./">Research observatory ↗</a><a href="https://github.com/srinathnak/OpenHarvest">Source repository ↗</a></div></footer>
+</body></html>

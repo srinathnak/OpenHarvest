@@ -61,6 +61,35 @@ def main():
                 assert not errors, errors
                 page.evaluate('window.scrollTo(0,0)')
                 page.screenshot(path=str(OUT / f'{name}.png'), full_page=True)
+                page.goto(url + 'data-lab.html', wait_until='load')
+                expect(page.locator('#results')).to_be_hidden()
+                page.locator('#sample').click()
+                expect(page.locator('#results')).to_be_visible()
+                expect(page.locator('#result-metrics')).to_contain_text('6')
+                expect(page.locator('#result-body tr')).to_have_count(3)
+                page.locator('#finding-filter').select_option('error')
+                expect(page.locator('#result-body tr')).to_have_count(1)
+                expect(page.locator('#result-body')).to_contain_text('positive decimal')
+                with page.expect_download() as download_info:
+                    page.locator('#download').click()
+                report = download_info.value
+                assert report.suggested_filename == 'openharvest-audit-report.json'
+                page.locator('input[name="mode"][value="compare"]').check()
+                expect(page.locator('#results')).to_be_hidden()
+                page.locator('#sample').click()
+                expect(page.locator('#result-body tr')).to_have_count(6)
+                expect(page.locator('#result-body')).to_contain_text('001234')
+                page.locator('#reset').click()
+                expect(page.locator('#results')).to_be_hidden()
+                page.locator('#before-file').set_input_files({'name':'original.csv','mimeType':'text/csv','buffer':b'row_id,value\n001,old\n'})
+                page.locator('#after-file').set_input_files({'name':'edited.csv','mimeType':'text/csv','buffer':b'row_id,value\n001,new\n'})
+                page.locator('#run').click()
+                expect(page.locator('#result-body')).to_contain_text('old')
+                expect(page.locator('#result-body')).to_contain_text('new')
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), 'Data Lab horizontal overflow'
+                assert not errors, errors
+                page.evaluate('window.scrollTo(0,0)')
+                page.screenshot(path=str(OUT / f'data-lab-{name}.png'), full_page=True)
                 page.close()
             browser.close()
     finally:
