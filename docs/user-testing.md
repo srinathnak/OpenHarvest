@@ -27,3 +27,7 @@ Pilot targets: five genuine participants, three distinct tasks attempted, no unr
 ## Invitation (send individually, where appropriate)
 
 I'm building OpenHarvest, a free open-source agricultural data observatory and CSV-quality toolkit. Would you be willing to try one task and tell me what works or doesn't? It takes about five minutes. You can use built-in sample data, so no private files are needed: https://srinathnak.github.io/OpenHarvest/. Here's the [quick-start guide](https://github.com/srinathnak/OpenHarvest/blob/main/docs/quick-start.md). Feedback is optional; no registration is needed to explore.
+
+## Developer integration pilot
+
+The first PyPI prerelease is available. Use the [five-minute integration demo](integration-pilot.md) as a starting point, then invite a willing researcher or developer to test an actual, permissioned CSV export workflow. Capture whether installation succeeded, the schema fit, findings were useful, and the tool was integrated into recurring work. Collect only sanitized, voluntary feedback via the [integration template](https://github.com/srinathnak/OpenHarvest/issues/new?template=integration-feedback.md). Distinguish a demo run from an actual integration; neither a GitHub star nor an automated package download is adoption evidence. Seek at least one genuine recurring integration as a pilot goal, not a claimed result.

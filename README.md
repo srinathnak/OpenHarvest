@@ -4,7 +4,7 @@
 
 An independent, experimental open-source agricultural data observatory and CSV-integrity toolkit. Explore historical producer prices, investigate coverage and check your own agricultural records without uploading your files. The Python core runs offline without third-party runtime dependencies (Python 3.10+).
 
-[Explore the website](https://srinathnak.github.io/OpenHarvest/) · [Five-minute quick start](docs/quick-start.md) · [Contribute](CONTRIBUTING.md) · [Share feedback](https://github.com/srinathnak/OpenHarvest/issues/new?template=usability-feedback.md)
+[Try the Python demo](docs/integration-pilot.md) · [PyPI release](https://pypi.org/project/openharvest-prototype/0.1.0rc6/) · [Explore the website](https://srinathnak.github.io/OpenHarvest/) · [Five-minute quick start](docs/quick-start.md) · [Contribute](CONTRIBUTING.md) · [Share feedback](https://github.com/srinathnak/OpenHarvest/issues/new?template=usability-feedback.md)
 
 ![Website browser checks](https://github.com/srinathnak/OpenHarvest/actions/workflows/dashboard-browser.yml/badge.svg) ![Python CI](https://github.com/srinathnak/OpenHarvest/actions/workflows/ci.yml/badge.svg) ![Website core tests](https://github.com/srinathnak/OpenHarvest/actions/workflows/data-lab.yml/badge.svg)
 
@@ -35,6 +35,12 @@ print(diff["changed_cells"])
 ```
 
 See the [Python integration guide](docs/python-api.md) and [release preparation guide](docs/package-release.md). The published distribution is `openharvest-prototype`; the import module is `openharvest`. The interface is experimental and may change. See the [first release record](reports/first-pypi-release-2026-12-13.md) and [public installation verification](https://github.com/srinathnak/OpenHarvest/actions/workflows/verify-pypi-install.yml).
+
+## Try a concrete integration
+
+A spreadsheet export may strip leading zeros from identifiers, reformat prices or replace an explicit mass quantity with an ambiguous package unit. Our [five-minute Python demo](docs/integration-pilot.md) generates two synthetic exports, runs the audit and exact comparison, and demonstrates why the edited file needs human review before downstream use. It uses the published package and does not require real agricultural data. We welcome [integration feedback](https://github.com/srinathnak/OpenHarvest/issues/new?template=integration-feedback.md), including cases where existing tools work better or our schema does not fit.
+
+The public wheel's [hash-pinned download and fresh installation check](https://github.com/srinathnak/OpenHarvest/actions/runs/49146319574) passed. This verifies distribution functionality, not independent usage.
 
 ## Choose a tool
 

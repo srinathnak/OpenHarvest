@@ -8,6 +8,8 @@ python -m pip install openharvest-prototype==0.1.0rc6
 
 The distribution is named `openharvest-prototype`; the module is `openharvest`. This is an API preview, not a stable compatibility guarantee. For local development use `python -m pip install .` from a trusted checkout. Examples below refer to synthetic CSV files in the repository checkout, not data installed by the wheel. See the [public installation verification workflow](https://github.com/srinathnak/OpenHarvest/actions/workflows/verify-pypi-install.yml).
 
+Try the [self-contained export integration demo](integration-pilot.md) first. It uses only invented inputs and demonstrates a review gate without requiring a repository dataset.
+
 ## Audit agricultural price observations
 
 ```python

@@ -17,3 +17,7 @@ The publishing job completed on 13 December 2026 at 18:20:38 UTC. Its logs show 
 Installation command: `python -m pip install openharvest-prototype==0.1.0rc6`. This is an experimental prerelease. A separate [public installation workflow](https://github.com/srinathnak/OpenHarvest/actions/workflows/verify-pypi-install.yml) checks download, the wheel hash and fresh installation; this release record documents upload success, not the outcome of that separate workflow. The PyPI page was not retrievable in the assistant browser at the time of publication.
 
 No external users, downstream dependencies, download counts, production readiness, independent human agricultural validation or acceptance to any sponsorship program are asserted. Automated downloads for verification are not evidence of independent adoption.
+
+## Public installation verification
+
+[Run 49146319574](https://github.com/srinathnak/OpenHarvest/actions/runs/49146319574) completed successfully. The official PyPI wheel was downloaded with the pinned SHA-256, installed without an index into an isolated environment outside the source checkout, and the installed version, CLI, canonical audit, in-memory comparison and SQLite comparison parity were verified. This is automated release validation, not evidence of external adoption.
