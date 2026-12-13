@@ -16,7 +16,7 @@ Explore our historical findings on the [public OpenHarvest observatory](https://
 
 ## Global Crop Explorer
 
-[Explore historical producer prices](https://srinathnak.github.io/OpenHarvest/crop-explorer.html) by area, commodity and year. Annual FAOSTAT USD observations only, with source flags and missing years preserved. A bounded, pinned-source extraction prepares a small public subset; additional filtered CSVs can be imported locally. See the [source, reproduction and limitations guide](docs/crop-explorer.md).
+[Explore historical producer prices](https://srinathnak.github.io/OpenHarvest/crop-explorer.html) by area, commodity and year. Annual FAOSTAT USD observations only, with source flags and missing years preserved. The first pinned-source extraction verified and selected 193 observations across eight areas and three commodities (2015–2024); [see coverage and attribution](reports/crop-explorer-2026-12-13.md). Additional filtered CSVs can be imported locally. See the [source, reproduction and limitations guide](docs/crop-explorer.md).
 
 ## Why
 

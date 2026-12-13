@@ -11,3 +11,19 @@ test("invalid year and missing schema fail",()=>{assert.throws(()=>c.fromCsv(lab
 test("empty series is explicit",()=>{const d=c.fromCsv(lab.parseCsv(input));const s=c.series(d,"001","15",2023,2024);assert.equal(s.rows.length,0);assert.equal(s.missing,2);});
 test("conflicting labels fail",()=>assert.throws(()=>c.fromCsv(lab.parseCsv(input.replace("001,Test area,15,Wheat,5532,2022","001,Different,15,Wheat,5532,2022")))));
 test("invalid numbers fail rather than coerce",()=>assert.throws(()=>c.fromCsv(lab.parseCsv(input.replace("123.40","NaN")))));
+
+test("published subset matches pinned source and preserves exact values",()=>{
+ const fs=require("node:fs"),path=require("node:path");
+ const p=path.join(__dirname,"../docs/crop-explorer-data.js");
+ const raw=fs.readFileSync(p,"utf8");
+ const m=raw.match(/globalThis\.OpenHarvestCropData = ([\s\S]*);\s*$/);
+ assert.ok(m);
+ const d=c.validate(JSON.parse(m[1]));
+ const baseline=require("../reports/faostat-2026-12-13.json");
+ assert.equal(d.source.archive_sha256,baseline.archive_sha256);
+ assert.equal(d.source_records_examined,baseline.records);
+ assert.equal(d.observations.length,193);
+ assert.equal(Object.keys(d.areas).length,8);
+ assert.equal(Object.keys(d.items).length,3);
+ assert.equal(d.observations.every(r=>r[2]>=2015&&r[2]<=2024),true);
+});

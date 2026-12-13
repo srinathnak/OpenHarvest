@@ -91,6 +91,10 @@ def main():
                 page.evaluate('window.scrollTo(0,0)')
                 page.screenshot(path=str(OUT / f'data-lab-{name}.png'), full_page=True)
                 page.goto(url + 'crop-explorer.html', wait_until='load')
+                expect(page.locator('#crop-results')).to_be_visible()
+                expect(page.locator('#source-summary')).to_contain_text('193 annual price observations')
+                expect(page.locator('#area option')).to_have_count(8)
+                expect(page.locator('#crop-chart circle').first).to_be_visible()
                 csv_fixture = (
                     'Area Code,Area,Item Code,Item,Element Code,Year,Months,Unit,Value,Flag,Note\n'
                     '001,Test area,15,Wheat,5532,2020,Annual value,USD,123.40,A,synthetic\n'
