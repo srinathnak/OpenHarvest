@@ -1,0 +1,66 @@
+{
+  "adapter": "faostat-pp-v1",
+  "records": 1319583,
+  "distinct_area_codes": 182,
+  "distinct_item_codes": 235,
+  "first_year": 1991,
+  "last_year": 2025,
+  "as_of_year": 2026,
+  "elements": {
+    "5530": 547350,
+    "5531": 171178,
+    "5539": 433466,
+    "5532": 167589
+  },
+  "flags": {
+    "A": 881156,
+    "E": 433451,
+    "X": 4649,
+    "I": 147,
+    "B": 180
+  },
+  "frequencies": {
+    "annual": 943447,
+    "monthly": 376136
+  },
+  "units_by_element": {
+    "5530": {
+      "LCU": 547350
+    },
+    "5531": {
+      "SLC": 171178
+    },
+    "5539": {
+      "<blank>": 433466
+    },
+    "5532": {
+      "USD": 167589
+    }
+  },
+  "review_findings": {
+    "nonpositive_producer_price": 56
+  },
+  "note": "Counts are observations, not countries or verified source defects. Repeated keys, blanks and nonpositive values require domain review. No currency conversion, imputation, or market-level inference.",
+  "archive_sha256": "327f70a2230032d3966d6e9583ec5caf0e9416aa9fd91b444e02f6b8665c984d",
+  "archive_bytes": 11684078,
+  "csv_member": "Prices_E_All_Data_(Normalized).csv",
+  "encoding": "utf-8-sig",
+  "provenance": {
+    "provider": "Food and Agriculture Organization of the United Nations (FAO)",
+    "database": "FAOSTAT: Agricultural Producer Prices",
+    "dataset_code": "PP",
+    "catalogue_revision": "2026-10-09T00:00:00",
+    "catalogue_sha256": "3757f7db4d4d009d85ed525f48e41c0674729def7eabe327abb51e9329b2b1e8",
+    "catalogue_last_modified": "Wed, 09 Dec 2026 08:59:40 GMT",
+    "catalogue_reported_rows": 1319583,
+    "catalogue_row_count_matches_archive": true,
+    "archive_last_modified": "Fri, 09 Oct 2026 16:06:31 GMT",
+    "retrieved_utc": "2026-12-13T14:38:52.756527+00:00",
+    "source_url": "https://bulks-faostat.fao.org/production/Prices_E_All_Data_(Normalized).zip",
+    "catalogue_url": "https://bulks-faostat.fao.org/production/datasets_E.json",
+    "metadata_url": "https://data.fao.org/catalog/dataset/47c17894-8ca1-4bd0-ba4d-6078e919e9b1",
+    "license": "CC BY 4.0, subject to FAO database terms and third-party exceptions",
+    "terms_url": "https://www.fao.org/contact-us/terms/db-terms-of-use/",
+    "scope": "Research-only aggregate audit of published historical observations"
+  }
+}

@@ -1,6 +1,10 @@
 # OpenHarvest (working name)
 
-Experimental offline data-integrity and agricultural market-price auditing toolkit. No network requests or third-party Python runtime dependencies. Python 3.10+.
+Experimental offline data-integrity and agricultural market-price auditing toolkit. Core commands run offline without third-party Python runtime dependencies; optional research pilot scripts download public datasets. Python 3.10+.
+
+## First real-data research pilot (13 December 2026)
+
+The FAOSTAT pilot processed 1,319,583 actual producer-price and related observations, with the downloaded count matching the source catalogue. It flagged 56 nonpositive producer-price observations for expert review, not confirmed errors. See the [exploratory report](reports/faostat-2026-12-13.md), [machine-readable result](reports/faostat-2026-12-13.json) and [successful workflow](https://github.com/srinathnak/OpenHarvest/actions/runs/49122699289). All 40 unit tests in that pilot passed. Independent interpretation is still outstanding.
 
 ## Why
 
@@ -35,11 +39,11 @@ Use `openharvest-wfp` for WFP country CSV files with an explicit country code an
 
 ## FAOSTAT global producer prices (experimental)
 
-Use `openharvest-faostat` to audit the official normalized FAOSTAT Producer Prices ZIP. It summarizes national annual and monthly observations by source element, unit and flag without inventing currency conversions or local markets. See [the FAOSTAT pilot guide](docs/faostat.md). The adapter has synthetic tests; a successful real-data audit and independent interpretation are still required.
+Use `openharvest-faostat` to audit the official normalized FAOSTAT Producer Prices ZIP. It summarizes national annual and monthly observations by source element, unit and flag without inventing currency conversions or local markets. See [the FAOSTAT pilot guide](docs/faostat.md). The adapter has passed synthetic tests and a successful real-data audit; see the report above. Independent interpretation is still required.
 
 ## Scope and next steps
 
-All examples are invented; they are not actual market quotes. This is an exploratory proof of concept; no verified real-data pilot, live external integration, spreadsheet converter, official code lookup, live market data, translation system, or production-scale benchmark yet. The code loads CSV data into memory and is intended for small files. It cannot reconstruct lost data without a reference, identify all errors, or establish that a price is accurate. No automatic repair. Before adding data sources, verify their licensing, attribution, schema and update frequency. Planned pilot: map a small licensed WFP/HDX dataset into the canonical format, evaluate useful findings with actual data maintainers, and revise the contract. Build upon existing standards such as Frictionless Table Schema and FAO AGROVOC where appropriate rather than inventing incompatible ones. Do not claim endorsement or adoption by the organizations below.
+The example CSV files are invented; they are not actual market quotes. The FAOSTAT report is based on a real dataset. This is an exploratory prototype; no live market data, spreadsheet converter, official code lookup, translation system, or production-scale benchmark yet. The general CSV commands load data into memory; the FAOSTAT adapter reads rows incrementally and retains observation keys for duplicate checks. It cannot reconstruct lost data without a reference, identify all errors, or establish that a price is accurate. No automatic repair. Before adding data sources, verify their licensing, attribution, schema and update frequency. Planned pilot: map a small licensed WFP/HDX dataset into the canonical format, evaluate useful findings with actual data maintainers, and revise the contract. Build upon existing standards such as Frictionless Table Schema and FAO AGROVOC where appropriate rather than inventing incompatible ones. Do not claim endorsement or adoption by the organizations below.
 
 References:
 - FAO FPMA: https://www.fao.org/giews/food-prices/price-tool/en/
