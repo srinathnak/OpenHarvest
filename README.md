@@ -6,6 +6,10 @@ Experimental offline data-integrity and agricultural market-price auditing toolk
 
 The FAOSTAT pilot processed 1,319,583 actual producer-price and related observations, with the downloaded count matching the source catalogue. It flagged 56 nonpositive producer-price observations for expert review, not confirmed errors. See the [exploratory report](reports/faostat-2026-12-13.md), [machine-readable result](reports/faostat-2026-12-13.json) and [successful workflow](https://github.com/srinathnak/OpenHarvest/actions/runs/49122699289). All 40 unit tests in that pilot passed. The [completed follow-up](reports/faostat-review-2026-12-13.md) reproduced the exact snapshot and found 56 zero prices (no negative prices), all in the 1991–1995 SLC series across two area codes. Independent interpretation is still outstanding. The [pinned-snapshot follow-up guide](docs/faostat-review.md) explains how to separate zero and negative values, examine source flags and identify potentially related currency series without calling them duplicate errors.
 
+## Research dashboard
+
+Explore our historical findings with the [static dashboard](docs/index.html) and [local preview / GitHub Pages setup instructions](docs/dashboard.md). The latest [matched currency-series investigation](reports/faostat-counterparts-2026-12-13.md) reproduced the pinned snapshot and found positive LCU and USD counterparts for all 56 SLC zero-price keys. All 56 tests passed in that pilot. This is an automated research result, not a proven conversion defect; independent expert review remains outstanding.
+
 ## Why
 
 Existing systems already collect and analyze agricultural prices. This project focuses on preserving original values, identifying data-quality problems, and explicitly distinguishing units, currencies, market stages and observation flags. It is not a live price service, an official data standard, or a recommendation engine.

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reproducible, independent agricultural data-quality research from OpenHarvest.">
+<title>OpenHarvest | Agricultural data-quality observatory</title>
+<link rel="stylesheet" href="dashboard.css">
+<script defer src="dashboard-data.js"></script>
+<script defer src="dashboard.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to findings</a>
+<header class="shell top">
+<a class="brand" href="https://github.com/srinathnak/OpenHarvest"><span aria-hidden="true" class="mark">OH</span> OpenHarvest</a>
+<nav aria-label="Main navigation"><a href="#findings">Findings</a><a href="#method">Method</a><a href="https://github.com/srinathnak/OpenHarvest">GitHub</a></nav>
+</header>
+<main id="main" class="shell">
+<section class="hero">
+<p class="eyebrow">OPEN RESEARCH / AGRICULTURAL DATA INTEGRITY</p>
+<h1>Trust starts with<br>verifiable data.</h1>
+<p>Explore an independent, reproducible audit of the FAOSTAT Agricultural Producer Prices archive. Built for researchers, maintainers and developers worldwide.</p>
+<p class="status">Historical dataset snapshot · 13 December 2026 · Exploratory, not peer-reviewed</p>
+</section>
+<noscript><p class="callout">JavaScript is disabled. Read the <a href="https://github.com/srinathnak/OpenHarvest/blob/main/reports/faostat-counterparts-2026-12-13.md">published research report</a> for all results.</p></noscript>
+<p id="load-error" hidden role="alert" class="callout">Dashboard data could not be loaded or did not reconcile. Use the published reports linked below.</p>
+<section id="overview" class="metrics" aria-label="Dataset coverage" hidden></section>
+<section class="callout" aria-label="Interpretation warning"><strong>Review candidates, not confirmed errors.</strong> Matching records can reveal questions worth investigating. The results do not establish that source values are incorrect, and the dashboard is not a live market-price or financial advice service.</section>
+<section id="findings" class="section" aria-labelledby="findings-heading">
+<div class="section-heading"><div><p class="eyebrow">01 / CURRENCY SERIES</p><h2 id="findings-heading">The historical zero-price question</h2></div></div>
+<p id="finding-text" aria-live="polite"></p>
+<div id="matches" class="matches" hidden aria-label="Matched counterpart summary"></div>
+<div class="panel">
+<div class="panel-header"><h3>Source element distribution</h3><label for="element-filter">Show <select id="element-filter" disabled><option value="all">All price elements</option><option value="flagged">Elements with candidates</option></select></label></div>
+<div class="scroll"><table><caption>Price records by element; candidate rates use each element's own denominator.</caption><thead><tr><th scope="col">Source element</th><th scope="col">Records</th><th scope="col">Candidates</th><th scope="col">Rate</th></tr></thead><tbody id="elements"></tbody></table></div>
+</div>
+<div class="columns">
+<div class="panel">
+<div class="panel-header"><h3>Candidate years</h3><label for="year-mode">Display <select id="year-mode" disabled><option value="count">Count</option><option value="share">Share of candidates</option></select></label></div>
+<p class="muted">Shares describe the flagged records, not annual error rates.</p>
+<div id="years" aria-live="polite"></div>
+</div>
+<div class="panel">
+<h3>Source status flags</h3>
+<p class="muted">Codes are preserved as published; no interpretation is inferred.</p>
+<table><caption>Candidate count by original source flag</caption><thead><tr><th scope="col">Flag</th><th scope="col">Zero</th><th scope="col">Negative</th></tr></thead><tbody id="flags"></tbody></table>
+</div>
+</div>
+</section>
+<section id="method" class="section">
+<p class="eyebrow">02 / REPRODUCIBILITY</p>
+<h2>Follow the evidence</h2>
+<div class="columns">
+<div class="panel"><h3>Exact source snapshot</h3><p id="revision"></p><p class="muted">Archive SHA-256</p><code id="fingerprint" class="hash"></code><p id="verified"></p><p>Use a matching source archive to reproduce these historical results; the provider may replace its current download.</p></div>
+<div class="panel"><h3>Review the results</h3><ul class="links"><li><a href="https://github.com/srinathnak/OpenHarvest/blob/main/reports/faostat-2026-12-13.md">Initial audit and methodology</a></li><li><a href="https://github.com/srinathnak/OpenHarvest/blob/main/reports/faostat-review-2026-12-13.md">Zero-price follow-up</a></li><li><a href="https://github.com/srinathnak/OpenHarvest/blob/main/reports/faostat-counterparts-2026-12-13.md">Currency counterpart report</a></li><li><a href="https://github.com/srinathnak/OpenHarvest/blob/main/reports/faostat-counterparts-2026-12-13.json">Machine-readable JSON</a></li><li><a href="https://github.com/srinathnak/OpenHarvest/actions/runs/49123086288">Verified workflow run</a></li></ul></div>
+</div>
+<details class="panel"><summary>How should these results be interpreted?</summary><p>We match complete area, item, year and month identifiers across price elements, not actual economic transactions. Zero values may reflect legitimate source conventions, rounding, currency changes or other factors. The causes remain unverified. Counts of distinct area and item codes do not establish counts of unique countries or products. This audit is a narrow structural and contextual analysis, not an assessment of the dataset's overall accuracy.</p></details>
+</section>
+<section class="section contribute"><p class="eyebrow">03 / OPEN COLLABORATION</p><h2>Help interpret the evidence.</h2><p>We welcome agricultural economists, statisticians and data maintainers to review the findings, improve the methodology and contribute reproducible tests.</p><a class="button" href="https://github.com/srinathnak/OpenHarvest/issues/1">Join the research discussion</a> <a href="https://github.com/srinathnak/OpenHarvest/blob/main/CONTRIBUTING.md">Contribution guide</a></section>
+</main>
+<footer class="shell footer"><p>Source: FAO (2026), <a href="https://www.fao.org/faostat/en/#data/PP">FAOSTAT Agricultural Producer Prices</a>, accessed 13 December 2026. CC BY 4.0 subject to <a href="https://www.fao.org/contact-us/terms/db-terms-of-use/">FAO database terms</a> and third-party exceptions. Independent AI-assisted analysis; no FAO endorsement implied.</p><p>OpenHarvest · MIT-licensed code · Aggregate data only · No analytics or external runtime dependencies</p></footer>
+</body>
+</html>

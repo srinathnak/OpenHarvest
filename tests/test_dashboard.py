@@ -1,0 +1,42 @@
+import copy
+import json
+import unittest
+from pathlib import Path
+
+from scripts.build_dashboard import BASELINE, REVIEW, PREFIX, TARGET, build_data, source_data
+
+
+class DashboardTests(unittest.TestCase):
+    def test_payload_matches_published_aggregates(self):
+        text = TARGET.read_text(encoding='utf-8')
+        self.assertTrue(text.startswith(PREFIX))
+        self.assertTrue(text.rstrip().endswith(';'))
+        self.assertEqual(json.loads(text[len(PREFIX):].rstrip()[:-1]), source_data())
+
+    def test_reject_different_snapshot(self):
+        baseline = json.loads(BASELINE.read_text(encoding='utf-8'))
+        review = json.loads(REVIEW.read_text(encoding='utf-8'))
+        review['archive_sha256'] = '0' * 64
+        with self.assertRaises(ValueError):
+            build_data(baseline, review)
+
+    def test_reject_inconsistent_counts(self):
+        baseline = json.loads(BASELINE.read_text(encoding='utf-8'))
+        review = json.loads(REVIEW.read_text(encoding='utf-8'))
+        review['sign_counts']['zero'] += 1
+        with self.assertRaises(ValueError):
+            build_data(baseline, review)
+
+    def test_reject_private_records(self):
+        baseline = json.loads(BASELINE.read_text(encoding='utf-8'))
+        review = json.loads(REVIEW.read_text(encoding='utf-8'))
+        review['local_candidate_records'] = []
+        with self.assertRaises(ValueError):
+            build_data(baseline, review)
+
+    def test_local_site_assets_exist(self):
+        docs = TARGET.parent
+        html = (docs / 'index.html').read_text(encoding='utf-8')
+        for asset in ('dashboard-data.js', 'dashboard.js', 'dashboard.css'):
+            self.assertIn(asset, html)
+            self.assertTrue((docs / asset).is_file())

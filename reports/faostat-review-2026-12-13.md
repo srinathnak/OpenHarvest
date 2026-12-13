@@ -57,3 +57,7 @@ Use a locally retained archive matching the recorded fingerprint. To reproduce t
 ## Attribution and limitations
 
 Source: FAO (2026), FAOSTAT: Agricultural Producer Prices (PP), accessed 13 December 2026. Data identified as CC BY 4.0, subject to [FAO database terms](https://www.fao.org/contact-us/terms/db-terms-of-use/) and third-party exceptions. OpenHarvest's AI-assisted descriptive analysis is not endorsed by FAO or peer-reviewed. No claim of data corruption, price accuracy or overall source reliability is made. See [research issue #1](https://github.com/srinathnak/OpenHarvest/issues/1) for independent review.
+
+## Subsequent investigation
+
+The [matched currency-series audit](faostat-counterparts-2026-12-13.md) has since verified positive LCU and USD counterparts for all 56 SLC zero-price keys. Independent interpretation remains outstanding.
