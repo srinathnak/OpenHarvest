@@ -48,3 +48,14 @@ class GlobalCoverageTests(unittest.TestCase):
         result = extract(table(BASE,other))
         self.assertIn('229',result['areas'])
         self.assertEqual(result['coverage']['229']['annual_cereal'],{})
+
+    def test_historical_fallback_only_for_missing_recent_series(self):
+        old = BASE.copy()
+        old[6] = '2001'
+        other = old.copy()
+        other[5],other[9] = '5532','USD'
+        r = extract(table(BASE,old,other))
+        self.assertEqual(len(r['observations']),2)
+        self.assertEqual(r['coverage']['100']['recent_cereal'],{'5530':1})
+        self.assertEqual(r['coverage']['100']['historical_cereal'],{'5532':1})
+        self.assertEqual(r['coverage']['100']['price_years']['5530'],[2001,2020])

@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / 'reports/faostat-2026-12-13.json'
 ITEMS = {'15', '27', '56'}
 FIRST, LAST = 2015, 2024
+HISTORICAL_FIRST = 1991
 FIELDS = {'Area Code','Area','Item Code','Item','Element Code','Year','Months Code','Months','Unit','Value','Flag'}
 MONTHS = {'january','february','march','april','may','june','july','august','september','october','november','december'}
 
@@ -29,6 +30,8 @@ def extract(handle, max_rows=MAX_ROWS):
         raise ValueError('Unexpected normalized FAOSTAT price CSV header')
     areas, items, coverage, prices, seen = {}, {}, {}, [], set()
     total = 0
+    older = defaultdict(list)
+    recent_series = set()
     for row in reader:
         total += 1
         if total > max_rows or None in row or None in row.values():
@@ -45,7 +48,7 @@ def extract(handle, max_rows=MAX_ROWS):
         area = {'name':name,'m49':m49}
         if areas.setdefault(a,area) != area:
             raise ValueError('Conflicting area metadata')
-        c = coverage.setdefault(a, {'count':0,'first':y,'last':y,'annual':0,'monthly':0,'other':0,'elements':Counter(),'years':Counter(),'items':set(),'annual_cereal':Counter()})
+        c = coverage.setdefault(a, {'count':0,'first':y,'last':y,'annual':0,'monthly':0,'other':0,'elements':Counter(),'years':Counter(),'items':set(),'annual_cereal':Counter(),'recent_cereal':Counter(),'historical_cereal':Counter(),'price_years':{}})
         c['count'] += 1
         c['first'],c['last'] = min(c['first'],y),max(c['last'],y)
         c['elements'][e] += 1
@@ -54,7 +57,10 @@ def extract(handle, max_rows=MAX_ROWS):
         period = row['Months'].strip().lower()
         frequency = 'annual' if period == 'annual value' else ('monthly' if period in MONTHS else 'other')
         c[frequency] += 1
-        if frequency != 'annual' or i not in ITEMS or e not in EXPECTED_UNITS or not FIRST <= y <= LAST:
+        if e in EXPECTED_UNITS:
+            dates = c['price_years'].setdefault(e, [y,y])
+            dates[0],dates[1] = min(dates[0],y),max(dates[1],y)
+        if frequency != 'annual' or i not in ITEMS or e not in EXPECTED_UNITS or not HISTORICAL_FIRST <= y <= LAST:
             continue
         value = row['Value']
         if (not re.fullmatch(r'-?[0-9]+(?:\.[0-9]+)?',value)
@@ -67,15 +73,29 @@ def extract(handle, max_rows=MAX_ROWS):
         if key in seen:
             raise ValueError('Repeated annual price key')
         seen.add(key)
-        prices.append([a,i,y,value,row['Flag'],row['Unit'],row.get('Note',''),e])
-        c['annual_cereal'][e] += 1
+        price = [a,i,y,value,row['Flag'],row['Unit'],row.get('Note',''),e]
+        series = (a,i,e)
+        if y >= FIRST:
+            prices.append(price)
+            recent_series.add(series)
+            c['annual_cereal'][e] += 1
+            c['recent_cereal'][e] += 1
+        else:
+            older[series].append(price)
+    # A worldwide fallback rule: preserve older series when the recent window has none.
+    for series, history in older.items():
+        if series not in recent_series:
+            prices.extend(history)
+            a,i,e = series
+            coverage[a]['annual_cereal'][e] += len(history)
+            coverage[a]['historical_cereal'][e] += len(history)
     if not total or not prices:
         raise ValueError('No observations')
     if len(prices) > 25000:
         raise ValueError('Public subset exceeds browser limit')
     for c in coverage.values():
         c['items'] = len(c['items'])
-        for k in ('elements','years','annual_cereal'):
+        for k in ('elements','years','annual_cereal','recent_cereal','historical_cereal'):
             c[k] = dict(c[k])
     return {'schema':2,'areas':areas,'items':items,'coverage':coverage,
             'observations':sorted(prices,key=lambda r:(r[0],r[1],r[7],r[2])),
@@ -101,7 +121,7 @@ def build(path, baseline, retrieved):
         'source_url':baseline['provenance']['source_url'],
         'terms_url':baseline['provenance']['terms_url'],
         'license':'CC BY 4.0 subject to FAO database terms and third-party exceptions',
-        'selection':'All source areas; available annual wheat, rice and maize price elements 5530, 5531 and 5532, 2015–2024. No imputation or conversion.',
+        'selection':'All source areas; annual wheat, rice and maize price elements 5530, 5531 and 5532, 2015–2024, plus 1991–2014 records for each area/item/element series with no recent record. No imputation or conversion.',
     }
     return result
 
