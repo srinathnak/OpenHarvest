@@ -40,7 +40,7 @@ class DiskCompareTests(unittest.TestCase):
         return b
 
     def test_unicode_lexical_order_and_reordered_columns(self):
-        rows = [('001', '1.00', 'old'), ('1', '1', 'a'), ('\x00x', '002', 'b'),
+        rows = [('001', '1.00', 'old'), ('1', '1', 'a'), ('002', '002', 'b'),
                 ('\u00e9', 'line\nbreak', 'c'), ('e\u0301', 'x', 'd'),
                 ('\u4e00', '0', 'e'), ('\U0001f331', 'yes', 'f')]
         self.write(self.before, ['id', 'price', 'old_field'], rows, ';')
@@ -126,4 +126,18 @@ class DiskCompareTests(unittest.TestCase):
         result = subprocess.run(cmd + ['--max-db-bytes', '4096'], capture_output=True, text=True)
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, '')
+        self.assertEqual(list(self.scratch.iterdir()), [])
+
+
+    def test_nul_parser_behavior_matches_running_python(self):
+        self.before.write_bytes(b'id,x\nnul\x00key,a\n')
+        self.after.write_bytes(b'id,x\nnul\x00key,b\n')
+        try:
+            compare(self.before, self.after, 'id')
+        except csv.Error:
+            # Older Python CSV implementations reject NUL in input.
+            with self.assertRaises(csv.Error):
+                compare_disk(self.before, self.after, 'id', scratch_dir=self.scratch)
+        else:
+            self.check_parity()
         self.assertEqual(list(self.scratch.iterdir()), [])

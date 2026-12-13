@@ -334,7 +334,7 @@ def compare_disk(before, after, key, delimiter=',', *, limits=DISK_LIMITS,
                 report['ok'] = entries == 0
                 return _checked_report(report, limits)
     except sqlite3.Error as exc:
-        if getattr(exc, 'sqlite_errorcode', None) == sqlite3.SQLITE_FULL or 'database or disk is full' in str(exc).lower():
+        if getattr(exc, 'sqlite_errorcode', None) == getattr(sqlite3, 'SQLITE_FULL', 13) or 'database or disk is full' in str(exc).lower():
             raise LimitError('SQLite database exceeds max_db_bytes or available disk space') from exc
         raise DataError(f'Disk-backed comparison failed: {exc}') from exc
 
