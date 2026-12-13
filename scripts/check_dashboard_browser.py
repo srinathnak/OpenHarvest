@@ -165,7 +165,16 @@ def main():
                 page.locator('#mandi-clear').click()
                 expect(page.locator('#mandi-results')).to_be_hidden()
                 page.locator('input[name="watch"][value="uk"]').check()
-                expect(page.locator('#uk-status')).to_be_visible()
+                expect(page.locator('#uk-status')).to_contain_text('198 selected observations')
+                expect(page.locator('#uk-results')).to_be_visible()
+                expect(page.locator('#uk-series option')).to_have_count(6)
+                expect(page.locator('#uk-chart circle')).to_have_count(33)
+                expect(page.locator('#uk-metrics')).to_contain_text('125.43')
+                page.locator('#uk-series').select_option('input|all_agricultural_inputs')
+                expect(page.locator('#uk-metrics')).to_contain_text('137.5')
+                with page.expect_download() as uk_download:
+                    page.locator('#uk-download').click()
+                assert uk_download.value.suggested_filename == 'openharvest-uk-index.json'
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), 'Market Watch horizontal overflow'
                 assert not errors, errors
                 page.locator('input[name="watch"][value="msp"]').check()

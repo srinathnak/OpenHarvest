@@ -24,7 +24,7 @@ Explore our historical findings on the [public OpenHarvest observatory](https://
 
 ## Market Watch
 
-[Explore national agricultural data](https://srinathnak.github.io/OpenHarvest/market-watch.html): India's official MSP schedules, private AGMARKNET wholesale CSV import and a separate UK Defra index view. No live API is configured; UK snapshot publication requires verified extraction. See [national data sources and limitations](docs/market-watch.md).
+[Explore national agricultural data](https://srinathnak.github.io/OpenHarvest/market-watch.html): India's official MSP schedules, private AGMARKNET wholesale CSV import and a separate UK Defra index view. The verified Defra snapshot contains 198 monthly index observations across six series (January 2024–September 2026). Indian MSP schedules are sourced from Cabinet announcements; mandi CSV import is local-only. No live API is configured. [Read the national source report](reports/market-watch-2026-12-13.md). See [national data sources and limitations](docs/market-watch.md).
 
 ## Why
 
