@@ -1,6 +1,6 @@
-# Real-data pilot
+# WFP/HDX real-data pilot (historical proposal)
 
-**Status:** proposed, not completed. Synthetic test records are not market quotations.
+**Status:** WFP live validation remains incomplete after the source download encountered an access failure. Do not bypass restrictions. The separate FAOSTAT pilot succeeded; see the [research index](research-index.md). Synthetic test records are not market quotations.
 
 ## Goal
 

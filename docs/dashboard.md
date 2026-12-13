@@ -13,9 +13,9 @@ python -m http.server 8765 --bind 127.0.0.1 --directory docs
 
 Open http://127.0.0.1:8765. Stop the server with Ctrl+C. The HTML also works from a local folder without a server. The dashboard's reports link to GitHub; an internet connection is needed to follow external links.
 
-## Publish via GitHub Pages
+## GitHub Pages deployment
 
-Repository administrator: open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/docs**, and save. Confirm the deployment before sharing the published URL. This repository does not automatically change Pages settings. Public repositories can use GitHub Pages subject to GitHub's terms and limits.
+The site is deployed at https://srinathnak.github.io/OpenHarvest/ using `main` and `/docs`. If a repository administrator needs to restore the deployment: open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/docs**, and save. Confirm the deployment before sharing the published URL. This repository does not automatically change Pages settings. Public repositories can use GitHub Pages subject to GitHub's terms and limits.
 
 ## Maintenance
 

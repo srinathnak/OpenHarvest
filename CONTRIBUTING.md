@@ -1,6 +1,6 @@
 # Contributing
 
-OpenHarvest is an early-stage experiment in worldwide agricultural data quality.
+OpenHarvest is an early-stage agricultural data reliability toolkit. Start with the [documentation](docs/guide.md), [published Python demo](docs/integration-pilot.md), and [community conduct](CODE_OF_CONDUCT.md). For questions see [support](SUPPORT.md); for vulnerabilities see [security](SECURITY.md).
 
 Start by opening an issue describing a real data-quality problem, reproducible example, existing standard or proposed source adapter. Use synthetic data or appropriately licensed public datasets, with source URL, retrieval date, attribution, and terms. Do not share personal information, sensitive farm-level records, or credentials. Never invent a conversion for an ambiguous unit or missing currency.
 
@@ -12,9 +12,10 @@ You do not need to write code. Try the [five-minute guide](docs/quick-start.md),
 
 ## Develop and check
 
-From the repository root (Python 3.10+ and Node.js 22+):
+Fork and clone the repository, create a focused branch and use a virtual environment. From the repository root (Python 3.10+ and Node.js 22+ for website work):
 
 ```sh
+python -m pip install .
 python -m unittest discover -s tests -v
 node scripts/build_locales.cjs --check
 node --test tests/*.test.cjs
@@ -22,3 +23,5 @@ python -m http.server 8000 --directory docs
 ```
 
 Visit http://localhost:8000/ for local preview. Browser end-to-end checks use the [browser workflow](https://github.com/srinathnak/OpenHarvest/actions/workflows/dashboard-browser.yml); Playwright is a test dependency. Use synthetic input for tests, keep original records untouched and local processing private. See the [pilot user-testing guide](docs/user-testing.md) for voluntary task-based feedback.
+
+Open a small pull request against `main` with a problem statement, relevant checks, limitations and any substantial AI-assistance disclosure. For meaningful integrations, use the [integration feedback template](https://github.com/srinathnak/OpenHarvest/issues/new?template=integration-feedback.md) first. The maintainer reviews changes on a best-effort basis; no guaranteed acceptance or response time.

@@ -12,7 +12,7 @@ Install the verified public prerelease in a virtual environment (Python 3.10+):
 python -m venv .venv
 ```
 
-Activate it using your platform's usual command, or use the virtual environment's Python executable directly. Then:
+Activate it using `source .venv/bin/activate` on macOS/Linux or `.venv\Scripts\Activate.ps1` in Windows PowerShell (subject to local execution policy), or use the virtual environment's Python executable directly. Then:
 
 ```sh
 python -m pip install openharvest-prototype==0.1.0rc6

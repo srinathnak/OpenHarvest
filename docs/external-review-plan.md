@@ -1,6 +1,6 @@
 # Independent-of-implementation review plan (AI-assisted)
 
-The project has already passed its existing core and browser checks. Use a separate reviewer/agent to challenge assumptions, not produce artificial contributors or favorable testimonials. AI-assisted review is not a substitute for human domain review or external adoption.
+Historical review plan: two AI-assisted technical assessments were completed; see the [first response](../reports/technical-review-response-2026-12-13.md) and [follow-up review](../reports/technical-review-2-2026-12-13.md). The first published prerelease passed [public installation verification](https://github.com/srinathnak/OpenHarvest/actions/runs/49146319574). Additional AI assessments should address concrete unresolved defects rather than repeat completed checks. Use a separate reviewer/agent to challenge assumptions, not produce artificial contributors or favorable testimonials. AI-assisted review is not a substitute for human domain review or external adoption.
 
 ## Read-only review task
 

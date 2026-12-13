@@ -1,6 +1,6 @@
 # AGMARKNET authorized pilot setup
 
-Status: code and manual workflow prepared; real API access and live response schema not verified. The [official API page](https://data.gov.in/apis/9ef84268-d588-465a-a308-a864a43d0070) displayed a Request API notice on 13 December 2026. Do not bypass access controls or copy credentials from other projects.
+Status: deliberately inactive by maintainer decision. Code and manual workflow are prepared, but real API access and response schema are not verified. Do not register, configure credentials or trigger retrieval unless the maintainer explicitly revisits this decision and verifies authorization and applicable terms. The steps below are retained only as a conditional setup reference. The [official API page](https://data.gov.in/apis/9ef84268-d588-465a-a308-a864a43d0070) displayed a Request API notice on 13 December 2026. Do not bypass access controls or copy credentials from other projects.
 
 1. Sign in to the official [OGD India portal](https://data.gov.in/) and open the [resource API page](https://data.gov.in/apis/9ef84268-d588-465a-a308-a864a43d0070). Request API access if necessary. Follow the portal's instructions for an authorized key.
 2. In [repository Actions secrets](https://github.com/srinathnak/OpenHarvest/settings/secrets/actions), choose New repository secret. Set the name to AGMARKNET_API_KEY and paste the authorized key only into GitHub's Secret field. Never put a key in code, a public issue, a screenshot, a workflow input, or chat.
