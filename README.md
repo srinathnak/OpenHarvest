@@ -1,6 +1,28 @@
-# OpenHarvest (working name)
+# OpenHarvest
 
-Experimental offline data-integrity and agricultural market-price auditing toolkit. Core commands run offline without third-party Python runtime dependencies; optional research pilot scripts download public datasets. Python 3.10+.
+**Open agricultural data. Reproducible research. Private data-quality tools.**
+
+An independent, experimental open-source agricultural data observatory and CSV-integrity toolkit. Explore historical producer prices, investigate coverage and check your own agricultural records without uploading your files. The Python core runs offline without third-party runtime dependencies (Python 3.10+).
+
+[Explore the website](https://srinathnak.github.io/OpenHarvest/) · [Five-minute quick start](docs/quick-start.md) · [Contribute](CONTRIBUTING.md) · [Share feedback](https://github.com/srinathnak/OpenHarvest/issues/new?template=usability-feedback.md)
+
+![Website browser checks](https://github.com/srinathnak/OpenHarvest/actions/workflows/dashboard-browser.yml/badge.svg) ![Python CI](https://github.com/srinathnak/OpenHarvest/actions/workflows/ci.yml/badge.svg) ![Website core tests](https://github.com/srinathnak/OpenHarvest/actions/workflows/data-lab.yml/badge.svg)
+
+## Choose a tool
+
+| Tool | Use it to |
+|---|---|
+| [Data Lab](https://srinathnak.github.io/OpenHarvest/data-lab.html#workspace) | Check agricultural CSVs and detect exact changes between spreadsheet exports |
+| [Global Crop Explorer](https://srinathnak.github.io/OpenHarvest/crop-explorer.html#explorer) | Explore annual cereal prices by source area, currency and year |
+| [Harvest Atlas](https://srinathnak.github.io/OpenHarvest/harvest-atlas.html#atlas) | Find source-area coverage, reporting years and missing series |
+| [Market Watch](https://srinathnak.github.io/OpenHarvest/market-watch.html#market-watch) | Inspect Indian MSP schedules, locally import mandi CSVs and explore UK price indices |
+
+No account is required. Start with Data Lab's **Try sample data** button. The example records are invented and intentionally contain problems. The public website is a historical-data research prototype, not a live price feed or farming recommendation system.
+
+## What the evidence supports
+
+The pinned FAOSTAT audit examined 1,319,583 records across 182 area codes. The published cereal selection contains 8,937 observations across 165 source areas. These counts describe coverage, not users or countries. The 56 historical zero-price keys are review candidates, not confirmed source errors. Independent interpretation is outstanding. [Global coverage report](reports/global-coverage-2026-12-13.md) · [Currency counterpart analysis](reports/faostat-counterparts-2026-12-13.md)
+
 
 ## First real-data research pilot (13 December 2026)
 
@@ -34,7 +56,7 @@ The public overview and searchable India MSP schedules are available in eight tr
 
 Existing systems already collect and analyze agricultural prices. This project focuses on preserving original values, identifying data-quality problems, and explicitly distinguishing units, currencies, market stages and observation flags. It is not a live price service, an official data standard, or a recommendation engine.
 
-## Quick start
+## Python CLI quick start
 
 ```sh
 git clone https://github.com/srinathnak/OpenHarvest.git
@@ -67,7 +89,7 @@ Use `openharvest-faostat` to audit the official normalized FAOSTAT Producer Pric
 
 ## Scope and next steps
 
-The example CSV files are invented; they are not actual market quotes. The FAOSTAT report is based on a real dataset. This is an exploratory prototype; no live market data, spreadsheet converter, official code lookup, translation system, or production-scale benchmark yet. The general CSV commands load data into memory; the FAOSTAT adapter reads rows incrementally and retains observation keys for duplicate checks. It cannot reconstruct lost data without a reference, identify all errors, or establish that a price is accurate. No automatic repair. Before adding data sources, verify their licensing, attribution, schema and update frequency. Planned pilot: map a small licensed WFP/HDX dataset into the canonical format, evaluate useful findings with actual data maintainers, and revise the contract. Build upon existing standards such as Frictionless Table Schema and FAO AGROVOC where appropriate rather than inventing incompatible ones. Do not claim endorsement or adoption by the organizations below.
+The example CSV files are invented; they are not actual market quotes. The FAOSTAT report is based on a real dataset. This is an exploratory prototype; no live market data, spreadsheet converter, official code lookup, complete localization of advanced tools, or production-scale benchmark yet. The general CSV commands load data into memory; the FAOSTAT adapter reads rows incrementally and retains observation keys for duplicate checks. It cannot reconstruct lost data without a reference, identify all errors, or establish that a price is accurate. No automatic repair. Before adding data sources, verify their licensing, attribution, schema and update frequency. Next priority: evaluate the existing website with real users and invite independent review of findings. WFP/HDX live validation remains outstanding. Expand sources only when access and reuse permissions are clear. Build upon existing standards such as Frictionless Table Schema and FAO AGROVOC where appropriate rather than inventing incompatible ones. Do not claim endorsement or adoption by the organizations below.
 
 References:
 - FAO FPMA: https://www.fao.org/giews/food-prices/price-tool/en/
@@ -76,3 +98,7 @@ References:
 - Frictionless validation: https://framework.frictionlessdata.io/docs/guides/validating-data.html
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [pilot plan](docs/pilot.md). AI-assisted prototype; review before release. MIT license.
+
+## Public pilot
+
+We welcome feedback, including problems and limitations. Try the [five-minute walkthrough](docs/quick-start.md) and use the [feedback template](https://github.com/srinathnak/OpenHarvest/issues/new?template=usability-feedback.md). The [user testing guide](docs/user-testing.md) sets a target of five willing participants and an independent research review; these are not claimed achievements. No outreach, adoption, usage analytics or endorsements are implied.

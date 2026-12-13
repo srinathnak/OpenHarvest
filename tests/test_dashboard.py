@@ -58,3 +58,18 @@ class DashboardTests(unittest.TestCase):
         self.assertIn('id="verification-content" hidden', html)
         self.assertIn('id="copy-hash"', html)
         self.assertNotIn('327f70a2230032d3966d6e9583ec5caf0e9416aa9fd91b444e02f6b8665c984d', html)
+
+    def test_homepage_start_paths(self):
+        docs = TARGET.parent
+        html = (docs / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('id="start-here"', html)
+        self.assertEqual(html.count('class="start-card" data-tool='), 4)
+        for path, anchor in [('data-lab.html','workspace'),
+                             ('crop-explorer.html','explorer'),
+                             ('harvest-atlas.html','atlas'),
+                             ('market-watch.html','market-watch')]:
+            self.assertIn(f'href="{path}#{anchor}"', html)
+            self.assertIn(f'id="{anchor}"', (docs / path).read_text(encoding='utf-8'))
+        for path in ('home-start.css','quick-start.md','user-testing.md'):
+            self.assertTrue((docs / path).is_file())
+        self.assertIn('template=usability-feedback.md', html)

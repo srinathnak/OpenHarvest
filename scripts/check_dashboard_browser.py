@@ -30,6 +30,9 @@ def main():
                 page.on('pageerror', lambda error: errors.append(str(error)))
                 response = page.goto(url, wait_until='load')
                 assert response is not None and response.ok
+                expect(page.locator('#start-here')).to_be_visible()
+                expect(page.locator('.start-card')).to_have_count(4)
+                expect(page.locator('.hero-actions a[href="#start-here"]')).to_be_visible()
                 expect(page.locator('#overview')).to_be_visible()
                 expect(page.locator('#overview')).to_contain_text('1,319,583')
                 expect(page.locator('#matches')).to_contain_text('56 zero')
@@ -61,7 +64,10 @@ def main():
                 assert not errors, errors
                 page.evaluate('window.scrollTo(0,0)')
                 page.screenshot(path=str(OUT / f'{name}.png'), full_page=True)
-                page.goto(url + 'data-lab.html', wait_until='load')
+                # First-visit regression: navigate from the homepage tool card.
+                page.locator('.start-card[data-tool="audit"] a.button').click()
+                expect(page.locator('#workspace')).to_be_visible()
+                assert page.url.endswith('data-lab.html#workspace')
                 expect(page.locator('#results')).to_be_hidden()
                 page.locator('#sample').click()
                 expect(page.locator('#results')).to_be_visible()
