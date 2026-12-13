@@ -1,0 +1,10 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const docs=path.join(__dirname,"..","docs");
+const read=name=>fs.readFileSync(path.join(docs,name),"utf8");
+const data=(name,global)=>JSON.parse(read(name).split("globalThis."+global+" = ")[1].trim().slice(0,-1));
+const locales=data("locale-data.js","OpenHarvestLocales"),msp=data("india-msp-data.js","OpenHarvestMSP");
+test("both languages cover every published MSP crop and variety",()=>{for(const lang of ["te","hi"]){const t=locales[lang];for(const r of [...msp.kharif,...msp.rabi])assert.ok(t.crops[r[0]],lang+": "+r[0]);for(const r of msp.kharif)if(r[1])assert.ok(t.varieties[r[1]],lang+": "+r[1]);assert.equal(t.metricLabels.length,4);assert.equal(t.researchMetrics.length,3);assert.equal(t.headers.length,4);}});
+test("native script translations are not English placeholders",()=>{assert.match(locales.te.crops.Paddy,/[\u0C00-\u0C7F]/);assert.match(locales.hi.crops.Paddy,/[\u0900-\u097F]/);});
+test("localized pages reuse original data files and declare language",()=>{for(const lang of ["te","hi"]){const html=read(lang+".html");assert.ok(html.includes('<html lang="'+lang+'">'));for(const file of ["dashboard-data.js","india-msp-data.js","locale-data.js","localized-home.js","language.css"])assert.ok(html.includes(file));assert.ok(html.includes("connect-src 'none'"));assert.ok(html.includes('hreflang="en"'));assert.ok(html.includes('id="locale-msp-rows"'));}});
+test("language switch links are present on every primary page",()=>{for(const page of ["index.html","data-lab.html","crop-explorer.html","harvest-atlas.html","market-watch.html","te.html","hi.html"]){const html=read(page);assert.ok(html.includes('href="te.html" lang="te" hreflang="te"'),page);assert.ok(html.includes('href="hi.html" lang="hi" hreflang="hi"'),page);}});

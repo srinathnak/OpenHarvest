@@ -7,6 +7,11 @@ on:
       - 'tests/data_lab.test.cjs'
       - 'tests/crop_explorer.test.cjs'
       - 'tests/national.test.cjs'
+      - 'tests/locales.test.cjs'
+      - 'docs/locale-data.js'
+      - 'docs/te.html'
+      - 'docs/hi.html'
+      - 'docs/localized-home.js'
       - 'docs/national-core.js'
       - 'docs/india-msp-data.js'
       - 'docs/uk-defra-data.js'
@@ -21,6 +26,11 @@ on:
       - 'tests/data_lab.test.cjs'
       - 'tests/crop_explorer.test.cjs'
       - 'tests/national.test.cjs'
+      - 'tests/locales.test.cjs'
+      - 'docs/locale-data.js'
+      - 'docs/te.html'
+      - 'docs/hi.html'
+      - 'docs/localized-home.js'
       - 'docs/national-core.js'
       - 'docs/india-msp-data.js'
       - 'docs/uk-defra-data.js'
@@ -38,4 +48,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/data_lab.test.cjs tests/crop_explorer.test.cjs tests/national.test.cjs
+      - run: node --test tests/data_lab.test.cjs tests/crop_explorer.test.cjs tests/national.test.cjs tests/locales.test.cjs

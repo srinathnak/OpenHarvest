@@ -26,6 +26,10 @@ Explore our historical findings on the [public OpenHarvest observatory](https://
 
 [Explore national agricultural data](https://srinathnak.github.io/OpenHarvest/market-watch.html): India's official MSP schedules, private AGMARKNET wholesale CSV import and a separate UK Defra index view. The verified Defra snapshot contains 198 monthly index observations across six series (January 2024–September 2026). Indian MSP schedules are sourced from Cabinet announcements; mandi CSV import is local-only. No live API is configured. A [manual AGMARKNET authorized pilot](docs/agmarknet-setup.md) is ready for credentials and source verification; no automatic publication. [Read the national source report](reports/market-watch-2026-12-13.md). See [national data sources and limitations](docs/market-watch.md).
 
+## Multilingual access
+
+The public overview and searchable India MSP schedules are available in [Telugu](https://srinathnak.github.io/OpenHarvest/te.html) and [Hindi](https://srinathnak.github.io/OpenHarvest/hi.html), with English-language analysis tools linked explicitly. Translations are AI-assisted and await native-speaker review. No source values change; see the [localization guide](docs/localization.md). AGMARKNET API retrieval remains inactive.
+
 ## Why
 
 Existing systems already collect and analyze agricultural prices. This project focuses on preserving original values, identifying data-quality problems, and explicitly distinguishing units, currencies, market stages and observation flags. It is not a live price service, an official data standard, or a recommendation engine.
