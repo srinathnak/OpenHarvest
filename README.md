@@ -33,6 +33,10 @@ The `openharvest-hapi` command audits a saved HDX HAPI Food Prices CSV, preservi
 
 Use `openharvest-wfp` for WFP country CSV files with an explicit country code and source identifier. It recognizes the optional HXL metadata row and preserves original values. See [the WFP guide](docs/wfp.md) for the bounded Kenya pilot and reproducibility instructions. Real-data validation depends on successful download and review of results.
 
+## FAOSTAT global producer prices (experimental)
+
+Use `openharvest-faostat` to audit the official normalized FAOSTAT Producer Prices ZIP. It summarizes national annual and monthly observations by source element, unit and flag without inventing currency conversions or local markets. See [the FAOSTAT pilot guide](docs/faostat.md). The adapter has synthetic tests; a successful real-data audit and independent interpretation are still required.
+
 ## Scope and next steps
 
 All examples are invented; they are not actual market quotes. This is an exploratory proof of concept; no verified real-data pilot, live external integration, spreadsheet converter, official code lookup, live market data, translation system, or production-scale benchmark yet. The code loads CSV data into memory and is intended for small files. It cannot reconstruct lost data without a reference, identify all errors, or establish that a price is accurate. No automatic repair. Before adding data sources, verify their licensing, attribution, schema and update frequency. Planned pilot: map a small licensed WFP/HDX dataset into the canonical format, evaluate useful findings with actual data maintainers, and revise the contract. Build upon existing standards such as Frictionless Table Schema and FAO AGROVOC where appropriate rather than inventing incompatible ones. Do not claim endorsement or adoption by the organizations below.
