@@ -1,0 +1,29 @@
+name: FAOSTAT pinned-snapshot review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/faostat-review.yml'
+      - 'openharvest_faostat_review.py'
+      - 'scripts/faostat_review_pilot.py'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: python -m scripts.faostat_review_pilot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: faostat-review-summary
+          path: pilot-output/faostat-review-summary.json
+          if-no-files-found: error
+          retention-days: 30

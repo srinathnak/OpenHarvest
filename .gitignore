@@ -4,3 +4,7 @@ __pycache__/
 build/
 dist/
 *.egg-info/
+
+# Local research outputs; may contain original source records
+pilot-output/
+local-review*.json
