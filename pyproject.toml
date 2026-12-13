@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openharvest-prototype"
-version = "0.0.6"
+version = "0.0.7"
 description = "Experimental offline agricultural data quality checks"
 readme = "README.md"
 requires-python = ">=3.10"

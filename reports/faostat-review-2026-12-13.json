@@ -1,0 +1,62 @@
+{
+  "adapter": "faostat-pp-nonpositive-review-v1",
+  "records": 1319583,
+  "price_records": 886117,
+  "invalid_price_values": 0,
+  "price_records_by_element": {
+    "5530": 547350,
+    "5531": 171178,
+    "5532": 167589
+  },
+  "price_records_by_flag": {
+    "A": 881144,
+    "B": 180,
+    "I": 144,
+    "X": 4649
+  },
+  "nonpositive_candidates": 56,
+  "sign_counts": {
+    "zero": 56,
+    "negative": 0
+  },
+  "candidate_signs_by_element": {
+    "5531": {
+      "zero": 56
+    }
+  },
+  "candidate_signs_by_flag": {
+    "A": {
+      "zero": 28
+    },
+    "X": {
+      "zero": 28
+    }
+  },
+  "candidates_by_year": {
+    "1991": 45,
+    "1992": 1,
+    "1994": 9,
+    "1995": 1
+  },
+  "candidate_area_code_count": 2,
+  "candidate_item_code_count": 47,
+  "candidate_groups_with_complete_area_item_period_key": 56,
+  "candidate_groups_with_multiple_price_elements": 0,
+  "note": "Candidate groups use area, item, year and month codes only. They are not verified independent events or proof of duplication. Zero and negative prices may have legitimate interpretations. Status flags are preserved verbatim; no cause is inferred. Counts by flag and element are available for contextual review.",
+  "archive_sha256": "327f70a2230032d3966d6e9583ec5caf0e9416aa9fd91b444e02f6b8665c984d",
+  "csv_member": "Prices_E_All_Data_(Normalized).csv",
+  "encoding": "utf-8-sig",
+  "snapshot_match": true,
+  "baseline_reconciled": true,
+  "provenance": {
+    "baseline": "reports/faostat-2026-12-13.json",
+    "source_url": "https://bulks-faostat.fao.org/production/Prices_E_All_Data_(Normalized).zip",
+    "provider": "Food and Agriculture Organization of the United Nations (FAO)",
+    "database": "FAOSTAT: Agricultural Producer Prices",
+    "catalogue_revision": "2026-10-09T00:00:00",
+    "license": "CC BY 4.0, subject to FAO database terms and third-party exceptions",
+    "terms_url": "https://www.fao.org/contact-us/terms/db-terms-of-use/",
+    "retrieved_utc": "2026-12-13T14:41:11.689507+00:00",
+    "archive_last_modified": "Fri, 09 Oct 2026 16:06:31 GMT"
+  }
+}

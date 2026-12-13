@@ -18,7 +18,7 @@ def nested_counts(mapping):
     return {key: dict(sorted(counts.items())) for key, counts in sorted(mapping.items())}
 
 
-def review_csv(handle, max_rows=MAX_ROWS, include_records=False):
+def review_csv(handle, max_rows=MAX_ROWS, include_records=False, *, slc_keys=None):
     """Inspect signs and source categories; opt in to local record-level context."""
     reader = csv.reader(handle, strict=True)
     header = next(reader, None)
@@ -69,6 +69,8 @@ def review_csv(handle, max_rows=MAX_ROWS, include_records=False):
         key = (area, item, row['Year'], row['Months Code'])
         if all(key):
             groups[key].add(element)
+            if slc_keys is not None and element == '5531':
+                slc_keys.add(key)
         if include_records:
             details.append({'csv_record': number, 'sign': sign, 'original': row})
     if records == 0:
@@ -103,6 +105,60 @@ def review_csv(handle, max_rows=MAX_ROWS, include_records=False):
     return report
 
 
+
+def counterpart_status(text):
+    """Classify the original lexical value without changing its currency."""
+    try:
+        value = Decimal(text)
+        if not value.is_finite():
+            raise InvalidOperation
+    except InvalidOperation:
+        return 'invalid'
+    if value.is_zero():
+        return 'zero'
+    return 'positive' if value > 0 else 'negative'
+
+
+def compare_counterparts(handle, keys, max_rows=MAX_ROWS):
+    """Describe LCU and USD rows for the same exact SLC candidate keys."""
+    reader = csv.reader(handle, strict=True)
+    header = next(reader, None)
+    if not header or len(header) != len(set(header)) or not REQUIRED <= set(header):
+        raise ValueError('Unexpected FAOSTAT normalized CSV header')
+    keys = set(keys)
+    matches = defaultdict(dict)
+    for number, values in enumerate(reader, 2):
+        if number - 1 > max_rows:
+            raise ValueError('Row limit exceeded; no partial report returned')
+        if len(values) != len(header):
+            raise ValueError(f'Unexpected column count in record {number}')
+        row = dict(zip(header, values))
+        element = row['Element Code']
+        if element not in ('5530', '5532'):
+            continue
+        key = tuple(row[k] for k in ('Area Code', 'Item Code', 'Year', 'Months Code'))
+        if key not in keys:
+            continue
+        previous = matches[key].get(element)
+        matches[key][element] = (
+            'multiple' if previous is not None else counterpart_status(row['Value']))
+    by_element = {'5530': Counter(), '5532': Counter()}
+    paired = Counter()
+    for key in keys:
+        lcu = matches[key].get('5530', 'missing')
+        usd = matches[key].get('5532', 'missing')
+        by_element['5530'][lcu] += 1
+        by_element['5532'][usd] += 1
+        paired[f'LCU:{lcu}|USD:{usd}'] += 1
+    return {
+        'unique_complete_slc_candidate_keys': len(keys),
+        'counterpart_status_by_element': nested_counts(by_element),
+        'paired_status_counts': dict(sorted(paired.items())),
+        'note': 'Counts are unique SLC candidate keys, not independent events. '
+                'Multiple matches are not resolved; no conversion, correction or causal inference.'
+    }
+
+
 def review_zip(path, expected_sha256, encoding='utf-8-sig',
                max_rows=MAX_ROWS, include_records=False):
     """Require an exact archive fingerprint; refuse silently changed snapshots."""
@@ -122,7 +178,11 @@ def review_zip(path, expected_sha256, encoding='utf-8-sig',
             raise ValueError('Uncompressed CSV exceeds size limit')
         with archive.open(member) as raw, io.TextIOWrapper(
                 raw, encoding=encoding, newline='') as handle:
-            report = review_csv(handle, max_rows, include_records)
+            keys = set()
+            report = review_csv(handle, max_rows, include_records, slc_keys=keys)
+        with archive.open(member) as raw, io.TextIOWrapper(
+                raw, encoding=encoding, newline='') as handle:
+            report['slc_candidate_context'] = compare_counterparts(handle, keys, max_rows)
     if fingerprint(path) != actual:
         raise ValueError('Archive changed during review')
     report.update(archive_sha256=actual, csv_member=member.filename,

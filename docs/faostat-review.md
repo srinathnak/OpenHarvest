@@ -26,4 +26,6 @@ FAOSTAT methodology and attribution: see [the pilot guide](faostat.md). Track th
 
 ## Status
 
-The follow-up workflow downloads the same official archive once and stops if the hash or baseline counts do not match. Until it completes successfully, the zero/negative breakdown and possible related groups are unknown. If the archive has changed and a matching local copy is unavailable, reproduce against a separately documented snapshot rather than claiming a reproduction of this one.
+The follow-up workflow downloads the same official archive once and stops if the hash or baseline counts do not match. The first run succeeded: [published findings](../reports/faostat-review-2026-12-13.md), [JSON](../reports/faostat-review-2026-12-13.json). All 56 candidates were zero-price SLC records from 1991–1995. If the archive has changed and a matching local copy is unavailable, reproduce against a separately documented snapshot rather than claiming a reproduction of this one.
+
+Version 0.0.7 adds a second bounded CSV pass matching complete SLC candidate area/item/year/month keys against LCU and USD records. Counts classify each unique key as positive, zero, negative, invalid, missing or multiple for each element; multiple rows are not resolved. This extension has synthetic tests; verify its new pilot before making any claim about actual counterpart records.

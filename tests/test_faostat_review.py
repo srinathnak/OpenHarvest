@@ -7,7 +7,7 @@ import zipfile
 from pathlib import Path
 
 from openharvest_faostat import MEMBER
-from openharvest_faostat_review import review_csv, review_zip
+from openharvest_faostat_review import compare_counterparts, review_csv, review_zip
 
 HEADER = ['Area Code', 'Item Code', 'Element Code', 'Year', 'Months Code',
           'Months', 'Unit', 'Value', 'Flag', 'Note']
@@ -99,3 +99,46 @@ class ReviewTests(unittest.TestCase):
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             with self.assertRaises(ValueError):
                 review_zip(path, digest)
+
+
+class CounterpartTests(unittest.TestCase):
+    KEY = ('001', '002', '2024', '7021')
+
+    def compare(self, *rows, keys=None):
+        return compare_counterparts(io.StringIO(csv_text(rows)), {self.KEY} if keys is None else keys)
+
+    def test_positive_and_missing(self):
+        result = self.compare(row(Value='12'))
+        self.assertEqual(result['paired_status_counts'], {'LCU:positive|USD:missing': 1})
+
+    def test_zero_and_negative(self):
+        result = self.compare(BASE, row(**{'Element Code': '5532', 'Value': '-2'}))
+        self.assertEqual(result['paired_status_counts'], {'LCU:zero|USD:negative': 1})
+
+    def test_multiple_and_invalid(self):
+        result = self.compare(BASE, row(Value='12'),
+                              row(**{'Element Code': '5532', 'Value': 'NaN'}))
+        self.assertEqual(result['paired_status_counts'], {'LCU:multiple|USD:invalid': 1})
+
+    def test_other_period_not_matched(self):
+        result = self.compare(row(Year='2025', Value='10'))
+        self.assertEqual(result['paired_status_counts'], {'LCU:missing|USD:missing': 1})
+
+    def test_collect_only_slc_candidate_keys(self):
+        keys = set()
+        review_csv(io.StringIO(csv_text([BASE, row(**{'Element Code': '5531'}),
+                                        row(**{'Element Code': '5531', 'Value': '10', 'Year': '2025'})])),
+                   slc_keys=keys)
+        self.assertEqual(keys, {self.KEY})
+
+    def test_zip_comparison_preserves_aggregate_only_output(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'data.zip'
+            with zipfile.ZipFile(path, 'w') as archive:
+                archive.writestr(MEMBER, csv_text([row(**{'Element Code': '5531'}),
+                                                  row(Value='15')]))
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            result = review_zip(path, digest)
+            self.assertEqual(result['slc_candidate_context']['paired_status_counts'],
+                             {'LCU:positive|USD:missing': 1})
+            self.assertNotIn('local_candidate_records', result)
