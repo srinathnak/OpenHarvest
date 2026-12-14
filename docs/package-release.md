@@ -21,7 +21,7 @@ Only core code, license, documentation and small synthetic examples belong in di
 ## Checklist for future releases
 
 1. Review CI results and the candidate, confirm the existing PyPI project ownership and choose a new version. Do not republish rc6.
-2. Maintain the PyPI account with two-factor authentication. Never share passwords, tokens or recovery codes with anyone or an AI agent.
+2. Maintain the PyPI account with two-factor authentication. Keep passwords, tokens and recovery codes private; never paste them into issues, chat, source files or workflow inputs.
 3. Prefer [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/) and a separately reviewed GitHub Actions release workflow with an isolated publish job and protected environment. The pending publisher does not reserve a name. A separate manual-only `publish-to-pypi.yml` workflow is prepared; only its explicitly requested publish job has OIDC permission. It pins the reviewed source revision and requires the `pypi` environment. Do not trigger publication until the environment and pending publisher have been configured and reviewed.
 4. Review the license, docs, version, artifacts and explicit release approval; publish only after authorization. Verify the published project, download, install and import in a new environment.
 5. Announce the package only after the public install is verified. Do not claim downstream users, dependencies or downloads that are not documented.

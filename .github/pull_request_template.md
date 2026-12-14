@@ -12,7 +12,7 @@ Explain the scope, behavior changes, and any limitations. If the change affects 
 - [ ] Synthetic or appropriately licensed inputs only; original values preserved.
 - [ ] Data provenance, units, source flags, attribution and limitations checked where applicable.
 - [ ] Documentation and tests updated where needed.
-- [ ] Substantial AI assistance disclosed and reviewed.
+- [ ] Contribution reviewed for correctness, provenance, licensing and any required disclosures.
 - [ ] No credentials, private data or unverified claims included.
 
 Summarize test commands, results and remaining risks. For security vulnerabilities, do not submit public exploit details; see the repository security policy.

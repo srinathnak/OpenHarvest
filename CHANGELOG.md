@@ -5,6 +5,7 @@
 - Added a self-contained synthetic export-integrity integration demo and feedback template.
 - Recorded successful public-wheel download, hash verification and isolated installation.
 - Reorganized repository onboarding, research navigation and contributor support guidance.
+- Simplified general project descriptions and adopted tool-neutral contributor review requirements; retained technical assessment and translation methodology.
 
 ## 0.1.0rc6 — 2026-12-13
 

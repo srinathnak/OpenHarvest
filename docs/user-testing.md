@@ -4,7 +4,7 @@ Goal: learn whether the existing website helps real agricultural researchers, st
 
 ## Recruit
 
-Invite five willing participants through genuine personal contacts, relevant university groups or communities where feedback requests are permitted. Explain that the project is free, experimental and AI-assisted. Participation is voluntary; no reward tied to stars, forks, positive reviews or contributions. Obtain permission before quoting feedback. Do not collect names, contact details, exact farm locations or private data in a public issue.
+Invite five willing participants through genuine personal contacts, relevant university groups or communities where feedback requests are permitted. Explain that the project is free and experimental. Participation is voluntary; no reward tied to stars, forks, positive reviews or contributions. Obtain permission before quoting feedback. Do not collect names, contact details, exact farm locations or private data in a public issue.
 
 ## Give one task without coaching
 

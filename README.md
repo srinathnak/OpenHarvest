@@ -13,7 +13,7 @@ OpenHarvest helps researchers, agricultural economists and developers discover a
 [![Package checks](https://github.com/srinathnak/OpenHarvest/actions/workflows/package-check.yml/badge.svg)](https://github.com/srinathnak/OpenHarvest/actions/workflows/package-check.yml)
 [![Published wheel verification](https://github.com/srinathnak/OpenHarvest/actions/workflows/verify-pypi-install.yml/badge.svg)](https://github.com/srinathnak/OpenHarvest/actions/workflows/verify-pypi-install.yml)
 
-**Status:** Experimental MIT-licensed software, Python 3.10+, no third-party runtime dependencies. First public prerelease `0.1.0rc6` (13 December 2026). AI-assisted development and technical review; human domain validation and independent adoption are still outstanding.
+**Status:** Experimental MIT-licensed software, Python 3.10+, no third-party runtime dependencies. First public prerelease `0.1.0rc6` (13 December 2026). Human domain validation and independent adoption are still outstanding.
 
 ## The problem
 

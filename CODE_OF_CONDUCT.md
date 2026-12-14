@@ -2,7 +2,7 @@
 
 OpenHarvest welcomes respectful contributions from agricultural practitioners, researchers, students, developers and other interested people, regardless of experience or background.
 
-Discuss ideas and evidence rather than attacking people. Welcome criticism, acknowledge uncertainty, respect source terms and privacy, and give credit accurately. Do not harass, discriminate, threaten, spam, share private information without permission, fabricate results or pressure people for endorsements. Review substantial AI-assisted contributions before submitting them.
+Discuss ideas and evidence rather than attacking people. Welcome criticism, acknowledge uncertainty, respect source terms and privacy, and give credit accurately. Do not harass, discriminate, threaten, spam, share private information without permission, fabricate results or pressure people for endorsements. Review and take responsibility for the material you submit.
 
 These expectations apply to the project's public issues, pull requests and other project-managed spaces. Respect the independent rules of external communities.
 

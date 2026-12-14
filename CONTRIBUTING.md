@@ -4,7 +4,7 @@ OpenHarvest is an early-stage agricultural data reliability toolkit. Start with 
 
 Start by opening an issue describing a real data-quality problem, reproducible example, existing standard or proposed source adapter. Use synthetic data or appropriately licensed public datasets, with source URL, retrieval date, attribution, and terms. Do not share personal information, sensitive farm-level records, or credentials. Never invent a conversion for an ambiguous unit or missing currency.
 
-Run the tests with `python -m unittest discover -s tests -v` from the repository root. Add tests for each change. Keep core functionality offline and distinguish evidence from assumptions. Please disclose substantial AI assistance and review generated contributions before submission. Be respectful. Contributions to code are under the MIT license; external datasets retain their own terms.
+Run the tests with `python -m unittest discover -s tests -v` from the repository root. Add tests for each change. Keep core functionality offline and distinguish evidence from assumptions. Review and take responsibility for every contribution before submission, verify its provenance and licensing, and make any disclosures required by applicable policies. Be respectful. Contributions to code are under the MIT license; external datasets retain their own terms.
 
 ## Ways to contribute
 
@@ -24,4 +24,4 @@ python -m http.server 8000 --directory docs
 
 Visit http://localhost:8000/ for local preview. Browser end-to-end checks use the [browser workflow](https://github.com/srinathnak/OpenHarvest/actions/workflows/dashboard-browser.yml); Playwright is a test dependency. Use synthetic input for tests, keep original records untouched and local processing private. See the [pilot user-testing guide](docs/user-testing.md) for voluntary task-based feedback.
 
-Open a small pull request against `main` with a problem statement, relevant checks, limitations and any substantial AI-assistance disclosure. For meaningful integrations, use the [integration feedback template](https://github.com/srinathnak/OpenHarvest/issues/new?template=integration-feedback.md) first. The maintainer reviews changes on a best-effort basis; no guaranteed acceptance or response time.
+Open a small pull request against `main` with a problem statement, relevant checks, limitations and any required provenance or policy disclosures. For meaningful integrations, use the [integration feedback template](https://github.com/srinathnak/OpenHarvest/issues/new?template=integration-feedback.md) first. The maintainer reviews changes on a best-effort basis; no guaranteed acceptance or response time.
